@@ -5,7 +5,7 @@ import { getPermalink } from '~/utils/permalinks';
 
 export const GET = () =>
   rss({
-    title: 'MathsTutorHelp Blog',
+    title: 'MathsTutorHelp Maths Advice',
     description: 'Maths revision, exam preparation and tuition advice for students and parents.',
     site: 'https://mathstutorhelp.com',
     items: blogPosts.map((post) => ({

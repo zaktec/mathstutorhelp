@@ -14,19 +14,23 @@ const { post } = Astro.props;
 <article
   class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-slate-800"
 >
-  <a href={getPermalink(`/blog/${post.slug}`)} class="block bg-gray-100 dark:bg-slate-700">
-    <Image
-      class="h-40 w-full object-cover"
-      src={getBlogImage(post.image)}
-      alt={post.imageAlt}
-      loading="lazy"
-      widths={[400, 640, 900]}
-      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-      width={900}
-      height={298}
-      format="webp"
-    />
-  </a>
+  {
+    post.image && (
+      <a href={getPermalink(`/blog/${post.slug}`)} class="block bg-gray-100 dark:bg-slate-700">
+        <Image
+          class="h-40 w-full object-cover"
+          src={getBlogImage(post.image)}
+          alt={post.imageAlt}
+          loading="lazy"
+          widths={[400, 640, 900]}
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          width={900}
+          height={298}
+          format="webp"
+        />
+      </a>
+    )
+  }
   <div class="flex flex-1 flex-col p-6">
     <div class="flex flex-wrap gap-2">
       {
@@ -40,10 +44,12 @@ const { post } = Astro.props;
         ))
       }
     </div>
-    <h2 class="mt-3 text-2xl font-bold text-gray-950 dark:text-white">{post.title}</h2>
+    <h2 class="mt-3 text-2xl font-bold text-gray-950 dark:text-white">
+      <a class="hover:underline focus-visible:underline" href={getPermalink(`/blog/${post.slug}`)}>{post.title}</a>
+    </h2>
     <p class="mt-2 text-sm text-muted dark:text-slate-400">
-      {
-        new Date(post.date).toLocaleDateString('en-GB', {
+      {post.updatedDate ? 'Updated ' : ''}{
+        new Date(post.updatedDate ?? post.date).toLocaleDateString('en-GB', {
           day: 'numeric',
           month: 'long',
           year: 'numeric',
@@ -51,8 +57,8 @@ const { post } = Astro.props;
       }
     </p>
     <p class="mt-4 flex-1 text-base leading-7 text-muted dark:text-slate-300">{post.excerpt}</p>
-    <a class="btn-secondary mt-6 w-full justify-center sm:w-auto" href={getPermalink(`/blog/${post.slug}`)}>
-      Read Article
-    </a>
+    <a class="btn-secondary mt-6 w-full justify-center sm:w-auto" href={getPermalink(`/blog/${post.slug}`)}
+      >Read Article</a
+    >
   </div>
 </article>

@@ -28,9 +28,9 @@ const articleSchema = {
   '@type': 'Article',
   headline: post.title,
   description: post.excerpt,
-  image: String(new URL(getAsset(post.image), Astro.site)),
+  ...(post.image ? { image: String(new URL(getAsset(post.image), Astro.site)) } : {}),
   datePublished: post.date,
-  dateModified: post.date,
+  dateModified: post.updatedDate ?? post.date,
   author: {
     '@type': 'Person',
     name: 'Mr Sheraz',
@@ -56,11 +56,12 @@ const articleSchema = {
         class="inline-flex min-h-11 items-center py-2 text-sm font-bold text-primary underline-offset-4 hover:underline"
         href={getPermalink('/blog')}
       >
-        Back to Blog
+        Back to Maths Advice
       </a>
       <p class="mt-6 text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">{post.category}</p>
       <h1 class="mt-3 text-4xl font-bold tracking-tight text-gray-950 dark:text-white md:text-5xl">{post.title}</h1>
       <p class="mt-4 text-sm text-muted dark:text-slate-400">
+        Published
         {
           new Date(post.date).toLocaleDateString('en-GB', {
             day: 'numeric',
@@ -68,18 +69,35 @@ const articleSchema = {
             year: 'numeric',
           })
         }
+        {
+          post.updatedDate && (
+            <>
+              {' '}
+              · Updated{' '}
+              {new Date(post.updatedDate).toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              })}
+            </>
+          )
+        }
       </p>
-      <Image
-        class="mt-8 w-full rounded-lg border border-gray-200 object-cover shadow-sm dark:border-gray-700"
-        src={getBlogImage(post.image)}
-        alt={post.imageAlt}
-        widths={[400, 640, 900]}
-        sizes="(max-width: 767px) 100vw, 768px"
-        width={900}
-        height={298}
-        layout="responsive"
-        format="webp"
-      />
+      {
+        post.image && (
+          <Image
+            class="mt-8 w-full rounded-lg border border-gray-200 object-cover shadow-sm dark:border-gray-700"
+            src={getBlogImage(post.image)}
+            alt={post.imageAlt}
+            widths={[400, 640, 900]}
+            sizes="(max-width: 767px) 100vw, 768px"
+            width={900}
+            height={298}
+            layout="responsive"
+            format="webp"
+          />
+        )
+      }
       <p class="mt-6 text-xl leading-8 text-muted dark:text-slate-300">{post.excerpt}</p>
 
       <div class="mt-5 flex flex-wrap gap-2">
@@ -109,6 +127,45 @@ const articleSchema = {
           ))
         }
       </div>
+      {
+        post.sources && (
+          <aside class="mt-10 rounded-lg bg-brand-soft p-5 dark:bg-slate-800" aria-label="Article sources">
+            <h2 class="text-xl font-bold">Sources</h2>
+            <ul class="mt-3 space-y-2">
+              {post.sources.map((source) => (
+                <li>
+                  <a class="text-primary underline dark:text-teal-200" href={source.href}>
+                    {source.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+      <aside
+        class="mt-10 rounded-lg border border-gray-200 p-5 dark:border-slate-700"
+        aria-label="Related maths support"
+      >
+        <h2 class="text-xl font-bold">Find Suitable Maths Support</h2>
+        <p class="mt-3 text-muted">
+          If you need help putting this advice into practice, explore the support that fits your child.
+        </p>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {
+            post.tags.includes('Online Tuition') ? (
+              <a class="btn-secondary" href={`${getPermalink('/maths-tuition')}#tuition-options`}>
+                Live Online Tuition
+              </a>
+            ) : (
+              <a class="btn-secondary" href={getPermalink('/gcse-classes')}>
+                Compare GCSE Classes
+              </a>
+            )
+          }
+          <a class="btn-secondary" href={getPermalink('/maths-tuition')}>One-to-One Maths Tuition</a>
+        </div>
+      </aside>
       <SocialShare title={post.title} url={Astro.url} />
     </div>
   </article>

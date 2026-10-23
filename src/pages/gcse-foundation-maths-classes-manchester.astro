@@ -5,26 +5,27 @@ import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import Button from '~/components/ui/Button.astro';
+import GCSEProgramme from '~/components/widgets/GCSEProgramme.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { contactDetails, courseSchedule, ctaLabels, tuitionPrices } from '~/utils/siteDetails';
+import { contactDetails, courseSchedule, tuitionPrices } from '~/utils/siteDetails';
 import { siteImages } from '~/data/images';
 import { createEducationEventSchema } from '~/utils/educationEvent';
 
 const metadata = {
   title: 'GCSE Foundation Maths Tutoring Manchester',
   description:
-    'MathsTutorHelp GCSE Foundation Maths tutoring club in Levenshulme, Manchester for Year 10 and 11 students working towards grades 4-5.',
+    'MathsTutorHelp GCSE Foundation Maths tutoring club in Levenshulme, Manchester for Year 10 and 11 students working towards grades 3–5.',
   openGraph: {
-    images: [{ url: '/images/gallery/ks3-gcse-maths-classes-manchester.jpeg', width: 1200, height: 675 }],
+    images: [{ url: '/images/gallery/levenshulme-classroom.jpeg', width: 1200, height: 675 }],
   },
 };
 
 const interestFormUrl = 'https://hai-bl.com/onboarding/group-classes?brand=mathstutorhelp';
-const contactUrl = getPermalink('/contact');
 const higherClassUrl = getPermalink('/gcse-revision-class-higher-manchester');
 const onlineTuitionUrl = getPermalink('/online-tuition');
 const phoneDisplay = contactDetails.phoneDisplay;
+const enquiryLabel = 'Enquire About a Place';
+const whatsappUrl = `${contactDetails.whatsappHref}?text=${encodeURIComponent('Hi Mr Sheraz, I would like to enquire about a GCSE Foundation class place.')}`;
 const eventSchema = createEducationEventSchema({
   name: 'MathsTutorHelp GCSE Maths Foundation Tutoring',
   description: metadata.description,
@@ -32,7 +33,7 @@ const eventSchema = createEducationEventSchema({
   siteUrl: Astro.site,
   startDate: courseSchedule.gcse.foundationStartDateTime,
   endDate: courseSchedule.gcse.foundationEndDateTime,
-  image: '/images/gallery/ks3-gcse-maths-classes-manchester.jpeg',
+  image: '/images/gallery/levenshulme-classroom.jpeg',
   price: '20',
   bookingUrl: interestFormUrl,
   validFrom: courseSchedule.gcse.bookingValidFrom,
@@ -44,54 +45,50 @@ const eventSchema = createEducationEventSchema({
 
   <Hero
     tagline="MathsTutorHelp Group Classes"
-    title="MathsTutorHelp GCSE Maths Foundation Tutoring"
-    subtitle={`Structured GCSE Foundation revision for grades 3–5. ${courseSchedule.gcse.day}, ${courseSchedule.gcse.foundationTime} in Manchester · Maximum ${courseSchedule.gcse.maximumStudents} students · From ${tuitionPrices.smallGroup.advanceBlock}.`}
+    title="GCSE Foundation Maths Classes in Manchester"
+    subtitle={`Grades 3–5 · ${courseSchedule.gcse.day}, ${courseSchedule.gcse.foundationTime}<br />${courseSchedule.venue.name}, Manchester M19 1FS · Maximum ${courseSchedule.gcse.maximumStudents} learners<br /><strong>${tuitionPrices.smallGroup.display} or £100 for six consecutive lessons</strong>`}
     actions={[
       {
         variant: 'primary',
-        text: ctaLabels.groupClassInterest,
+        text: enquiryLabel,
         href: interestFormUrl,
         icon: 'tabler:calendar-check',
       },
-      { text: 'Contact MathsTutorHelp', href: contactUrl },
+      { text: 'View the Course Plan', href: '#course-plan' },
     ]}
-  />
+  >
+    <Fragment slot="content">
+      <p class="mb-4 text-base font-semibold">
+        Join during the year, subject to availability. No need to book the whole course.
+      </p>
+      <p class="text-sm text-muted">
+        Send an enquiry and Mr Sheraz will contact you about availability and the next steps. Your place is confirmed
+        before you attend.
+      </p>
+    </Fragment>
+  </Hero>
 
   <Features
-    title="Foundation Class Details"
-    subtitle="A calm, structured class for students who need confidence, clear methods and regular GCSE practice."
+    title="Support That Builds Confidence"
+    subtitle="Clear explanations, written practice and individual help in a small Foundation group."
     columns={3}
     items={[
       {
-        title: 'Working towards grades 4–5',
+        title: 'An experienced teacher',
         description:
-          'Suitable for Foundation Tier students building from lower starting points and aiming to secure grades 4–5.',
-        icon: 'tabler:certificate',
+          'Taught by Mr Sheraz, a qualified and DBS-checked maths teacher with 15+ years of teaching experience.',
+        icon: 'tabler:school',
       },
       {
-        title: `${courseSchedule.gcse.day}, ${courseSchedule.gcse.foundationTime}`,
-        description: `Weekly lessons from ${courseSchedule.gcse.startDate} to ${courseSchedule.gcse.endDate}, covering the full exam preparation period.`,
-        icon: 'tabler:clock',
-      },
-      {
-        title: courseSchedule.venue.name,
-        description: `In-person tutoring club at ${courseSchedule.venue.address}.`,
-        icon: 'tabler:map-pin',
-      },
-      {
-        title: `Maximum ${courseSchedule.gcse.maximumStudents} students`,
-        description: 'Small groups keep lessons focused and allow students to ask questions.',
-        icon: 'tabler:users-group',
-      },
-      {
-        title: 'Simple pricing',
-        description: `${tuitionPrices.smallGroup.display} pay-as-you-go, or ${tuitionPrices.smallGroup.advanceBlock} with advance block booking.`,
-        icon: 'tabler:coin-pound',
-      },
-      {
-        title: 'No-screen lessons',
-        description: 'Paper-based practice helps students focus and prepare for real exam conditions.',
+        title: 'Exam practice every lesson',
+        description: 'Build secure methods with GCSE-style questions and an extension towards Grade 5.',
         icon: 'tabler:file-pencil',
+      },
+      {
+        title: 'Support between lessons',
+        description:
+          'Students have their own portal login for practice materials, and parents can access the portal too.',
+        icon: 'tabler:device-laptop',
       },
     ]}
   />
@@ -100,139 +97,76 @@ const eventSchema = createEducationEventSchema({
     title="What Students Work On"
     items={[
       {
-        title: 'Key Foundation topics',
-        description: 'Clear teaching of number, algebra, ratio, geometry and common topics needed for grades 4-5.',
+        title: 'Secure the core methods',
+        description: 'Work through number, percentages, ratio, algebra, graphs, geometry, statistics and probability.',
       },
       {
-        title: 'Exam-style practice',
-        description: 'Students practise exam-style questions every lesson and learn how to show working clearly.',
+        title: 'Understand mistakes',
+        description: 'Practise showing working clearly, review common errors and get help with difficult steps.',
       },
       {
-        title: 'Diagnostic support',
-        description: 'Lessons respond to weak areas so students spend time on the topics that matter most.',
-      },
-      {
-        title: 'Independent practice',
-        description: 'Students work independently with support where needed, building confidence and resilience.',
-      },
-      {
-        title: 'Homework and materials',
-        description: 'Students can bring schoolwork, use tutor-provided worksheets or access bonus practice tasks.',
+        title: 'Build independent revision habits',
+        description: 'Use portal worksheets and holiday exam papers to practise between classes.',
       },
     ]}
     image={{
-      src: siteImages.gallery.circleTheorems,
-      alt: 'GCSE Maths classroom board work',
+      src: siteImages.gallery.classroom,
+      alt: 'Classroom at Levenshulme High School for small group maths tuition',
     }}
   >
     <Fragment slot="content">
       <p>
-        This class is for Year 10 and Year 11 Foundation Tier students who need structured weekly support, exam practice
-        and a clear route towards grades 4-5.
+        For Year 10 and Year 11 students studying Foundation Maths at school. A diagnostic check helps identify where
+        your child needs support.
       </p>
     </Fragment>
   </Content>
 
+  <GCSEProgramme tier="foundation" id="course-plan" />
+
   <Features
-    title="Course Plan"
-    subtitle="37 taught lessons from September 2026 to June 2027. Book by blocks for £592 instead of £740 pay-as-you-go—a saving of £148."
+    title="How to Join"
+    subtitle="Students can join during the year where a space is available."
     columns={3}
     items={[
       {
-        title: 'September–October',
+        title: '1. Enquire about a place',
+        description: 'Use the enquiry form to tell us your child’s year group, current grade and target grade.',
+        icon: 'tabler:message',
+      },
+      {
+        title: '2. Confirm the details',
         description:
-          'Diagnostic assessment, number fluency, place value, fractions and the core skills needed for Foundation Maths.',
-        icon: 'tabler:clipboard-check',
-      },
-      {
-        title: 'November–December',
-        description:
-          'Ratio, proportion, percentages, introductory algebra and geometry, followed by a progress review.',
-        icon: 'tabler:math',
-      },
-      {
-        title: 'January–February',
-        description: 'Equations, graphs, area and volume, probability and multi-step questions targeting grades 4–5.',
-        icon: 'tabler:function',
-      },
-      {
-        title: 'March–April',
-        description:
-          'Full-specification review, timed topic tests and targeted teaching based on gaps found in mock papers.',
-        icon: 'tabler:target-arrow',
-      },
-      {
-        title: 'May–June',
-        description:
-          'Timed papers, calculator and non-calculator technique, error analysis and focused final preparation.',
-        icon: 'tabler:stopwatch',
-      },
-      {
-        title: 'Personalised sequencing',
-        description:
-          'The topic order may change to match diagnostic evidence, school progress and the AQA, Edexcel or OCR specification.',
-        icon: 'tabler:route',
-      },
-    ]}
-  >
-    <div class="mt-10 text-center">
-      <p class="mb-5 text-muted">View every lesson date, classroom topic, block and price in the detailed programme.</p>
-      <Button
-        variant="primary"
-        text="Download the full course plan (PDF)"
-        href="/downloads/MathsTutorHelp-GCSE-Foundation-Revision-Programme-2026-27.pdf"
-        download
-        icon="tabler:download"
-      />
-    </div>
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-brand-soft dark:bg-transparent"></div>
-    </Fragment>
-  </Features>
-
-  <Features
-    title="Booking and Attendance"
-    subtitle="A calm, focused Foundation class with flexible attendance once your child’s place is reserved."
-    columns={2}
-    items={[
-      {
-        title: 'Reserve a place first',
-        description: 'Places are limited because the group is capped at 7 students.',
+          'Mr Sheraz will contact you about availability, the first lesson and payment arrangements. Missed-lesson and transfer terms are confirmed before booking.',
         icon: 'tabler:calendar-check',
       },
       {
-        title: 'Pay flexibly',
-        description: 'Students can pay on the day once their place is reserved, or ask about block booking.',
-        icon: 'tabler:coin-pound',
-      },
-      {
-        title: 'Join during the year',
-        description: 'Students can join during the year where spaces remain, beginning with a diagnostic check.',
-        icon: 'tabler:user-plus',
-      },
-      {
-        title: 'Block booking',
-        description: 'Book an eight-lesson block for £128, equivalent to £16 per lesson.',
-        icon: 'tabler:calendar-dollar',
+        title: '3. Start with support',
+        description:
+          'Your child begins with a diagnostic check and joins the weekly programme, with portal practice between lessons.',
+        icon: 'tabler:pencil',
       },
     ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-brand-soft dark:bg-transparent"></div>
-    </Fragment>
-  </Features>
+  />
 
   <FAQs
     title="Foundation Class FAQs"
     columns={2}
     items={[
       {
+        title: 'How do I pay for lessons?',
+        description:
+          'Pay £20 per lesson once your place is confirmed, or £100 in advance for six consecutive lessons (save £20). You do not need to book the whole course. Scheduled holiday weeks are not charged and do not interrupt a six-lesson booking.',
+      },
+      {
         title: 'What if my child misses a session?',
-        description: 'Let us know in advance. Where possible, your child can attend the next suitable session.',
+        description:
+          'Please contact Mr Sheraz as early as possible if your child will be absent. How a missed lesson affects a six-lesson booking, including any transfer or refund arrangements, is confirmed before you book. Scheduled holiday weeks are not charged and do not count towards the six lessons.',
       },
       {
         title: 'How is progress tracked?',
-        description: 'Progress is tracked through diagnostic tasks, mock-style practice and tutor feedback.',
+        description:
+          'Progress is tracked through diagnostic tasks, mock-style practice and tutor feedback. Students and parents can access the portal for practice materials.',
       },
       {
         title: 'Which exam boards are covered?',
@@ -260,16 +194,16 @@ const eventSchema = createEducationEventSchema({
   />
 
   <CallToAction
-    title="Reserve a Foundation Class Place"
-    subtitle={`Spaces are limited to keep the group focused and supportive. Book early to ask about the ${tuitionPrices.smallGroup.advanceBlock} advance block booking rate, or call/WhatsApp ${phoneDisplay} if you have questions.`}
+    title="Enquire About a Foundation Class Place"
+    subtitle={`Tell us about your child and we’ll contact you about availability and the next steps. You can also call or WhatsApp ${phoneDisplay}.`}
     actions={[
       {
         variant: 'primary',
-        text: ctaLabels.groupClassInterest,
+        text: enquiryLabel,
         href: interestFormUrl,
         icon: 'tabler:calendar-check',
       },
-      { text: 'Contact MathsTutorHelp', href: contactUrl },
+      { text: 'WhatsApp Mr Sheraz', href: whatsappUrl },
     ]}
   />
 </Layout>

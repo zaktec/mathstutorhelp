@@ -1,0 +1,138 @@
+{
+  "higher": [
+    {
+      "title": "Block 1 – Number, Ratio & Proportion · 7 lessons",
+      "rows": [
+        ["1", "04 Oct", "Number Skills & Fractions  |  Complex fractions"],
+        ["2", "11 Oct", "FDP & Recurring Decimals  |  Recurring decimals to fractions algebraically"],
+        ["3", "18 Oct", "Prime Factors, HCF & LCM  |  Product rule for counting"],
+        ["—", "25 Oct", "OCTOBER HALF-TERM – NO LESSON"],
+        ["4", "01 Nov", "Percentages & Financial Maths  |  Compound interest and growth/decay"],
+        ["5", "08 Nov", "Indices & Surds  |  Negative and fractional indices, simplifying and rationalising surds"],
+        ["6", "15 Nov", "Ratio & Proportion  |  Direct and inverse proportion"],
+        ["7", "22 Nov", "Compound Measures & Measurement  |  Area and volume unit conversions"]
+      ],
+      "practice": "Extra practice: standard form calculations, estimation, bounds and error intervals, best buys and exchange rates."
+    },
+    {
+      "title": "Block 2 – Algebra, Equations, Sequences & Graphs · 8 lessons",
+      "rows": [
+        ["8", "29 Nov", "Linear Equations & Inequalities  |  Inequalities with integer solutions and set notation"],
+        ["9", "06 Dec", "Substitution & Changing the Subject  |  Changing the subject when it appears twice"],
+        ["10", "13 Dec", "Factorising Quadratics  |  Harder quadratics (ax² + bx + c)"],
+        ["—", "20 Dec–10 Jan", "EXTENDED CHRISTMAS HOLIDAY – NO LESSONS (Christmas practice pack on the portal)"],
+        ["11", "17 Jan", "Quadratic Equations  |  Quadratic formula"],
+        ["12", "24 Jan", "Simultaneous Equations  |  Linear–quadratic equations"],
+        ["13", "31 Jan", "Sequences  |  Quadratic nth term"],
+        ["14", "07 Feb", "Straight-Line Graphs  |  Perpendicular gradients"],
+        ["—", "14 Feb", "FEBRUARY HALF-TERM – NO LESSON"],
+        ["15", "21 Feb", "Functions & Function Notation  |  Composite and inverse functions"]
+      ],
+      "practice": "Extra practice: algebraic fractions, forming expressions, iteration, plotting graphs, exponential graphs, expanding brackets, difference of two squares, completing the square, quadratic inequalities, quadratic graphs and turning points, gradient of a curve and area under a graph, graph transformations (translations and reflections of y = f(x))."
+    },
+    {
+      "title": "Block 3 – Statistics & Probability · 3 lessons",
+      "rows": [
+        ["16", "28 Feb", "Cumulative Frequency & Box Plots  |  Comparing distributions using median and IQR"],
+        ["17", "07 Mar", "Histograms  |  Frequency density"],
+        ["18", "14 Mar", "Tree Diagrams  |  Conditional probability and dependent events"]
+      ],
+      "practice": "Extra practice: averages, frequency tables, estimated mean, scatter graphs, relative frequency, sample spaces, stratified sampling, Venn diagrams."
+    },
+    {
+      "title": "Block 4 – Geometry, Measures, Trigonometry & Proof · 5 lessons",
+      "rows": [
+        ["19", "21 Mar", "Circle Theorems  |  Geometric proof"],
+        ["—", "28 Mar", "EASTER SUNDAY – NO LESSON"],
+        ["20", "04 Apr", "Right-Angled Trigonometry  |  3D problems"],
+        ["21", "11 Apr", "Sine & Cosine Rules  |  Multi-stage problems"],
+        ["22", "18 Apr", "Algebraic Proof  |  Harder proof"],
+        ["23", "25 Apr", "Vectors  |  Vector proof"]
+      ],
+      "practice": "Extra practice: angles, polygons, arcs and sectors, trig graphs, transformations, constructions, loci, Pythagoras' theorem, exact trig values, area = ½ab sin C, equation of a tangent to a circle, volume of prisms, cones and spheres, frustums, bearings, similar shapes (similar areas and volumes)."
+    },
+    {
+      "title": "Block 5 – GCSE Examination Preparation · 7 lessons",
+      "rows": [
+        ["24", "02 May", "Paper 1 Prep: Full Non-Calculator Mock  |  Mark scheme review and common errors"],
+        ["25", "09 May", "Paper 1 Prep: Mixed Non-Calculator Questions  |  Exam technique and timing"],
+        ["26", "16 May", "Paper 2 Prep: Full Calculator Mock  |  Efficient calculator use and checking answers"],
+        [
+          "27",
+          "23 May",
+          "Paper 2 Prep: Calculator Problem Solving  |  Multi-step worded problems and reasoning questions"
+        ],
+        ["28", "30 May", "Targeted Revision for Paper 3  |  Grade 8–9 problem-solving questions"],
+        ["29", "06 Jun", "Paper 3 Prep: Full Calculator Mock  |  Mark scheme review and common errors"],
+        ["30", "13 Jun", "Paper 3 Prep: Final Review & Exam Strategy  |  Last-minute high-value topics"]
+      ],
+      "practice": ""
+    }
+  ],
+  "foundation": [
+    {
+      "title": "Block 1 – Number, Percentages & Ratio · 8 lessons",
+      "rows": [
+        ["1", "04 Oct", "Number Skills, Negatives & BIDMAS  |  Multi-step calculations"],
+        ["2", "11 Oct", "Factors, Multiples, Primes, HCF & LCM  |  Prime decomposition"],
+        ["3", "18 Oct", "Fractions & FDP Conversions  |  Mixed fraction calculations"],
+        ["—", "25 Oct", "OCTOBER HALF-TERM – NO LESSON"],
+        ["4", "01 Nov", "Percentages & Financial Maths  |  Percentage increase and decrease"],
+        ["5", "08 Nov", "Rounding & Estimation  |  Error intervals"],
+        ["6", "15 Nov", "Ratio & Proportion  |  Best buys and recipes"],
+        ["7", "22 Nov", "Indices & Standard Form  |  Index laws"],
+        ["8", "29 Nov", "Units & Compound Measures  |  Speed, density and pressure"]
+      ],
+      "practice": "Extra practice: decimals, money, roots, inverse operations, exchange rates, reverse percentages and multi-step ratio questions."
+    },
+    {
+      "title": "Block 2 – Algebra, Equations, Sequences & Graphs · 7 lessons",
+      "rows": [
+        ["9", "06 Dec", "Expressions & Substitution  |  Simplifying and algebraic identities"],
+        ["10", "13 Dec", "Expanding & Factorising  |  Double brackets"],
+        ["—", "20 Dec–10 Jan", "EXTENDED CHRISTMAS HOLIDAY – NO LESSONS"],
+        ["11", "17 Jan", "Linear Equations & Inequalities  |  Unknowns on both sides"],
+        ["12", "24 Jan", "Simultaneous Equations  |  Forming equations from a context"],
+        ["13", "31 Jan", "Quadratic Equations  |  Solving by factorising; roots from a graph"],
+        ["14", "07 Feb", "Sequences & nth Term  |  Fibonacci-type and simple quadratic sequences"],
+        ["—", "14 Feb", "FEBRUARY HALF-TERM – NO LESSON"],
+        ["15", "21 Feb", "Straight-Line Graphs  |  Gradient and y = mx + c"]
+      ],
+      "practice": "Extra practice: collecting like terms, function machines, rearranging formulae, real-life graphs, and quadratic, cubic and reciprocal graphs."
+    },
+    {
+      "title": "Block 3 – Statistics & Probability · 3 lessons",
+      "rows": [
+        ["16", "28 Feb", "Averages & Frequency Tables  |  Estimated mean"],
+        ["17", "07 Mar", "Charts & Scatter Graphs  |  Correlation and line of best fit"],
+        ["18", "14 Mar", "Probability  |  Venn and tree diagrams"]
+      ],
+      "practice": "Extra practice: frequency trees, sampling, pie charts, stem-and-leaf, two-way tables, relative frequency and expected outcomes."
+    },
+    {
+      "title": "Block 4 – Geometry, Measures & Trigonometry · 5 lessons",
+      "rows": [
+        ["19", "21 Mar", "Angles & Polygons  |  Parallel lines and interior/exterior angles"],
+        ["—", "28 Mar", "EASTER SUNDAY – NO LESSON"],
+        ["20", "04 Apr", "Area & Circles  |  Composite shapes and sectors"],
+        ["21", "11 Apr", "Surface Area & Volume  |  Plans and elevations"],
+        ["22", "18 Apr", "Transformations  |  Describing a single transformation fully"],
+        ["23", "25 Apr", "Pythagoras & Right-Angled Trigonometry  |  Exact trig values"]
+      ],
+      "practice": "Extra practice: perimeter, nets, 3D shapes, metric units, bearings, scale drawings, congruence and similarity, vectors, constructions and loci."
+    },
+    {
+      "title": "Block 5 – GCSE Exam Paper Revision · 7 lessons",
+      "rows": [
+        ["24", "02 May", "Paper 1 Exam Paper (Non-Calculator)  |  Timed paper, then mark-scheme review"],
+        ["25", "09 May", "Paper 1 Exam Paper (Non-Calculator)  |  Second full paper and exam technique"],
+        ["26", "16 May", "Paper 2 Exam Paper (Calculator)  |  Timed paper, then mark-scheme review"],
+        ["27", "23 May", "Paper 2 Exam Paper (Calculator)  |  Second full paper and Grade 5 questions"],
+        ["28", "30 May", "Targeted Revision for Paper 3  |  Calculator skills and common Paper 3 questions"],
+        ["29", "06 Jun", "Paper 3 Exam Paper (Calculator)  |  Timed paper, then mark-scheme review"],
+        ["30", "13 Jun", "Paper 3 Exam Paper (Calculator)  |  Final full paper and exam strategy"]
+      ],
+      "practice": "Extra practice: timed full past papers, mark-scheme marking and personal weak-topic lists."
+    }
+  ]
+}

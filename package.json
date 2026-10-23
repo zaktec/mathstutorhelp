@@ -22,10 +22,11 @@
     "setup-hooks": "git config core.hooksPath .githooks"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.4",
     "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/inter": "^5.2.8",
-    "astro": "^7.2.1",
+    "astro": "^7.4.2",
     "astro-icon": "^1.1.5",
     "astro-seo": "^1.1.0",
     "limax": "4.2.3",
@@ -33,9 +34,9 @@
     "unpic": "^4.2.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/mdx": "^7.0.5",
-    "@astrojs/partytown": "^2.1.7",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.1",
+    "@astrojs/partytown": "^2.1.9",
     "@eslint/js": "^10.0.1",
     "@iconify-json/flat-color-icons": "^1.2.3",
     "@iconify-json/tabler": "^1.2.35",

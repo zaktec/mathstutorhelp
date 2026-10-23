@@ -2,13 +2,17 @@ import { bookingLinks } from './siteDetails';
 
 export const registerInterestUrl = `${bookingLinks.onlineCourseInterest}?enquiry=online`;
 
+export const onlineCoursePrices = { bronze: 19, silver: 49, gold: 89, fullCourse: 99 } as const;
+
 // Authoritative online course membership prices confirmed by the owner.
 export const onlinePackages = [
   {
     title: 'Bronze',
     subtitle: 'Course Access',
     detail: 'Best for independent learners who need structure and light support.',
-    price: '£19/month',
+    monthlyAmount: onlineCoursePrices.bronze,
+    price: `£${onlineCoursePrices.bronze}/month`,
+    liveLessons: 'No live lessons included',
     features: [
       'Access to one selected course or pathway level',
       'New lessons released weekly',
@@ -18,13 +22,15 @@ export const onlinePackages = [
       'Limited WhatsApp support for short course questions',
       'No live lesson included',
     ],
-    cta: 'Discuss Bronze',
+    cta: 'Enquire About Bronze',
   },
   {
     title: 'Silver',
     subtitle: 'Guided Support',
     detail: 'Best for students who need occasional tutor guidance and personalised help.',
-    price: '£49/month',
+    monthlyAmount: onlineCoursePrices.silver,
+    price: `£${onlineCoursePrices.silver}/month`,
+    liveLessons: 'One 55-minute live lesson per month',
     features: [
       'Everything in Bronze',
       '1 × 55-minute live online lesson per month',
@@ -32,13 +38,15 @@ export const onlinePackages = [
       'Tutor reviews completed work and provides progress guidance',
       'Suitable for students who need help staying on track',
     ],
-    cta: 'Discuss Silver',
+    cta: 'Enquire About Silver',
   },
   {
     title: 'Gold',
     subtitle: 'Regular Support',
     detail: 'Best for students who need more regular support, deeper guidance or exam preparation.',
-    price: '£89/month',
+    monthlyAmount: onlineCoursePrices.gold,
+    price: `£${onlineCoursePrices.gold}/month`,
+    liveLessons: 'Two 55-minute live lessons per month',
     features: [
       'Everything in Bronze',
       '2 × 55-minute live online lessons per month',
@@ -46,7 +54,7 @@ export const onlinePackages = [
       'Tutor reviews completed work and provides regular progress guidance',
       'Suitable for exam preparation and more challenging course work',
     ],
-    cta: 'Discuss Gold',
+    cta: 'Enquire About Gold',
   },
 ];
 
@@ -79,18 +87,18 @@ export const onlineCourseCards = [
   {
     slug: 'year-6-maths',
     title: 'Year 6 / Transition Maths',
-    pageTitle: 'Challenge Maths Club (Year 6) Online Tuition',
+    pageTitle: 'Year 6 / Transition Maths Online Course',
     description:
       'Support for Year 6 students preparing for secondary school, with a focus on confidence, number skills and problem solving.',
     intro:
-      'Online Challenge Maths Club support for Year 6 students preparing for secondary school. Lessons focus on confidence, number skills, problem solving and clear written methods.',
+      'Online maths support for Year 6 students preparing for secondary school. Lessons focus on confidence, number skills, problem solving and clear written methods.',
     bullets: [
       'Fractions, decimals and percentages',
       'Times tables and mental maths',
       'Word problems',
       'Shape and measure',
     ],
-    buttonText: 'View Challenge Maths Club',
+    buttonText: 'View Year 6 / Transition Maths',
     whoFor: [
       'Year 6 students preparing for secondary school',
       'Students who need more confidence with maths',

@@ -5,7 +5,7 @@ import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import Button from '~/components/ui/Button.astro';
+import GCSEProgramme from '~/components/widgets/GCSEProgramme.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { contactDetails, courseSchedule, ctaLabels, tuitionPrices } from '~/utils/siteDetails';
 import { siteImages } from '~/data/images';
@@ -45,7 +45,7 @@ const eventSchema = createEducationEventSchema({
   <Hero
     tagline="MathsTutorHelp GCSE Higher Maths"
     title="MathsTutorHelp GCSE Higher Maths Classes Manchester"
-    subtitle={`Structured GCSE Higher revision for grades 6–9. ${courseSchedule.gcse.day}, ${courseSchedule.gcse.higherTime} in Manchester · Maximum ${courseSchedule.gcse.maximumStudents} students · From ${tuitionPrices.smallGroup.advanceBlock}.`}
+    subtitle={`Structured GCSE Higher revision for grades 6–9. ${courseSchedule.gcse.day}, ${courseSchedule.gcse.higherTime} in Manchester · Maximum ${courseSchedule.gcse.maximumStudents} students · ${tuitionPrices.smallGroup.advanceBlock}.`}
     actions={[
       {
         variant: 'primary',
@@ -134,63 +134,7 @@ const eventSchema = createEducationEventSchema({
     </Fragment>
   </Content>
 
-  <Features
-    title="Course Plan"
-    subtitle="37 taught lessons from September 2026 to June 2027. Book by blocks for £592 instead of £740 pay-as-you-go—a saving of £148."
-    columns={3}
-    items={[
-      {
-        title: 'September–October',
-        description:
-          'Diagnostic assessment, number fluency, algebra foundations and a personalised list of priority topics.',
-        icon: 'tabler:clipboard-check',
-      },
-      {
-        title: 'November–December',
-        description:
-          'Ratio and proportion, geometry, probability and multi-step Higher Tier questions, with a progress review.',
-        icon: 'tabler:math',
-      },
-      {
-        title: 'January–February',
-        description:
-          'Advanced Higher topics, including quadratics, functions, trigonometry and increasingly demanding problem-solving.',
-        icon: 'tabler:function',
-      },
-      {
-        title: 'March–April',
-        description:
-          'Full-specification review, timed topic tests and targeted teaching based on gaps found in mock papers.',
-        icon: 'tabler:target-arrow',
-      },
-      {
-        title: 'May–June',
-        description:
-          'Timed papers, exam technique, error analysis and focused preparation before each of the three summer papers.',
-        icon: 'tabler:stopwatch',
-      },
-      {
-        title: 'Personalised sequencing',
-        description:
-          'The topic order may change to match diagnostic evidence, school progress and the AQA, Edexcel or OCR specification.',
-        icon: 'tabler:route',
-      },
-    ]}
-  >
-    <div class="mt-10 text-center">
-      <p class="mb-5 text-muted">View every lesson date, classroom topic, block and price in the detailed programme.</p>
-      <Button
-        variant="primary"
-        text="Download the full course plan (PDF)"
-        href="/downloads/MathsTutorHelp-GCSE-Higher-Revision-Programme-2026-27.pdf"
-        download
-        icon="tabler:download"
-      />
-    </div>
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-brand-soft dark:bg-transparent"></div>
-    </Fragment>
-  </Features>
+  <GCSEProgramme tier="higher" />
 
   <Content
     title="Booking and Attendance"
@@ -210,7 +154,7 @@ const eventSchema = createEducationEventSchema({
       {
         title: 'Term-time and holidays',
         description:
-          'The regular timetable covers scheduled Sundays during the course. Any additional holiday sessions are confirmed separately by WhatsApp and email.',
+          'No lessons on 25 October, 20 December–10 January, 14 February or 28 March. Lessons run on 4 and 11 April and 30 May.',
       },
     ]}
     image={{
@@ -220,8 +164,8 @@ const eventSchema = createEducationEventSchema({
   >
     <Fragment slot="content">
       <p>
-        Book a block or the full programme to secure your child’s place, or attend flexibly once a space has been
-        reserved.
+        There is no need to book the whole course. Reserve a place and pay per lesson or book six consecutive lessons in
+        advance.
       </p>
     </Fragment>
   </Content>

@@ -4,6 +4,7 @@ interface Package {
   subtitle: string;
   detail: string;
   price: string;
+  liveLessons?: string;
   features: string[];
   cta: string;
 }
@@ -14,6 +15,12 @@ interface Props {
 }
 
 const { packages, enquiryUrl } = Astro.props;
+const planEnquiryUrl = (plan: string) => {
+  const url = new URL(enquiryUrl, Astro.url);
+  url.searchParams.set('plan', plan.toLowerCase());
+  url.hash = 'general-enquiry';
+  return `${url.pathname}${url.search}${url.hash}`;
+};
 ---
 
 <section id="plans" class="scroll-mt-24 bg-brand-soft py-14 dark:bg-slate-900">
@@ -24,7 +31,8 @@ const { packages, enquiryUrl } = Astro.props;
         Compare Bronze, Silver and Gold
       </h2>
       <p class="mt-4 text-lg leading-8 text-muted dark:text-slate-300">
-        All packages are monthly, with no long-term contract. Every option includes tutor progress monitoring.
+        Every plan includes one course, weekly materials, worksheets, a topic checklist, tutor review and limited
+        WhatsApp support. Monthly billing; no long-term contract.
       </p>
     </div>
 
@@ -39,40 +47,27 @@ const { packages, enquiryUrl } = Astro.props;
                 : 'border-gray-200 dark:border-gray-700',
             ]}
           >
-            {item.title === 'Silver' && (
-              <p class="mb-2 text-xs font-bold uppercase tracking-wide text-secondary dark:text-teal-200">
-                Most popular
-              </p>
-            )}
             <h3 class="text-xl font-bold text-gray-950 dark:text-white">
               {item.title} — {item.subtitle}
             </h3>
-            <p class="mt-3 text-muted dark:text-slate-300">{item.detail}</p>
+            <p class="mt-3 flex-1 text-muted dark:text-slate-300">{item.detail}</p>
             <p class="mt-6 text-3xl font-extrabold text-primary">{item.price}</p>
-            <ul class="mt-5 space-y-3 text-sm leading-6 text-muted dark:text-slate-300">
-              {item.features.map((feature) => (
-                <li class="flex gap-2">
-                  <span class="font-bold text-secondary dark:text-teal-200" aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <a class="btn-primary mt-6 w-full justify-center" href={`${enquiryUrl}&plan=${item.title.toLowerCase()}`}>
+            {item.liveLessons && <p class="mt-2 font-semibold text-gray-950 dark:text-white">{item.liveLessons}</p>}
+            {item.title !== 'Bronze' && (
+              <p class="mt-3 text-sm leading-6 text-muted dark:text-slate-300">
+                Personalised practice and progress guidance included.
+              </p>
+            )}
+            <a class="btn-primary mt-6 w-full justify-center" href={planEnquiryUrl(item.title)}>
               {item.cta}
             </a>
           </article>
         ))
       }
     </div>
-    <p class="mx-auto mt-7 max-w-3xl text-center text-sm font-medium leading-6 text-muted dark:text-slate-300">
-      Silver and Gold combine the selected course, tutor monitoring, personalised follow-up work and reserved live
-      lesson time. Standalone live tuition is booked separately and does not include the membership course.
-    </p>
-    <p class="mx-auto mt-3 max-w-3xl text-center text-sm font-medium leading-6 text-muted dark:text-slate-300">
-      <strong>WhatsApp support</strong> is for short course questions, guidance and checking understanding. It is not unlimited
-      live tutoring and does not replace live lessons.
+    <p class="mx-auto mt-6 max-w-3xl text-center text-sm leading-6 text-muted dark:text-slate-300">
+      Standalone live tuition is booked separately. Membership pricing covers the course and ongoing tutor support as
+      well as any included lessons.
     </p>
   </div>
 </section>

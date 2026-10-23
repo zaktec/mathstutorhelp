@@ -1,0 +1,227 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Image from '~/components/common/Image.astro';
+import { getPermalink } from '~/utils/permalinks';
+import { bookingLinks, contactDetails, courseSchedule } from '~/utils/siteDetails';
+import { siteImages } from '~/data/images';
+
+const metadata = {
+  title: 'GCSE Computer Science Tuition & Manchester Coding Club',
+  description:
+    'GCSE Computer Science tutoring in theory, programming and exam technique, alongside a Manchester Python coding club for ages 13–17.',
+};
+
+const interestFormUrl = bookingLinks.codingClassForm;
+const contactUrl = '/contact/?enquiry=coding#general-enquiry';
+const computerScienceEnquiryUrl = '/contact/?enquiry=computer-science#general-enquiry';
+const onlineTuitionUrl = getPermalink('/online-tuition');
+const safeguardingUrl = getPermalink('/safeguarding');
+const whatsappMessage = encodeURIComponent(
+  "Hi Mr Sheraz, I'm interested in GCSE Computer Science tutoring or the Manchester Coding Club. The student is in Year __ and needs help with __."
+);
+const whatsappUrl = `${contactDetails.whatsappHref}?text=${whatsappMessage}`;
+const courseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  '@id': 'https://mathstutorhelp.com/computer-science/#coding-club',
+  name: 'Manchester Python Coding Club for Ages 13–17',
+  description:
+    'A six-session beginner Python coding club in Manchester for ages 13–17, covering practical programs, logical reasoning and problem solving.',
+  provider: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
+  educationalLevel: 'Beginner',
+  teaches: ['Python programming', 'Logical reasoning', 'Problem solving', 'Variables', 'Conditions', 'Loops'],
+  offers: {
+    '@type': 'Offer',
+    price: '100',
+    priceCurrency: 'GBP',
+    url: interestFormUrl,
+  },
+};
+---
+
+<Layout metadata={metadata}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
+
+  <Hero
+    tagline="Computer Science & Coding"
+    title="GCSE Computer Science Tuition & Python Coding"
+    subtitle="Build confidence in GCSE Computer Science with personal tutoring, or learn Python from scratch in our Manchester Coding Club for ages 13–17."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Enquire About GCSE Tutoring',
+        href: computerScienceEnquiryUrl,
+        icon: 'tabler:message-circle',
+      },
+      { text: 'Join the Coding Club Interest List', href: interestFormUrl, icon: 'tabler:code' },
+    ]}
+    image={{
+      src: siteImages.onlineLesson,
+      alt: 'Student learning with a laptop during an online lesson',
+    }}
+  />
+
+  <section id="coding-club" aria-labelledby="coding-promotion-title" class="bg-brand-soft py-10 dark:bg-slate-900">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div
+        class="rounded-lg border border-primary/30 bg-white p-6 shadow-sm dark:border-teal-300 dark:bg-slate-800 sm:p-8"
+      >
+        <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">
+              Manchester Coding Club · Ages {courseSchedule.coding.ages}
+            </p>
+            <h2
+              id="coding-promotion-title"
+              class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white"
+            >
+              Learn Python. Build Something of Your Own.
+            </h2>
+            <p class="mt-4 max-w-2xl text-lg leading-8 text-muted dark:text-slate-300">
+              Turn an interest in technology into practical coding skills. Beginners learn step by step with Mr Sheraz,
+              create quizzes and mini tools, and finish with their own Python project.
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-gray-950 dark:text-white">
+              <li>{courseSchedule.coding.sessions} teacher-led sessions</li>
+              <li>Maximum {courseSchedule.coding.maximumStudents} students</li>
+              <li>No coding experience needed</li>
+              <li>Bring a laptop</li>
+            </ul>
+            <p class="mt-4 text-sm leading-6 text-muted dark:text-slate-300">
+              {courseSchedule.venue.name}, Manchester · Starting {courseSchedule.coding.startDate}. Exact date and time
+              to be confirmed.
+            </p>
+          </div>
+          <div class="md:max-w-xs">
+            <p class="text-3xl font-extrabold text-primary">{courseSchedule.coding.price}</p>
+            <p class="mt-1 text-sm text-muted dark:text-slate-300">for all {courseSchedule.coding.sessions} sessions</p>
+            <a class="btn-primary mt-5 w-full justify-center" href={interestFormUrl}
+              >Join the Coding Club Interest List</a
+            >
+            <p class="mt-3 text-sm leading-6 text-muted dark:text-slate-300">
+              No payment to register interest. Join the list for the January 2027 class schedule.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gcse-computer-science" class="scroll-mt-24 bg-brand-soft py-12 dark:bg-slate-900">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl font-bold tracking-tight text-gray-950 dark:text-white">GCSE Computer Science Tutoring</h2>
+        <p class="mt-4 text-lg leading-8 text-muted dark:text-slate-300">
+          One-to-one support for students studying GCSE Computer Science. Work through difficult topics, develop
+          programming skills and practise explaining answers clearly with Mr Sheraz.
+        </p>
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-slate-800">
+          <h3 class="text-xl font-bold text-gray-950 dark:text-white">Understand the theory</h3>
+          <p class="mt-3 leading-7 text-muted dark:text-slate-300">
+            Computer systems, data representation, networks and cyber security, matched to the student’s specification.
+          </p>
+        </article>
+        <article class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-slate-800">
+          <h3 class="text-xl font-bold text-gray-950 dark:text-white">Develop programming skills</h3>
+          <p class="mt-3 leading-7 text-muted dark:text-slate-300">
+            Algorithms, pseudocode, Python, tracing programs and debugging.
+          </p>
+        </article>
+        <article class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-slate-800">
+          <h3 class="text-xl font-bold text-gray-950 dark:text-white">Prepare for exams</h3>
+          <p class="mt-3 leading-7 text-muted dark:text-slate-300">
+            Exam-style questions, technical vocabulary and longer written answers with focused feedback.
+          </p>
+        </article>
+      </div>
+      <p class="mt-6 leading-7 text-muted dark:text-slate-300">
+        Share the student’s year group, exam board, current topics and goals when enquiring. Exam-board coverage, lesson
+        format, availability and pricing are confirmed before booking. A parent or guardian manages enquiries for
+        under-18s.
+      </p>
+      <a class="btn-primary mt-6" href={computerScienceEnquiryUrl}>Enquire About GCSE Computer Science</a>
+    </div>
+  </section>
+
+  <FAQs
+    title="Computer Science & Coding FAQs"
+    collapsible
+    classes={{ container: 'py-8 md:py-10' }}
+    columns={2}
+    items={[
+      {
+        title: 'Can I book GCSE Computer Science tutoring?',
+        description:
+          'Yes. One-to-one tutoring covers theory, programming and exam preparation. Share the student’s exam board and areas for support so coverage, lesson arrangements and pricing can be confirmed before booking.',
+      },
+      {
+        title: 'Is the coding club a GCSE revision course?',
+        description:
+          'The six-session club is a beginner Python course for ages 13–17. GCSE Computer Science tutoring is a separate option tailored to the student’s qualification and learning needs.',
+      },
+      {
+        title: 'Do students need coding experience?',
+        description: 'No. Complete beginners are welcome, and the course starts from the basics.',
+      },
+      {
+        title: 'What software is used?',
+        description:
+          'Bring a laptop with Thonny, a free beginner-friendly Python editor. Tasks work offline once set up. Students build a Python project and receive a completion certificate.',
+      },
+      {
+        title: 'Is an online option available?',
+        description: `An online version is planned. You can also view current online support here: <a class="underline" href="${onlineTuitionUrl}">Online Tuition</a>.`,
+      },
+      {
+        title: 'Is payment required to register interest?',
+        description: 'No. Payment is not required to register interest.',
+      },
+      {
+        title: 'How are students supported safely?',
+        description: `A parent or guardian manages the initial enquiry and booking. Communication follows the <a class="underline" href="${safeguardingUrl}">MathsTutorHelp safeguarding policy</a>.`,
+      },
+    ]}
+  />
+
+  <section class="bg-white py-8 dark:bg-slate-900 md:py-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <details class="rounded-lg border border-gray-200 bg-brand-soft p-5 dark:border-gray-700 dark:bg-slate-800">
+        <summary class="cursor-pointer text-lg font-bold text-primary">View the Manchester Coding Club flyer</summary>
+        <div class="mx-auto mt-5 max-w-xl">
+          <Image
+            src={siteImages.gallery.codingFlyer}
+            alt="MathsTutorHelp Manchester Coding Club flyer for students aged 13 to 17"
+            width={720}
+            height={874}
+            widths={[400, 720]}
+            sizes="(max-width: 767px) 100vw, 576px"
+            layout="responsive"
+            format="webp"
+            loading="lazy"
+            class="w-full rounded-lg border border-gray-200 bg-white"
+          />
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Join the Manchester Coding Club Interest List"
+    subtitle="Register to receive the confirmed date and time first. No payment is required to join the interest list."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Join the Interest List',
+        href: interestFormUrl,
+        icon: 'tabler:send',
+      },
+      { text: `WhatsApp me — ${contactDetails.phoneDisplay}`, href: whatsappUrl, icon: 'tabler:brand-whatsapp' },
+      { text: 'Ask a Question', href: contactUrl, icon: 'tabler:message-circle' },
+    ]}
+  />
+</Layout>

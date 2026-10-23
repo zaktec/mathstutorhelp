@@ -1,8 +1,9 @@
 ---
+import { onlinePackages, onlineCoursePrices } from '~/utils/onlineCourses';
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import { Icon } from 'astro-icon/components';
-import { bookingLinks, contactDetails, courseSchedule } from '~/utils/siteDetails';
+import { bookingLinks, contactDetails } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'Contact MathsTutorHelp | Manchester Maths Tutor',
@@ -13,17 +14,17 @@ const metadata = {
 const contactOptions = [
   {
     title: 'Send a WhatsApp',
-    description: 'Best for a quick question. I normally reply within 24 hours.',
+    description: 'For a quick question about tuition.',
     action: 'Message me',
     href: '',
     icon: 'tabler:brand-whatsapp',
   },
   {
-    title: 'Send a general enquiry',
-    description: 'Tell me the student’s level and goals so I can suggest the right option.',
-    action: 'Use the enquiry form',
-    href: '#general-enquiry',
-    icon: 'tabler:message-circle',
+    title: 'Call Mr Sheraz',
+    description: contactDetails.phoneDisplay,
+    action: 'Call now',
+    href: contactDetails.phoneHref,
+    icon: 'tabler:phone',
   },
   {
     title: 'Book a consultation',
@@ -54,15 +55,22 @@ const applicationForms = [
     href: bookingLinks.oneToOneForm,
   },
   {
-    title: 'Online course',
+    title: 'Online course memberships',
     description: 'Register interest in structured online maths support.',
     action: 'Open online course form',
     href: bookingLinks.onlineCourseForm,
     isExternal: true,
   },
 ];
+applicationForms.push({
+  title: 'GCSE Computer Science',
+  description: 'Ask about theory, programming and exam preparation.',
+  action: 'Enquire about Computer Science',
+  href: '/contact/?enquiry=computer-science#general-enquiry',
+  isExternal: false,
+});
 const whatsappMessage = encodeURIComponent(
-  "Hi Mr Sheraz, I'm looking for maths tuition. The student is in Year __ and needs help with __."
+  "Hi Mr Sheraz, I'm looking for maths tuition. The student’s level is __ and needs help with __."
 );
 const whatsappUrl = `${contactDetails.whatsappHref}?text=${whatsappMessage}`;
 contactOptions[0].href = whatsappUrl;
@@ -83,7 +91,7 @@ const contactPageSchema = {
   <HeroText
     tagline="Get in Touch"
     title="Contact MathsTutorHelp"
-    subtitle="Have a question or want to discuss tuition? Send a message, call, use WhatsApp or choose a specialist form."
+    subtitle="Tell Mr Sheraz the student’s level and goals. Enquiries normally receive a reply within 24 hours."
     callToAction={{
       variant: 'primary',
       text: 'Discuss Tuition Options',
@@ -94,48 +102,325 @@ const contactPageSchema = {
 
   <section id="contact-options" aria-labelledby="contact-options-title" class="bg-brand-soft py-12 dark:bg-slate-950">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Contact hub</p>
-        <h2 id="contact-options-title" class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white">
-          How would you like to get in touch?
-        </h2>
-      </div>
+      <h2 id="contact-options-title" class="sr-only">Contact options and enquiry form</h2>
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start">
+        <aside aria-label="Other ways to contact Mr Sheraz" class="order-2 lg:order-1">
+          <div class="grid gap-3">
+            {
+              contactOptions.map(({ title, description, action, href, icon }) => (
+                <a
+                  href={href}
+                  class="group rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition hover:border-primary dark:border-gray-700 dark:bg-slate-900"
+                >
+                  <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon name={icon} class="h-6 w-6" />
+                  </span>
+                  <h3 class="mt-3 text-lg font-bold text-gray-950 dark:text-white">{title}</h3>
+                  <p class="mt-2 leading-7 text-muted dark:text-slate-300">{description}</p>
+                  <span class="mt-5 inline-flex items-center gap-2 font-semibold text-primary">
+                    {action}
+                    <Icon name="tabler:arrow-right" class="h-5 w-5 transition group-hover:translate-x-1" />
+                  </span>
+                </a>
+              ))
+            }
+          </div>
 
-      <div class="mt-8 grid gap-5 md:grid-cols-3">
-        {
-          contactOptions.map(({ title, description, action, href, icon }) => (
-            <a
-              href={href}
-              class="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary hover:shadow-md dark:border-gray-700 dark:bg-slate-900"
-            >
-              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Icon name={icon} class="h-6 w-6" />
-              </span>
-              <h3 class="mt-5 text-xl font-bold text-gray-950 dark:text-white">{title}</h3>
-              <p class="mt-2 leading-7 text-muted dark:text-slate-300">{description}</p>
-              <span class="mt-5 inline-flex items-center gap-2 font-semibold text-primary">
-                {action}
-                <Icon name="tabler:arrow-right" class="h-5 w-5 transition group-hover:translate-x-1" />
-              </span>
-            </a>
-          ))
-        }
-      </div>
-
-      <p class="mt-5 text-center text-sm text-muted dark:text-slate-300">
-        Prefer to speak by phone? Call <a class="font-semibold text-primary underline" href={contactDetails.phoneHref}
-          >{contactDetails.phoneDisplay}</a
-        >. If I cannot answer, please leave a message or use WhatsApp.
-      </p>
-
-      <div class="mt-10 rounded-xl border border-gray-200 bg-white p-5 sm:p-8 dark:border-gray-700 dark:bg-slate-900">
-        <div class="max-w-2xl">
-          <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Registration forms</p>
-          <h3 class="mt-2 text-2xl font-bold text-gray-950 dark:text-white">Choose the right form</h3>
-          <p class="mt-2 leading-7 text-muted dark:text-slate-300">
-            Already know which service you need? Use the relevant form so your enquiry reaches the right place.
+          <p class="mt-4 text-sm leading-6 text-muted dark:text-slate-300">
+            If I cannot answer your call, please leave a message or use WhatsApp.
           </p>
+        </aside>
+        <div
+          id="general-enquiry"
+          class="order-1 scroll-mt-28 rounded-xl border border-primary/20 bg-white p-6 shadow-sm sm:p-8 dark:border-primary/30 dark:bg-slate-900 lg:order-2"
+        >
+          <div class="flex items-center gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Icon name="tabler:message-circle" class="h-6 w-6" />
+            </span>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-950 dark:text-white">Send an enquiry</h3>
+              <p class="mt-1 leading-7 text-muted dark:text-slate-300">No payment or obligation to book.</p>
+            </div>
+          </div>
+
+          <div
+            id="contact-success"
+            class="mt-6 hidden rounded-lg border border-green-200 bg-green-50 p-5 text-green-900 dark:border-green-800 dark:bg-green-950/40 dark:text-green-100"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+          >
+            <p class="text-lg font-bold">Thank you for getting in touch.</p>
+            <p class="mt-1">Your enquiry has been received. Mr Sheraz will contact you using the details provided.</p>
+            <a class="mt-3 inline-flex font-semibold text-primary underline" href="/">Return to the homepage</a>
+          </div>
+
+          <form id="contact-form" class="mt-6" action={bookingLinks.contactEnquiry} method="post">
+            <noscript
+              ><p class="mb-4 text-sm">
+                This form needs JavaScript. <a class="font-semibold underline" href={bookingLinks.contactEnquiry}
+                  >Use the hosted enquiry form</a
+                > or contact Mr Sheraz by phone or WhatsApp.
+              </p></noscript
+            >
+            <fieldset id="contact-fields" disabled>
+              <p class="mb-5 text-sm text-muted dark:text-slate-400">
+                Fields marked <span class="font-bold text-red-700 dark:text-red-300">*</span> are required.
+              </p>
+              <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div>
+                <label for="enquiry-type" class="block text-sm font-semibold text-gray-900 dark:text-white">
+                  Enquiry type <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
+                </label>
+                <select
+                  class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                  id="enquiry-type"
+                  name="enquiryType"
+                  required
+                >
+                  <option value="">Choose an option</option>
+                  <option value="foundation">Foundation group class</option>
+                  <option value="higher">Higher group class</option>
+                  <option value="coding">Manchester Coding Club</option>
+                  <option value="computer-science">GCSE Computer Science tutoring</option>
+                  <option value="group-maths">Other group maths tuition</option>
+                  <option value="one-to-one">Live one-to-one maths tuition</option>
+                  <option value="online">Online maths course memberships / one-off access</option>
+                  <option value="general">General question</option>
+                </select>
+              </div>
+
+              <div class="mt-5 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="block text-sm font-semibold text-gray-900 dark:text-white">
+                    Name <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                    type="text"
+                    id="name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-gray-900 dark:text-white">
+                    Email address <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-gray-900 dark:text-white">
+                    Phone number <span class="font-normal text-muted dark:text-slate-400">(optional)</span>
+                  </label>
+                  <input
+                    class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    autocomplete="tel"
+                    inputmode="tel"
+                  />
+                </div>
+              </div>
+
+              <fieldset
+                id="student-details-field"
+                class="mt-5 hidden rounded-lg border border-gray-200 p-4 dark:border-gray-700"
+              >
+                <legend class="sr-only">Optional student details</legend>
+                <details id="student-details">
+                  <summary class="cursor-pointer text-sm font-semibold text-gray-900 dark:text-white"
+                    >Add student details (optional)</summary
+                  >
+                  <p class="my-4 text-sm leading-6 text-muted dark:text-slate-400">
+                    Please do not include the student’s full name at this enquiry stage.
+                  </p>
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    <div id="lesson-format-field" class="hidden">
+                      <label for="lesson-format" class="block text-sm font-semibold text-gray-900 dark:text-white"
+                        >Preferred lesson format</label
+                      >
+                      <select
+                        id="lesson-format"
+                        name="lessonFormat"
+                        class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                      >
+                        <option value="">Not sure yet</option>
+                        <option value="online">Live online</option>
+                        <option value="in-person">In person</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="year-group" class="block text-sm font-semibold text-gray-900 dark:text-white"
+                        >Year group</label
+                      >
+                      <select
+                        class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                        id="year-group"
+                        name="yearGroup"
+                      >
+                        <option value="">Choose a year group</option>
+                        <option>Year 6</option>
+                        <option>Year 7</option>
+                        <option>Year 8</option>
+                        <option>Year 9</option>
+                        <option>Year 10</option>
+                        <option>Year 11</option>
+                        <option>Year 12</option>
+                        <option>Year 13</option>
+                        <option>Adult learner</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="working-grade" class="block text-sm font-semibold text-gray-900 dark:text-white"
+                        >Current grade</label
+                      >
+                      <input
+                        class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                        type="text"
+                        id="working-grade"
+                        name="workingGrade"
+                        placeholder="e.g. Grade 4"
+                      />
+                    </div>
+                    <div>
+                      <label for="target-grade" class="block text-sm font-semibold text-gray-900 dark:text-white"
+                        >Target grade</label
+                      >
+                      <input
+                        class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                        type="text"
+                        id="target-grade"
+                        name="targetGrade"
+                        placeholder="e.g. Grade 6"
+                      />
+                    </div>
+                    <div>
+                      <label for="exam-board" class="block text-sm font-semibold text-gray-900 dark:text-white"
+                        >Exam board</label
+                      >
+                      <select
+                        class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                        id="exam-board"
+                        name="examBoard"
+                      >
+                        <option value="">Not sure</option>
+                        <option>AQA</option>
+                        <option>Edexcel</option>
+                        <option>OCR</option>
+                        <option>Cambridge IGCSE</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div id="online-plan-field" class="hidden">
+                      <label for="online-plan" class="block text-sm font-semibold text-gray-900 dark:text-white"
+                        >Preferred online plan</label
+                      >
+                      <select
+                        class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                        id="online-plan"
+                        name="onlinePlan"
+                      >
+                        <option value="">Not sure yet</option>
+                        {
+                          onlinePackages.map((plan) => (
+                            <option value={plan.title.toLowerCase()}>
+                              {plan.title} — {plan.price}
+                            </option>
+                          ))
+                        }
+                        <option value="full-course">Full course — £{onlineCoursePrices.fullCourse} one-off</option>
+                      </select>
+                    </div>
+                  </div>
+                </details>
+              </fieldset>
+
+              <div class="mt-5">
+                <label for="message" class="block text-sm font-semibold text-gray-900 dark:text-white">
+                  Message <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  class="mt-2 min-h-36 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                  id="message"
+                  name="message"
+                  rows="6"
+                  aria-describedby="message-help"
+                  required></textarea>
+                <p id="message-help" class="mt-2 text-sm text-muted dark:text-slate-400">
+                  For example: topics the student finds difficult, their goals and preferred lesson format.
+                </p>
+              </div>
+
+              <div class="mt-5 flex items-start gap-3">
+                <input
+                  class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-gray-300 text-primary focus:ring-primary"
+                  type="checkbox"
+                  id="consent"
+                  name="consent"
+                  required
+                />
+                <label for="consent" class="cursor-pointer text-sm leading-6 text-gray-700 dark:text-slate-300">
+                  I agree for MathsTutorHelp to use these details to respond to my enquiry. Information submitted here
+                  is processed using Hai-BL as explained in the <a
+                    class="font-semibold text-primary underline"
+                    href="/privacy/">privacy policy</a
+                  >.
+                  <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
+                </label>
+              </div>
+
+              <div
+                id="contact-error"
+                class="mt-5 hidden rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200"
+                role="alert"
+                aria-live="assertive"
+                tabindex="-1"
+              >
+              </div>
+
+              <button id="contact-submit" class="btn-primary mt-6 min-h-12 w-full justify-center" type="submit">
+                Send enquiry
+              </button>
+
+              <p class="mt-2 text-center text-sm text-muted dark:text-slate-400">
+                If the form does not work, <a
+                  class="font-semibold text-primary underline"
+                  href={bookingLinks.contactEnquiry}>use the hosted form</a
+                >, <a class="font-semibold text-primary underline" href={whatsappUrl}>send a WhatsApp</a>
+                or call <a class="font-semibold text-primary underline" href={contactDetails.phoneHref}>
+                  {contactDetails.phoneDisplay}</a
+                >.
+              </p>
+            </fieldset>
+          </form>
         </div>
+      </div>
+      <details
+        class="mx-auto mt-8 max-w-6xl rounded-xl border border-gray-200 bg-white p-5 sm:p-8 dark:border-gray-700 dark:bg-slate-900"
+      >
+        <summary class="cursor-pointer text-lg font-bold text-gray-950 dark:text-white"
+          >Specialist registration forms</summary
+        >
         <div class="mt-6 grid gap-4 md:grid-cols-2">
           {
             applicationForms.map(({ title, description, action, href, isExternal = true }) => (
@@ -155,278 +440,7 @@ const contactPageSchema = {
           Forms marked with the external-link icon leave MathsTutorHelp and continue to the Hai‑BL registration
           platform.
         </p>
-      </div>
-
-      <div
-        id="general-enquiry"
-        class="mx-auto mt-10 max-w-4xl rounded-xl border border-primary/20 bg-white p-6 shadow-sm sm:p-8 dark:border-primary/30 dark:bg-slate-900"
-      >
-        <div class="flex items-center gap-3">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <Icon name="tabler:message-circle" class="h-6 w-6" />
-          </span>
-          <div>
-            <h3 class="text-2xl font-bold text-gray-950 dark:text-white">Not sure? Send a general enquiry</h3>
-            <p class="mt-1 leading-7 text-muted dark:text-slate-300">
-              Send a message using the form below. I normally reply within 24 hours.
-            </p>
-          </div>
-        </div>
-
-        <div
-          id="contact-success"
-          class="mt-6 hidden rounded-lg border border-green-200 bg-green-50 p-5 text-green-900 dark:border-green-800 dark:bg-green-950/40 dark:text-green-100"
-          role="status"
-          aria-live="polite"
-          tabindex="-1"
-        >
-          <p class="text-lg font-bold">Thank you for getting in touch.</p>
-          <p class="mt-1">
-            Your enquiry has been received. I normally respond within 24 hours by email, phone or WhatsApp.
-          </p>
-          <a class="mt-3 inline-flex font-semibold text-primary underline" href="/">Return to the homepage</a>
-        </div>
-
-        <form id="contact-form" class="mt-6" novalidate={false}>
-          <p class="mb-5 text-sm text-muted dark:text-slate-400">
-            Fields marked <span class="font-bold text-red-700 dark:text-red-300">*</span> are required.
-          </p>
-          <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-            <label for="website">Website</label>
-            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div>
-            <label for="enquiry-type" class="block text-sm font-semibold text-gray-900 dark:text-white">
-              Enquiry type <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
-            </label>
-            <select
-              class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-              id="enquiry-type"
-              name="enquiryType"
-              required
-            >
-              <option value="">Choose an option</option>
-              <option value="foundation">Foundation group class</option>
-              <option value="higher">Higher group class</option>
-              <option value="coding">Manchester Coding Club</option>
-              <option value="group-maths">Other group maths tuition</option>
-              <option value="one-to-one">One-to-one tuition</option>
-              <option value="online">Online tuition</option>
-              <option value="general">General question</option>
-            </select>
-          </div>
-
-          <div class="mt-5 grid gap-5 sm:grid-cols-2">
-            <div>
-              <label for="name" class="block text-sm font-semibold text-gray-900 dark:text-white">
-                Name <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
-              </label>
-              <input
-                class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                type="text"
-                id="name"
-                name="name"
-                autocomplete="name"
-                required
-              />
-            </div>
-            <div>
-              <label for="email" class="block text-sm font-semibold text-gray-900 dark:text-white">
-                Email address <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
-              </label>
-              <input
-                class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
-                inputmode="email"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="mt-5">
-            <div>
-              <label for="phone" class="block text-sm font-semibold text-gray-900 dark:text-white">
-                Phone number <span class="font-normal text-muted dark:text-slate-400">(optional)</span>
-              </label>
-              <input
-                class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                type="tel"
-                id="phone"
-                name="phone"
-                autocomplete="tel"
-                inputmode="tel"
-              />
-            </div>
-          </div>
-
-          <fieldset
-            id="student-details-field"
-            class="mt-5 hidden rounded-lg border border-gray-200 p-4 dark:border-gray-700"
-          >
-            <legend class="px-1 text-sm font-semibold text-gray-900 dark:text-white">
-              Student details <span class="font-normal text-muted dark:text-slate-400">(optional)</span>
-            </legend>
-            <p class="mb-4 text-sm leading-6 text-muted dark:text-slate-400">
-              Please do not include the student’s full name at this enquiry stage.
-            </p>
-            <div class="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label for="year-group" class="block text-sm font-semibold text-gray-900 dark:text-white"
-                  >Year group</label
-                >
-                <select
-                  class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                  id="year-group"
-                  name="yearGroup"
-                >
-                  <option value="">Choose a year group</option>
-                  <option>Year 6</option>
-                  <option>Year 7</option>
-                  <option>Year 8</option>
-                  <option>Year 9</option>
-                  <option>Year 10</option>
-                  <option>Year 11</option>
-                  <option>Year 12</option>
-                  <option>Year 13</option>
-                  <option>Adult learner</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div>
-                <label for="working-grade" class="block text-sm font-semibold text-gray-900 dark:text-white"
-                  >Current grade</label
-                >
-                <input
-                  class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                  type="text"
-                  id="working-grade"
-                  name="workingGrade"
-                  placeholder="e.g. Grade 4"
-                />
-              </div>
-              <div>
-                <label for="target-grade" class="block text-sm font-semibold text-gray-900 dark:text-white"
-                  >Target grade</label
-                >
-                <input
-                  class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                  type="text"
-                  id="target-grade"
-                  name="targetGrade"
-                  placeholder="e.g. Grade 6"
-                />
-              </div>
-              <div>
-                <label for="exam-board" class="block text-sm font-semibold text-gray-900 dark:text-white"
-                  >Exam board</label
-                >
-                <select
-                  class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                  id="exam-board"
-                  name="examBoard"
-                >
-                  <option value="">Not sure</option>
-                  <option>AQA</option>
-                  <option>Edexcel</option>
-                  <option>OCR</option>
-                  <option>Cambridge IGCSE</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div id="online-plan-field" class="hidden">
-                <label for="online-plan" class="block text-sm font-semibold text-gray-900 dark:text-white"
-                  >Preferred online plan</label
-                >
-                <select
-                  class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-                  id="online-plan"
-                  name="onlinePlan"
-                >
-                  <option value="">Not sure yet</option>
-                  <option value="bronze">Bronze — £19/month</option>
-                  <option value="silver">Silver — £49/month</option>
-                  <option value="gold">Gold — £89/month</option>
-                  <option value="full-course">Full course — £99 one-off</option>
-                </select>
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="mt-5">
-            <label for="message" class="block text-sm font-semibold text-gray-900 dark:text-white">
-              Message <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
-            </label>
-            <textarea
-              class="mt-2 min-h-36 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
-              id="message"
-              name="message"
-              rows="6"
-              aria-describedby="message-help"
-              required></textarea>
-            <p id="message-help" class="mt-2 text-sm text-muted dark:text-slate-400">
-              For example: topics the student finds difficult, their goals and preferred lesson format.
-            </p>
-          </div>
-
-          <div class="mt-5 flex items-start gap-3">
-            <input
-              class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-gray-300 text-primary focus:ring-primary"
-              type="checkbox"
-              id="consent"
-              name="consent"
-              required
-            />
-            <label for="consent" class="cursor-pointer text-sm leading-6 text-gray-700 dark:text-slate-300">
-              I agree for MathsTutorHelp to use these details to respond to my enquiry. Information submitted here is
-              processed using Hai-BL as explained in the <a
-                class="font-semibold text-primary underline"
-                href="/privacy/">privacy policy</a
-              >.
-              <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
-            </label>
-          </div>
-
-          <div
-            id="contact-error"
-            class="mt-5 hidden rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200"
-            role="alert"
-            aria-live="assertive"
-            tabindex="-1"
-          >
-          </div>
-
-          <button id="contact-submit" class="btn-primary mt-6 min-h-12 w-full justify-center" type="submit">
-            Send enquiry
-          </button>
-          <p class="mt-4 text-center text-sm text-muted dark:text-slate-400">
-            There is no payment or obligation to book when you send an enquiry.
-          </p>
-          <p class="mt-2 text-center text-sm text-muted dark:text-slate-400">
-            If the form does not work, <a class="font-semibold text-primary underline" href={whatsappUrl}
-              >send a WhatsApp</a
-            >
-            or call <a class="font-semibold text-primary underline" href={contactDetails.phoneHref}>
-              {contactDetails.phoneDisplay}</a
-            >.
-          </p>
-        </form>
-      </div>
-
-      <div
-        class="mx-auto mt-8 max-w-4xl rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-slate-900"
-      >
-        <h3 class="text-xl font-bold text-gray-950 dark:text-white">Manchester tuition enquiries</h3>
-        <p class="mt-2 leading-7 text-muted dark:text-slate-300">
-          MathsTutorHelp provides one-to-one, online and small-group tuition. In-person group classes are held at {
-            courseSchedule.venue.name
-          }, Manchester, M19 1FS. WhatsApp and form enquiries normally receive a reply within 24 hours; telephone calls
-          that cannot be answered can be followed up by WhatsApp.
-        </p>
-      </div>
+      </details>
     </div>
   </section>
 </Layout>
@@ -445,9 +459,10 @@ const contactPageSchema = {
     foundation: 'Foundation group class',
     higher: 'Higher group class',
     coding: 'Manchester Coding Club',
+    'computer-science': 'GCSE Computer Science tutoring',
     'group-maths': 'Other group maths tuition',
-    'one-to-one': 'One-to-one tuition',
-    online: 'Online tuition',
+    'one-to-one': 'Live one-to-one maths tuition',
+    online: 'Online maths course membership / one-off access',
     general: 'General question',
   };
 
@@ -459,7 +474,27 @@ const contactPageSchema = {
   if (onlinePlan && requestedPlan && [...onlinePlan.options].some((option) => option.value === requestedPlan)) {
     onlinePlan.value = requestedPlan;
   }
-  const tuitionEnquiries = new Set(['foundation', 'higher', 'coding', 'group-maths', 'one-to-one', 'online']);
+  const lessonFormat = document.querySelector<HTMLSelectElement>('#lesson-format');
+  const lessonFormatField = document.querySelector<HTMLElement>('#lesson-format-field');
+  const studentDetails = document.querySelector<HTMLDetailsElement>('#student-details');
+  const requestedFormat = new URLSearchParams(window.location.search).get('format');
+  if (lessonFormat && requestedFormat && [...lessonFormat.options].some((option) => option.value === requestedFormat)) {
+    lessonFormat.value = requestedFormat;
+  }
+  const requestedLevel = new URLSearchParams(window.location.search).get('level');
+  const enquiryMessage = document.querySelector<HTMLTextAreaElement>('#message');
+  if (requestedEnquiry === 'one-to-one' && requestedLevel === 'a-level' && enquiryMessage && !enquiryMessage.value) {
+    enquiryMessage.value = 'I am interested in A-Level Maths tuition.\n';
+  }
+  const tuitionEnquiries = new Set([
+    'foundation',
+    'higher',
+    'coding',
+    'computer-science',
+    'group-maths',
+    'one-to-one',
+    'online',
+  ]);
   const updateConditionalFields = () => {
     const selectedEnquiry = enquiryType?.value ?? '';
     const showStudentDetails = tuitionEnquiries.has(selectedEnquiry);
@@ -469,9 +504,16 @@ const contactPageSchema = {
     const showOnlinePlan = selectedEnquiry === 'online';
     onlinePlanField?.classList.toggle('hidden', !showOnlinePlan);
     if (onlinePlan) onlinePlan.disabled = !showOnlinePlan;
+    const showLessonFormat = selectedEnquiry === 'one-to-one' || selectedEnquiry === 'computer-science';
+    lessonFormatField?.classList.toggle('hidden', !showLessonFormat);
+    if (lessonFormat) lessonFormat.disabled = !showLessonFormat;
   };
   enquiryType?.addEventListener('change', updateConditionalFields);
   updateConditionalFields();
+  if (studentDetails && ((requestedPlan && onlinePlan?.value) || (requestedFormat && !lessonFormat?.disabled))) {
+    studentDetails.open = true;
+  }
+  const contactFields = document.querySelector<HTMLFieldSetElement>('#contact-fields');
 
   let formStartedAt = Date.now();
   let isSubmitting = false;
@@ -534,6 +576,7 @@ const contactPageSchema = {
     const formData = new FormData(contactForm);
     const selectedEnquiry = String(formData.get('enquiryType') ?? '');
     const studentDetails = [
+      ['Preferred lesson format', String(formData.get('lessonFormat') ?? '').trim()],
       ['Year group', String(formData.get('yearGroup') ?? '').trim()],
       ['Current grade', String(formData.get('workingGrade') ?? '').trim()],
       ['Target grade', String(formData.get('targetGrade') ?? '').trim()],
@@ -616,4 +659,5 @@ const contactPageSchema = {
       }
     }
   });
+  if (contactFields) contactFields.disabled = false;
 </script>

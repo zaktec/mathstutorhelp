@@ -11,22 +11,24 @@ const totalPages = Math.ceil(blogPosts.length / BLOG_POSTS_PER_PAGE);
 const tags = getBlogTags();
 
 const metadata = {
-  title: 'Maths Blog',
+  title: 'Maths Advice',
   description:
-    'MathsTutorHelp blog with GCSE Maths revision advice, online tuition guidance and parent-friendly maths support tips.',
+    'Practical maths advice for parents and students: GCSE tiers, home revision, mock results and choosing tuition.',
 };
 ---
 
 <Layout metadata={metadata}>
   <section class="bg-brand-soft py-12 dark:bg-slate-900 md:py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">MathsTutorHelp Blog</p>
+      <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">
+        MathsTutorHelp Maths Advice
+      </p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-950 dark:text-white md:text-5xl">
-        Maths Revision and Tuition Advice
+        Maths Advice for Parents and Students
       </h1>
       <p class="mt-4 max-w-3xl text-lg leading-8 text-muted dark:text-slate-300">
-        Helpful articles for parents and students covering GCSE Maths revision, finding the right tutor, online tuition
-        and building maths confidence.
+        Start with the question on your mind: choosing a GCSE tier, planning revision, understanding a mock result or
+        supporting your child at home. Read practical advice, then explore tuition if you need more help.
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         {

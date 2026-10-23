@@ -7,25 +7,151 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
-  image: string;
-  imageAlt: string;
+  updatedDate?: string;
+  sources?: { text: string; href: string }[];
+  image?: string;
+  imageAlt?: string;
   excerpt: string;
   category: string;
   tags: string[];
   content: BlogSection[];
 }
 
-export const BLOG_POSTS_PER_PAGE = 3;
+export const BLOG_POSTS_PER_PAGE = 6;
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'foundation-or-higher-gcse-maths',
+    title: 'Foundation or Higher GCSE Maths: Which Tier?',
+    date: '2026-10-21',
+    excerpt:
+      'Understand the difference between GCSE Maths tiers, what to ask your child’s school and how to choose matching revision support.',
+    category: 'Maths Advice',
+    tags: ['GCSE Maths', 'Parents'],
+    sources: [
+      {
+        text: 'AQA GCSE Maths: tiers and available grades',
+        href: 'https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8300/specification/specification-at-a-glance',
+      },
+    ],
+    content: [
+      {
+        heading: 'Start with the tier studied at school',
+        paragraphs: [
+          'Before choosing revision materials or tuition, ask your child’s teacher which GCSE Maths tier they are studying and which exam board they use. A tuition group’s target grades do not determine the school’s exam entry.',
+          'Foundation assesses grades 1–5. Higher assesses grades 4–9. These ranges overlap, so aiming for a grade 4 or 5 does not, by itself, tell you which tier is appropriate. The AQA specification linked below confirms these grade ranges.',
+        ],
+      },
+      {
+        heading: 'Look at more than one test result',
+        paragraphs: [
+          'Discuss recent classwork, mock papers and the teacher’s assessment of secure topics. Ask which skills need improvement and how your child responds to unfamiliar questions.',
+          'A disappointing test is a reason to investigate the gaps. It should not lead to an immediate decision about changing tier without speaking to the school.',
+        ],
+      },
+      {
+        heading: 'Match practice to the learner',
+        paragraphs: [
+          'Use materials for the correct tier and exam board. Start with a manageable topic, check the method, then try a question independently before moving to a mixed set.',
+          'Students who need stronger foundations can practise fractions, percentages, ratio and equations before tackling more demanding combinations of skills.',
+        ],
+      },
+      {
+        heading: 'Choose a group that matches school teaching',
+        paragraphs: [
+          'MathsTutorHelp’s Foundation programme targets grades 3–5; the Higher programme focuses on grades 6–9. These are the tuition groups’ aims, rather than the full ranges of grades available on each exam tier.',
+          'If you are unsure which group suits your child, send their year group, school tier, current grade and target grade. Mr Sheraz can discuss suitable support while the school confirms the exam entry.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'disappointing-gcse-maths-mock-result',
+    title: 'What to Do After a Disappointing GCSE Maths Mock',
+    date: '2026-10-21',
+    excerpt:
+      'Turn a mock result into a manageable revision plan by reviewing errors, choosing specific topics and checking progress.',
+    category: 'Maths Advice',
+    tags: ['GCSE Maths', 'Revision', 'Parents'],
+    content: [
+      {
+        heading: 'Begin with the paper, rather than the grade',
+        paragraphs: [
+          'Give your child time to talk about the result before planning more work. Ask which questions felt difficult and whether timing, unfamiliar wording or missing methods caused problems.',
+          'Keep the marked paper and teacher feedback. A grade summarises the outcome; the worked answers give you a more useful starting point for revision.',
+        ],
+      },
+      {
+        heading: 'Sort mistakes into useful groups',
+        paragraphs: [
+          'For each lost-mark question, note whether the problem was an unknown method, an arithmetic error, misreading the question or running out of time. Ask the teacher about any marking you do not understand.',
+          'For example, a percentage question might reveal that the student understands the method but enters the wrong numbers into a calculator. That calls for a different practice task from learning percentages for the first time.',
+        ],
+      },
+      {
+        heading: 'Choose a small first-week plan',
+        paragraphs: [
+          'Select two topics from the error list. For each one, review a worked example, complete a few similar questions without looking at the solution, and correct mistakes afterwards.',
+          'Finish the week with a short mixed set that includes both topics. Keep a note of what your child can now do independently and what still needs explanation.',
+        ],
+      },
+      {
+        heading: 'Review with the school and ask for help where needed',
+        paragraphs: [
+          'Share the topic list with the teacher and ask whether it matches their priorities. Keep using the correct exam board and tier materials; discuss any tier concerns with the school.',
+          'If your child repeatedly gets stuck at the same step, targeted tuition can help explain the method and guide practice. A weekly group can provide routine, while one-to-one support can focus more closely on individual gaps. Neither is a promise of a particular grade.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-parents-can-support-maths-revision',
+    title: 'How Parents Can Support Maths Revision',
+    date: '2026-10-21',
+    excerpt:
+      'Practical ways to help your child organise revision, discuss mistakes and ask for support without needing to teach every method yourself.',
+    category: 'Maths Advice',
+    tags: ['Parents', 'Revision'],
+    content: [
+      {
+        heading: 'Agree a routine your child can maintain',
+        paragraphs: [
+          'Choose a few realistic practice slots together. Set a specific task for each session, such as fraction questions followed by marking, rather than a vague instruction to revise maths.',
+          'Keep the first plan manageable around school homework and other commitments. Review what was completed before adding more tasks.',
+        ],
+      },
+      {
+        heading: 'Help with organisation, even if the maths feels unfamiliar',
+        paragraphs: [
+          'Ask your child to keep their topic list, school notes, calculator and corrected questions together. Check that any GCSE resources match their exam board and tier.',
+          'You do not need to replace the teacher. Useful questions include: Which example can you use? What have you tried? Which step would you like help explaining?',
+        ],
+      },
+      {
+        heading: 'Make mistakes part of the conversation',
+        paragraphs: [
+          'Ask your child to show one corrected question and explain what changed. Focus on the method they are learning instead of comparing their progress with someone else’s.',
+          'If neither of you can explain a step, write down the question for the teacher or tutor. Guessing at a different method can make the next practice session more confusing.',
+        ],
+      },
+      {
+        heading: 'Keep support connected',
+        paragraphs: [
+          'Use school feedback to choose practice priorities. If your child has a tutor, share the topics causing difficulty so lesson time and home practice work towards the same goals.',
+          'MathsTutorHelp learners have their own portal login, and parents can also access the portal. Ask Mr Sheraz about available materials and how best to support the practice set between lessons.',
+        ],
+      },
+    ],
+  },
+  {
     slug: '5-expert-tips-for-maths-revision',
-    title: '5 Expert Tips for Maths Revision',
+    updatedDate: '2026-10-21',
+    title: 'How to Revise for GCSE Maths at Home',
     date: '2024-06-06',
     image: '/images/blog/5-expert-tips-for-maths-revision.jpg',
     imageAlt: 'Maths revision advice banner for GCSE students',
     excerpt: 'Simple, practical revision advice for students preparing for GCSE Maths exams, mocks or topic tests.',
-    category: 'MathsTutorHelp Blog',
+    category: 'Maths Advice',
     tags: ['GCSE Maths', 'Revision'],
     content: [
       {
@@ -72,7 +198,7 @@ export const blogPosts: BlogPost[] = [
     image: '/images/blog/finding-a-maths-tutor-in-manchester.jpg',
     imageAlt: 'Finding a maths tutor in Manchester banner',
     excerpt: 'What parents should look for when choosing maths tuition in Manchester, online or in person.',
-    category: 'MathsTutorHelp Blog',
+    category: 'Maths Advice',
     tags: ['Maths Tuition', 'Manchester'],
     content: [
       {
@@ -107,19 +233,19 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'new-gcse-maths-curriculum-changes',
-    title: 'New GCSE Maths Curriculum Changes',
+    updatedDate: '2026-10-21',
+    title: 'GCSE Maths Skills: Problem Solving and Clear Working',
     date: '2024-06-05',
     image: '/images/blog/new-gcse-maths-curriculum-changes.jpg',
     imageAlt: 'GCSE Maths curriculum changes banner',
-    excerpt:
-      'A parent-friendly overview of why GCSE Maths now places so much emphasis on problem solving and exam technique.',
-    category: 'MathsTutorHelp Blog',
+    excerpt: 'A guide to practising problem solving, securing core methods and showing working clearly in GCSE Maths.',
+    category: 'Maths Advice',
     tags: ['GCSE Maths', 'Exams'],
     content: [
       {
-        heading: 'GCSE Maths is more problem-solving focused',
+        heading: 'Practise choosing a method',
         paragraphs: [
-          'Modern GCSE Maths places strong emphasis on applying methods, not only remembering them. Students are often asked to choose the right approach from a less familiar question.',
+          'GCSE Maths practice should include applying methods as well as remembering them. Students are often asked to choose the right approach from a less familiar question.',
           'This is why regular exam-style practice is so important.',
         ],
       },
@@ -152,7 +278,7 @@ export const blogPosts: BlogPost[] = [
     image: '/images/blog/the-benefits-of-online-maths-tutoring.jpg',
     imageAlt: 'Online maths tutoring benefits banner',
     excerpt: 'Why online maths tuition can work well for students who need flexible, structured and focused support.',
-    category: 'MathsTutorHelp Blog',
+    category: 'Maths Advice',
     tags: ['Online Tuition', 'Maths Tuition'],
     content: [
       {
@@ -190,7 +316,7 @@ export const blogPosts: BlogPost[] = [
     image: '/images/blog/5-ways-to-improve-your-gcse-maths-grade.jpg',
     imageAlt: 'Five ways to improve your GCSE Maths grade banner',
     excerpt: 'Five practical ways GCSE students can improve confidence, accuracy and exam performance in maths.',
-    category: 'MathsTutorHelp Blog',
+    category: 'Maths Advice',
     tags: ['GCSE Maths', 'Revision'],
     content: [
       {

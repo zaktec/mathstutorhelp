@@ -20,8 +20,8 @@ export const headerData = {
       href: getPermalink('/online-tuition'),
     },
     {
-      text: 'Coding',
-      href: getPermalink('/manchester-coding-club'),
+      text: 'Computer Science',
+      href: getPermalink('/computer-science'),
     },
     {
       text: 'About',
@@ -43,6 +43,7 @@ export const footerData = {
         { text: 'Maths Tuition', href: getPermalink('/maths-tuition') },
         { text: 'Live Online Tuition', href: getPermalink('/maths-tuition') + '#tuition-options' },
         { text: 'Tuition Prices', href: getPermalink('/pricing') },
+        { text: 'Maths Advice', href: getPermalink('/blog') },
       ],
     },
     {
@@ -51,14 +52,14 @@ export const footerData = {
         { text: 'Group Classes', href: getPermalink('/gcse-classes') },
         { text: 'GCSE Higher Class', href: getPermalink('/gcse-revision-class-higher-manchester') },
         { text: 'GCSE Foundation Class', href: getPermalink('/gcse-foundation-maths-classes-manchester') },
-        { text: 'Manchester Coding Club', href: getPermalink('/manchester-coding-club') },
+        { text: 'Manchester Coding Club', href: getPermalink('/computer-science') },
       ],
     },
     {
-      title: 'Online & Coding',
+      title: 'Online & Computer Science',
       links: [
         { text: 'Online Course Memberships', href: getPermalink('/online-tuition') },
-        { text: 'Python Coding Classes', href: getPermalink('/manchester-coding-club') },
+        { text: 'Computer Science & Coding', href: getPermalink('/computer-science') },
         { text: 'Student Login', href: bookingLinks.studentLogin },
       ],
     },
