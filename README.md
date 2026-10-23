@@ -22,7 +22,7 @@ Use this guide for human handover and as context when giving the project to an A
 - `@astrojs/sitemap`
 - `astro-compress`
 
-Node requirement: `>=22.12.0`
+Node requirement: `>=22.23.4`
 
 ## Commands
 
