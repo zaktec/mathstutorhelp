@@ -1,13 +1,13 @@
 import { getPermalink } from './permalinks';
 import { contactDetails } from './siteDetails';
+import { getGcseLessonSchedule, type GcseTier } from './gcseSchedule';
 
 interface EducationEventOptions {
   name: string;
   description: string;
   pageUrl: URL;
   siteUrl?: URL;
-  startDate: string;
-  endDate: string;
+  tier: GcseTier;
   image: string;
   price: string;
   bookingUrl: string;
@@ -19,8 +19,7 @@ export const createEducationEventSchema = ({
   description,
   pageUrl,
   siteUrl,
-  startDate,
-  endDate,
+  tier,
   image,
   price,
   bookingUrl,
@@ -31,8 +30,7 @@ export const createEducationEventSchema = ({
   name,
   description,
   url: String(pageUrl),
-  startDate,
-  endDate,
+  eventSchedule: getGcseLessonSchedule(tier),
   image: [String(new URL(image, siteUrl ?? pageUrl))],
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',

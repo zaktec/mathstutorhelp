@@ -5,20 +5,20 @@ import HomeHero from '~/components/widgets/HomeHero.astro';
 import TrustStrip from '~/components/widgets/TrustStrip.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
+import { tuitionTestimonials } from '~/data/testimonials';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { onlinePackages } from '~/utils/onlineCourses';
-import { courseSchedule, tuitionPrices } from '~/utils/siteDetails';
+import { courseSchedule, tuitionPrices, oneToOneLocation, examBoards } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'Maths Tutor Manchester | GCSE & Online Maths Tuition',
   description:
-    'Qualified maths tutor in Manchester offering GCSE, IGCSE, KS3 and A-Level tuition. Online lessons and small-group classes in Levenshulme.',
+    'Qualified maths tutor in Manchester offering GCSE, IGCSE, KS3, Functional Skills and A-Level tuition. Online lessons and small-group classes in Levenshulme.',
   ignoreTitleTemplate: true,
 };
 
-const tuitionEnquiryUrl = getPermalink('/contact');
 const gcseClassesUrl = getPermalink('/gcse-classes');
 const mathsTuitionUrl = getPermalink('/maths-tuition');
 const onlineTuitionUrl = getPermalink('/online-tuition');
@@ -27,7 +27,7 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
 ---
 
 <Layout metadata={metadata}>
-  <HomeHero interestUrl={tuitionEnquiryUrl} />
+  <HomeHero />
 
   <TrustStrip
     id="why-parents-choose"
@@ -53,32 +53,32 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
         title: `GCSE Group Classes — ${tuitionPrices.smallGroup.display}`,
         description: 'Weekly Foundation and Higher exam practice in Levenshulme, Manchester.',
         icon: 'tabler:users-group',
-        callToAction: { text: 'View Group Classes', href: gcseClassesUrl },
+        callToAction: { variant: 'link', text: 'View Group Classes', href: gcseClassesUrl },
       },
       {
         title: `In-Person One-to-One — ${tuitionPrices.oneToOne.display}`,
-        description: 'Personal maths support in Levenshulme, matched to the student’s level and goals.',
+        description: `Personal maths support matched to the student’s level and goals. ${oneToOneLocation}`,
         icon: 'tabler:user-check',
-        callToAction: { text: 'View One-to-One Tuition', href: mathsTuitionUrl },
+        callToAction: { variant: 'link', text: 'View One-to-One Tuition', href: mathsTuitionUrl },
       },
       {
         title: `Live Online Tuition — ${tuitionPrices.online.display}`,
         description: 'One-to-one maths teaching from home, available UK-wide.',
         icon: 'tabler:device-laptop',
-        callToAction: { text: 'View Live Online Lessons', href: `${mathsTuitionUrl}#tuition-options` },
+        callToAction: { variant: 'link', text: 'View Live Online Lessons', href: `${mathsTuitionUrl}#tuition-options` },
       },
       {
-        title: `Online Course Memberships — from ${onlinePackages[0].price}`,
+        title: `Online Maths Courses — from ${onlinePackages[0].price}`,
         description:
           'One selected course with weekly materials and tutor review. Live lesson support depends on the plan.',
         icon: 'tabler:books',
-        callToAction: { text: 'Compare Memberships', href: onlineTuitionUrl },
+        callToAction: { variant: 'link', text: 'Compare Memberships', href: onlineTuitionUrl },
       },
       {
-        title: 'Computer Science & Coding',
-        description: `GCSE Computer Science tutoring and a beginner Python club for ages ${courseSchedule.coding.ages}.`,
+        title: 'Manchester Coding Club',
+        description: `GCSE Computer Science tutoring and Manchester Coding Club for ages ${courseSchedule.coding.ages}. Starting January 2027 – register interest.`,
         icon: 'tabler:code',
-        callToAction: { text: 'Explore Computer Science', href: codingCourseUrl },
+        callToAction: { variant: 'link', text: 'Explore Computer Science', href: codingCourseUrl },
       },
     ]}
   />
@@ -104,24 +104,8 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
   <Testimonials
     tagline="Parent and Student Feedback"
     title="What Families Say"
-    subtitle="Shared with permission; names withheld for privacy."
     classes={{ container: 'py-8 md:py-10 lg:py-12' }}
-    testimonials={[
-      {
-        title: 'Clear explanations',
-        testimonial:
-          'Mr Sheraz explains topics clearly and gives my child the confidence to try exam questions independently.',
-        name: 'GCSE parent',
-        job: 'Manchester',
-      },
-      {
-        title: 'Step-by-step methods',
-        testimonial:
-          'I understand the methods much better now, especially when working through past-paper questions step by step.',
-        name: 'A-Level student',
-        job: 'Online tuition',
-      },
-    ]}
+    testimonials={tuitionTestimonials}
   />
 
   <FAQs
@@ -134,14 +118,12 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
     items={[
       {
         title: 'Where are in-person lessons held?',
-        description:
-          'Small GCSE group classes are held at Levenshulme High School, Manchester, M19 1FS. Contact me to discuss the location of one-to-one tuition.',
+        description: `Small GCSE group classes are held at Levenshulme High School, Manchester, M19 1FS. ${oneToOneLocation}`,
         icon: 'tabler:map-pin',
       },
       {
         title: 'Which levels and exam boards do you support?',
-        description:
-          'Support is available for KS3, GCSE, IGCSE, Functional Skills and A-Level Maths, including Edexcel, AQA and OCR courses.',
+        description: `Support is available for KS3, GCSE, IGCSE, Functional Skills and A-Level Maths, including ${examBoards.join(', ')}.`,
         icon: 'tabler:books',
       },
       {
@@ -168,7 +150,7 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
         href: getPermalink('/contact'),
         icon: 'tabler:message-circle',
       },
-      { text: 'Compare Tuition Options', href: '#choose-your-support' },
+      { variant: 'link', text: 'Compare Tuition Options', href: '#choose-your-support' },
     ]}
   >
     <Fragment slot="title">Ready to Find the Right Maths Support?</Fragment>

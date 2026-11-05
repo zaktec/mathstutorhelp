@@ -135,7 +135,7 @@ export const onlineCourseCards = [
     title: 'KS3 Maths',
     pageTitle: 'KS3 Maths Online Tuition',
     metaDescription:
-      'Structured online maths support for Years 7, 8 and 9, covering negative numbers, algebra, ratio, angles and problem solving to build strong foundations before GCSE.',
+      'Online KS3 maths support for Years 7–9. Build confidence with number, algebra, ratio, geometry and problem solving before GCSE.',
     description:
       'Structured support for students in Years 7, 8 and 9 who need to build strong foundations before GCSE.',
     intro:
@@ -206,7 +206,7 @@ export const onlineCourseCards = [
     title: 'Maths Challenge & Problem-Solving Club',
     pageTitle: 'Maths Challenge & Problem-Solving Club Online',
     metaDescription:
-      'Online maths challenge and problem-solving club for students in Years 6-11, with Junior, Intermediate and GCSE Advanced levels matched to age, confidence and ability.',
+      'Online maths challenges for curious learners. Develop reasoning, explore unfamiliar questions and practise explaining solutions with tutor support.',
     description:
       'Build confidence, reasoning and problem-solving skills through challenging maths tasks, puzzles and exam-style questions at Junior, Intermediate or GCSE Advanced level.',
     intro:
@@ -403,7 +403,7 @@ export const onlineCourseCards = [
     title: 'Functional Skills Maths',
     pageTitle: 'Functional Skills Maths Online Tuition',
     metaDescription:
-      'Online Functional Skills Maths support for students and adult learners working towards Level 1 or Level 2 assessments, including apprenticeship and college requirements.',
+      'Online Functional Skills Maths tuition for Level 1 and Level 2. Practical support for young people and adults preparing for assessments.',
     description: 'Practical, exam-focused support for learners working towards Functional Skills Level 1 or Level 2.',
     intro:
       'Practical, exam-focused maths support for students and adult learners working towards Functional Skills Level 1 or Level 2.',
@@ -514,7 +514,7 @@ export const onlineCourseCards = [
     title: 'Three-Level Python Course Pathway',
     pageTitle: 'Three-Level Python Course Pathway Online',
     metaDescription:
-      'A progressive three-level Python coding programme for students aged around 13-17, from beginner basics to GCSE Computer Science and real-world programming skills.',
+      'A three-level online Python pathway for ages 13–17. Progress from beginner basics to problem solving, practical projects and GCSE Computer Science skills.',
     description:
       'A progressive coding programme for students aged around 13-17, starting with Python basics and moving towards GCSE Computer Science and real-world programming skills.',
     intro:

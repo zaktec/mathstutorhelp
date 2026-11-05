@@ -6,6 +6,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 import { getPermalink } from '~/utils/permalinks';
+import { getGcseLessonSchedule } from '~/utils/gcseSchedule';
 import { bookingLinks, contactDetails, courseSchedule, tuitionPrices } from '~/utils/siteDetails';
 
 const metadata = {
@@ -37,8 +38,7 @@ const courseSchema = {
       hasCourseInstance: {
         '@type': 'CourseInstance',
         courseMode: 'onsite',
-        startDate: courseSchedule.gcse.foundationStartDateTime,
-        endDate: courseSchedule.gcse.foundationEndDateTime,
+        courseSchedule: getGcseLessonSchedule('foundation'),
         location: {
           '@type': 'Place',
           name: courseSchedule.venue.name,
@@ -55,8 +55,7 @@ const courseSchema = {
       hasCourseInstance: {
         '@type': 'CourseInstance',
         courseMode: 'onsite',
-        startDate: courseSchedule.gcse.higherStartDateTime,
-        endDate: courseSchedule.gcse.higherEndDateTime,
+        courseSchedule: getGcseLessonSchedule('higher'),
         location: {
           '@type': 'Place',
           name: courseSchedule.venue.name,

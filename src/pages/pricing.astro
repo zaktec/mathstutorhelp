@@ -5,7 +5,8 @@ import Features from '~/components/widgets/Features.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { bookingLinks, ctaLabels, tuitionPrices } from '~/utils/siteDetails';
+import { bookingLinks, ctaLabels, tuitionPrices, oneToOneLocation } from '~/utils/siteDetails';
+import { onlinePackages } from '~/utils/onlineCourses';
 import { siteImages } from '~/data/images';
 
 const metadata = {
@@ -53,7 +54,7 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
       },
       {
         title: 'In-Person Tutoring',
-        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.oneToOne.display}</strong><br />Manchester-based in-person support with clear explanations and personalised practice.`,
+        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.oneToOne.display}</strong><br />Personal maths support with clear explanations and practice. ${oneToOneLocation}`,
         icon: 'tabler:user-check',
         callToAction: { text: 'Ask About In-Person Tuition', href: contactUrl },
       },
@@ -64,6 +65,38 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
         callToAction: { text: 'View GCSE Classes', href: higherClassUrl },
       },
     ]}
+  />
+
+  <section class="px-4 py-8 sm:px-6" aria-labelledby="booking-heading">
+    <div
+      class="mx-auto max-w-6xl rounded-lg border border-primary/20 bg-brand-soft p-6 dark:border-slate-700 dark:bg-slate-800"
+    >
+      <h2 id="booking-heading" class="text-2xl font-bold">How booking works</h2>
+      <p class="mt-3">Book a free consultation to discuss suitable lessons and availability.</p>
+      <ol class="mt-4 list-decimal space-y-3 pl-5">
+        <li>Share the student’s level, goals and preferred lesson format.</li>
+        <li>Ask about suitable lesson times, lesson length and the venue or online joining details.</li>
+        <li>Confirm when and how to pay, cancellation notice and any block-booking expiry before you book.</li>
+      </ol>
+      <p class="mt-4">
+        Payment and cancellation arrangements are confirmed when booking. Please ask about the terms for a six-lesson
+        block before paying.
+      </p>
+      <p class="mt-4">
+        <a class="font-semibold text-primary underline dark:text-teal-200" href="/terms/">Read the Terms</a>
+      </p>
+    </div>
+  </section>
+
+  <Features
+    title="Online Maths Courses"
+    subtitle="Monthly memberships include one selected course or pathway level."
+    columns={3}
+    items={onlinePackages.map((plan) => ({
+      title: `${plan.title} — ${plan.price}`,
+      description: `${plan.detail} ${plan.liveLessons}.`,
+      callToAction: { text: `Explore ${plan.title}`, href: '/online-tuition/#plans', variant: 'link' as const },
+    }))}
   />
 
   <Features
@@ -113,6 +146,10 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
     subtitle="Common questions about lesson prices and booking."
     columns={2}
     items={[
+      {
+        title: 'Where is one-to-one tuition held?',
+        description: oneToOneLocation,
+      },
       {
         title: 'Is there a free consultation?',
         description:

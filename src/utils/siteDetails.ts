@@ -72,3 +72,7 @@ export const courseSchedule = {
     maximumStudents: 7,
   },
 };
+
+export const oneToOneLocation =
+  'In-person tuition is based in Levenshulme, Manchester. Ask Mr Sheraz for the lesson venue before booking.';
+export const examBoards = ['AQA', 'Edexcel', 'OCR', 'Cambridge IGCSE'];

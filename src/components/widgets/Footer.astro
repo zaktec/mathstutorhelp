@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { examBoards } from '~/utils/siteDetails';
 
 interface Link {
   text?: string;
@@ -78,7 +79,7 @@ const { socialLinks = [], links = [], footNote = '', theme = 'light' } = Astro.p
       <p class="text-xs font-semibold uppercase tracking-wide text-white/60">Exam boards supported</p>
       <div class="flex flex-wrap justify-center gap-2">
         {
-          ['Edexcel', 'AQA', 'OCR'].map((board) => (
+          examBoards.map((board) => (
             <span class="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-bold tracking-wide text-white/90">
               {board}
             </span>

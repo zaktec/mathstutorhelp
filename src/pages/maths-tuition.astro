@@ -2,23 +2,32 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import { tuitionTestimonials } from '~/data/testimonials';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { Icon } from 'astro-icon/components';
 import { getPermalink } from '~/utils/permalinks';
-import { bookingLinks, contactDetails, courseSchedule, ctaLabels, tuitionPrices } from '~/utils/siteDetails';
+import {
+  bookingLinks,
+  contactDetails,
+  courseSchedule,
+  ctaLabels,
+  tuitionPrices,
+  oneToOneLocation,
+} from '~/utils/siteDetails';
 import { siteImages } from '~/data/images';
 
 const metadata = {
-  title: 'Maths Tuition Manchester | 1-to-1, Online & GCSE Classes',
+  title: '1-to-1 & Online Maths Tuition Manchester',
   description:
-    'Maths tuition in Manchester for KS3, GCSE, IGCSE, Functional Skills and A-Level, with 1-to-1 lessons, online tuition and GCSE group classes.',
+    '1-to-1 maths tuition in Levenshulme, Manchester and online across the UK. KS3, GCSE, IGCSE, Functional Skills and A-Level. Book a free consultation.',
 };
 
 const consultationBookingUrl = bookingLinks.freeConsultation;
 const contactUrl = getPermalink('/contact');
 const gcseClassesUrl = getPermalink('/gcse-classes');
-const pricingUrl = getPermalink('/pricing');
 
 const oneToOneEnquiryUrl = `${contactUrl}?enquiry=one-to-one#general-enquiry`;
 const onlineEnquiryUrl = `${contactUrl}?enquiry=one-to-one&format=online#general-enquiry`;
@@ -26,7 +35,7 @@ const inPersonEnquiryUrl = `${contactUrl}?enquiry=one-to-one&format=in-person#ge
 const onlineCoursesUrl = getPermalink('/online-tuition');
 const aboutUrl = getPermalink('/about');
 const safeguardingUrl = getPermalink('/safeguarding');
-const whatsappUrl = `${contactDetails.whatsappHref}?text=${encodeURIComponent("Hi Mr Sheraz, I'm interested in maths tuition. The student's level is __ and the preferred lesson format is __.")}`;
+const whatsappUrl = `${contactDetails.whatsappHref}?text=${encodeURIComponent('Hi Mr Sheraz, my child is in Year [ ] and needs help with [ ] maths.')}`;
 
 const tuitionCards = [
   {
@@ -40,8 +49,7 @@ const tuitionCards = [
   {
     title: 'In-Person Tuition',
     icon: 'tabler:user-check',
-    description:
-      'Face-to-face maths tuition based in Levenshulme, Manchester. Confirm the lesson location when enquiring.',
+    description: oneToOneLocation,
     price: tuitionPrices.oneToOne.display,
     action: 'Ask About In-Person Tuition',
     href: inPersonEnquiryUrl,
@@ -55,12 +63,39 @@ const tuitionCards = [
     href: gcseClassesUrl,
   },
 ];
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': 'https://mathstutorhelp.com/maths-tuition/#service',
+  name: 'One-to-one and live online maths tuition',
+  description: metadata.description,
+  url: 'https://mathstutorhelp.com/maths-tuition/',
+  provider: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
+  areaServed: ['Manchester', 'United Kingdom'],
+  offers: [
+    { name: 'Live online maths tuition', amount: tuitionPrices.online.amount },
+    { name: 'In-person maths tuition', amount: tuitionPrices.oneToOne.amount },
+  ].map(({ name, amount }) => ({
+    '@type': 'Offer',
+    name,
+    price: amount.replace('£', ''),
+    priceCurrency: 'GBP',
+    url: 'https://mathstutorhelp.com/pricing/',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: amount.replace('£', ''),
+      priceCurrency: 'GBP',
+      referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'HUR' },
+    },
+  })),
+};
 ---
 
 <Layout metadata={metadata}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <Hero
     tagline="Maths Tuition Services"
-    title="Maths Tuition in Manchester and Online"
+    title="1-to-1 and Online Maths Tutor in Manchester – KS3 to A-Level"
     subtitle="Structured maths support for KS3, GCSE, IGCSE, Functional Skills and A-Level students, taught by a qualified, DBS-checked teacher."
     actions={[
       {
@@ -69,11 +104,11 @@ const tuitionCards = [
         href: consultationBookingUrl,
         icon: 'tabler:calendar-check',
       },
-      { text: 'View Full Pricing', href: pricingUrl },
+      { text: 'WhatsApp Mr Sheraz', href: whatsappUrl, icon: 'tabler:brand-whatsapp' },
     ]}
     image={{
-      src: siteImages.tuition,
-      alt: 'Online, group and revision maths courses',
+      src: siteImages.tutor,
+      alt: 'Mr Sheraz teaching maths in Manchester',
     }}
   />
 
@@ -106,11 +141,46 @@ const tuitionCards = [
         }
       </div>
       <p class="mt-6 text-center text-sm leading-6 text-muted dark:text-slate-300">
-        Group block booking: {tuitionPrices.smallGroup.advanceBlock}. One-to-one rates also apply to A-Level tuition.
-        Availability and arrangements are confirmed before booking.
+        Same one-to-one rates for KS3, GCSE, IGCSE, Functional Skills and A-Level. Group block booking: {
+          tuitionPrices.smallGroup.advanceBlock
+        }.
+        <a class="underline" href="/pricing/">See prices and booking information</a>.
       </p>
     </div>
   </section>
+
+  <Testimonials
+    title="What Parents and Students Say"
+    testimonials={tuitionTestimonials}
+    classes={{ container: 'py-8 md:py-10' }}
+  />
+
+  <Steps
+    title="How Lessons Work"
+    items={[
+      {
+        title: '1. Free consultation',
+        description:
+          'Tell me the student’s level, goals and exam dates. We can discuss one-to-one or online support and the topics they find difficult.',
+      },
+      {
+        title: '2. First lesson',
+        description:
+          'A short check of strengths and gaps helps identify the starting point. Bring recent school work or mock feedback and the exam board, if known.',
+      },
+      {
+        title: '3. Regular lessons',
+        description:
+          'Lessons combine clear explanations, guided practice and exam-style questions. Work through a method together, then practise using it independently.',
+      },
+      {
+        title: '4. Feedback and next steps',
+        description:
+          'Review the topics covered and what to practise next. Parents can ask for progress updates and suitable practice between lessons.',
+      },
+    ]}
+    classes={{ container: 'py-8 md:py-10' }}
+  />
 
   <Features
     title="Support for Your Level and Goals"
@@ -119,29 +189,49 @@ const tuitionCards = [
     items={[
       {
         title: 'KS3 Maths',
-        description: 'Years 7-9 foundations before GCSE.',
+        callToAction: {
+          text: 'Ask about KS3 Maths',
+          href: `${contactUrl}?enquiry=one-to-one&level=ks3#general-enquiry`,
+        },
+        description:
+          'Support for Years 7–9 with number, fractions, algebra and problem solving. Build foundations for school lessons and the move towards GCSE.',
         icon: 'tabler:school',
       },
       {
         title: 'GCSE Maths',
-        description: 'Foundation and Higher support.',
+        callToAction: {
+          text: 'Ask about GCSE Maths',
+          href: `${contactUrl}?enquiry=one-to-one&level=gcse#general-enquiry`,
+        },
+        description:
+          'Foundation and Higher tuition focused on gaps in understanding, mock feedback and exam questions. Practise showing working and choosing a method.',
         icon: 'tabler:certificate',
       },
       {
         title: 'IGCSE Maths',
-        description: 'Pearson Edexcel and Cambridge routes where suitable.',
+        callToAction: {
+          text: 'Ask about IGCSE Maths',
+          href: `${contactUrl}?enquiry=one-to-one&level=igcse#general-enquiry`,
+        },
+        description:
+          'Support for Pearson Edexcel and Cambridge IGCSE routes. Share the syllabus and exam date so practice can follow the right specification.',
         icon: 'tabler:calculator',
       },
       {
         title: 'Functional Skills',
-        description: 'Level 1 and Level 2 practical maths for young people and adult learners.',
+        callToAction: {
+          text: 'Ask about Functional Skills',
+          href: `${contactUrl}?enquiry=one-to-one&level=functional-skills#general-enquiry`,
+        },
+        description:
+          'Level 1 and Level 2 practical maths for young people and adults. Work on everyday number skills, interpreting information and assessment questions.',
         icon: 'tabler:list-check',
       },
       {
         title: 'A-Level Maths',
         description: `Pure maths, statistics and mechanics for Years 12–13, at ${tuitionPrices.online.display} online or ${tuitionPrices.oneToOne.display} in person.`,
         callToAction: {
-          text: 'Ask About A-Level Tuition',
+          text: 'Ask about A-Level Maths',
           href: `${contactUrl}?enquiry=one-to-one&level=a-level#general-enquiry`,
         },
         icon: 'tabler:function',
@@ -165,6 +255,24 @@ const tuitionCards = [
     </div>
   </section>
 
+  <section class="px-4 py-8 sm:px-6" aria-labelledby="areas-heading">
+    <div class="mx-auto max-w-5xl">
+      <h2 id="areas-heading" class="text-3xl font-bold">Areas I Cover</h2>
+      <p class="mt-4 leading-7 text-muted">
+        {oneToOneLocation} Online lessons are available across the UK. For local class options, see <a
+          class="underline"
+          href="/maths-tutor-levenshulme/">maths support in Levenshulme</a
+        > or the <a class="underline" href="/gcse-maths-tutor-manchester/">Manchester GCSE tuition guide</a>.
+      </p>
+      <p class="mt-3 leading-7 text-muted">
+        Not sure where to begin? <a class="underline" href="/maths-level/">Compare maths levels</a> or browse <a
+          class="underline"
+          href="/resources/">revision resources</a
+        > for extra practice.
+      </p>
+    </div>
+  </section>
+
   <FAQs
     title="Maths Tuition FAQs"
     collapsible
@@ -178,11 +286,11 @@ const tuitionCards = [
       },
       {
         title: 'Is tuition available online and in person?',
-        description: `Online lessons are available UK-wide. One-to-one in-person tuition is based in Levenshulme; confirm the location and any travel requirements before booking. GCSE groups meet at ${courseSchedule.venue.address}.`,
+        description: `Online lessons are available UK-wide. ${oneToOneLocation} GCSE groups meet at ${courseSchedule.venue.address}.`,
       },
       {
         title: 'What resources are included with tuition?',
-        description: `Suitable worksheets, practice tasks and revision materials are provided where needed. Confirm any platform access for your lessons before booking. <a class="underline" href="${onlineCoursesUrl}">Online course memberships</a> are purchased separately.`,
+        description: `Lessons use practice tasks and revision materials suited to the student’s level. Ask about work to complete between sessions and any platform access before booking. <a class="underline" href="${onlineCoursesUrl}">Online Maths Courses</a> are purchased separately.`,
       },
       {
         title: 'How do we book a lesson?',

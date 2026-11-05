@@ -3,36 +3,22 @@ import { bookingLinks, ctaLabels } from './utils/siteDetails';
 
 export const headerData = {
   links: [
+    { text: '1-to-1 Tuition', href: getPermalink('/maths-tuition') },
+    { text: 'GCSE Classes', href: getPermalink('/gcse-classes') },
+    { text: 'Online Courses', href: getPermalink('/online-tuition') },
+    { text: 'About', href: getPermalink('/about') },
+    { text: 'Contact', href: getPermalink('/contact') },
+    { text: 'Coding & CS', href: getPermalink('/computer-science') },
+  ],
+  actions: [
     {
-      text: 'Home',
-      href: getPermalink('/'),
-    },
-    {
-      text: 'Tuition',
-      href: getPermalink('/maths-tuition'),
-    },
-    {
-      text: 'Group Classes',
-      href: getPermalink('/gcse-classes'),
-    },
-    {
-      text: 'Online Maths Courses',
-      href: getPermalink('/online-tuition'),
-    },
-    {
-      text: 'Computer Science',
-      href: getPermalink('/computer-science'),
-    },
-    {
-      text: 'About',
-      href: getPermalink('/about'),
-    },
-    {
-      text: 'Contact',
-      href: getPermalink('/contact'),
+      text: 'Book Free Consultation',
+      href: bookingLinks.freeConsultation,
+      variant: 'primary' as const,
+      target: '_blank',
     },
   ],
-  actions: [{ text: 'Student Login', href: bookingLinks.studentLogin }],
+  studentLogin: { text: 'Student login', href: bookingLinks.studentLogin },
 };
 
 export const footerData = {
@@ -58,9 +44,9 @@ export const footerData = {
     {
       title: 'Online & Computer Science',
       links: [
-        { text: 'Online Course Memberships', href: getPermalink('/online-tuition') },
-        { text: 'Computer Science & Coding', href: getPermalink('/computer-science') },
-        { text: 'Student Login', href: bookingLinks.studentLogin },
+        { text: 'Online Maths Courses', href: getPermalink('/online-tuition') },
+        { text: 'Coding & CS', href: getPermalink('/computer-science') },
+        { text: 'Student portal (HAiBL)', href: bookingLinks.studentLogin },
       ],
     },
     {

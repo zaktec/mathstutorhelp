@@ -2,12 +2,20 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Features from '~/components/widgets/Features.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { bookingLinks, contactDetails, ctaLabels, tuitionPrices } from '~/utils/siteDetails';
+import {
+  bookingLinks,
+  contactDetails,
+  ctaLabels,
+  tuitionPrices,
+  courseSchedule,
+  oneToOneLocation,
+} from '~/utils/siteDetails';
 
 const metadata = {
-  title: 'Maths Tutor Levenshulme | GCSE Maths Classes & 1-to-1 Tuition',
+  title: 'Maths Tuition in Levenshulme',
   description:
     'Maths tutor in Levenshulme, Manchester for GCSE, IGCSE, KS3, Functional Skills and A-Level, with small group classes and one-to-one tuition.',
 };
@@ -85,6 +93,59 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
         title: 'Functional Skills',
         description: 'Practical maths support for Level 1 and Level 2 learners.',
         icon: 'tabler:list-check',
+      },
+    ]}
+  />
+
+  <section class="bg-brand-soft px-4 py-8 dark:bg-slate-900 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-3xl font-bold">Choosing Local or Online Lessons</h2>
+      <p class="mt-4 leading-7 text-muted">
+        GCSE group classes take place at {courseSchedule.venue.address}. Foundation and Higher groups follow separate
+        programmes. Check which tier the student studies at school before choosing a class.
+      </p>
+      <p class="mt-3 leading-7 text-muted">
+        Foundation meets on {courseSchedule.gcse.day}, {courseSchedule.gcse.foundationTime}; Higher meets on {
+          courseSchedule.gcse.day
+        }, {courseSchedule.gcse.higherTime}. Each group has up to {courseSchedule.gcse.maximumStudents} students. Check the
+        <a class="underline" href="/gcse-classes/#class-options">class timetable and programme</a> for lesson dates and holiday
+        breaks.
+      </p>
+      <p class="mt-3 leading-7 text-muted">
+        {oneToOneLocation} One-to-one lessons can focus on school topics, mock feedback or specific gaps. Families in Levenshulme,
+        Longsight, Burnage, Didsbury and the surrounding area can enquire about suitable support. Online tuition is also available
+        across the UK.
+      </p>
+      <p class="mt-3 leading-7 text-muted">
+        When enquiring, share the student’s year group, exam board, current topics and goals. Recent school work or a
+        mock paper can help explain what they find difficult. Ask about a free consultation if you are unsure whether a
+        group or individual lessons would suit them.
+      </p>
+    </div>
+  </section>
+
+  <FAQs
+    title="Levenshulme Tuition Questions"
+    columns={2}
+    collapsible
+    items={[
+      {
+        title: 'Are all in-person lessons at the school?',
+        description: `The GCSE groups meet at ${courseSchedule.venue.address}. ${oneToOneLocation}`,
+      },
+      {
+        title: 'Can students join during the year?',
+        description:
+          'Yes, subject to availability. Ask about the appropriate Foundation or Higher group and share the student’s current level before booking.',
+      },
+      {
+        title: 'What if travelling to a lesson is difficult?',
+        description: `Live online one-to-one tuition is available across the UK at ${tuitionPrices.online.display}. Ask about suitable lesson times and online joining details.`,
+      },
+      {
+        title: 'Where can I compare prices?',
+        description:
+          '<a class="underline" href="/pricing/">View tuition prices</a> for one-to-one, online and GCSE group options. Confirm the venue, lesson length and payment arrangements before booking.',
       },
     ]}
   />

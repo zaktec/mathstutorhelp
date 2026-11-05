@@ -25,6 +25,7 @@ export interface Props {
   id?: string;
   links?: Array<MenuLink>;
   actions?: Array<CallToAction>;
+  studentLogin?: Link;
   isSticky?: boolean;
   isDark?: boolean;
   isFullWidth?: boolean;
@@ -37,6 +38,7 @@ const {
   id = 'header',
   links = [],
   actions = [],
+  studentLogin,
   isSticky = false,
   isDark = false,
   isFullWidth = false,
@@ -85,7 +87,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
         'md:flex md:justify-between': position !== 'center',
       },
       {
-        'md:grid md:grid-cols-[minmax(170px,auto)_minmax(0,1fr)] md:items-center xl:grid-cols-[minmax(220px,auto)_minmax(0,1fr)_auto]':
+        'md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-center xl:gap-x-3 xl:grid-cols-[auto_minmax(0,1fr)_auto]':
           position === 'center',
       },
       {
@@ -94,7 +96,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
     ]}
   >
     <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
-      <a class="flex items-center" href={getHomePermalink()}>
+      <a class="flex items-center" href={getHomePermalink()} aria-label="MathsTutorHelp home">
         <Logo />
       </a>
       <div class="flex items-center md:hidden">
@@ -104,13 +106,16 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
     <nav
       id="main-navigation"
       class:list={[
-        'items-center w-full md:w-auto hidden md:flex md:mx-2 lg:mx-4 overflow-y-auto overflow-x-hidden md:overflow-visible md:justify-self-center',
+        'items-center w-full hidden md:flex md:col-span-2 md:row-start-2 xl:col-span-1 xl:row-start-1 xl:col-start-2 overflow-y-auto overflow-x-hidden md:overflow-visible md:justify-self-center md:justify-center',
         isDark ? 'text-white' : 'text-default',
       ]}
       aria-label="Main navigation"
     >
+      <div class="mb-3 md:hidden">
+        {actions.map((action) => <Button {...action} class="w-full text-[15px]" />)}
+      </div>
       <ul
-        class="flex flex-col md:flex-row md:self-center w-full md:w-auto text-xl md:text-[0.75rem] lg:text-[0.875rem] xl:text-[0.9375rem] tracking-[0.01rem] font-medium md:justify-center"
+        class="flex flex-col md:flex-row md:self-center w-full md:w-auto text-xl md:text-[15px] tracking-[0.01rem] font-medium md:justify-center"
       >
         {
           links.map(({ text, href, links }) => (
@@ -119,7 +124,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
                 <>
                   <button
                     type="button"
-                    class="hover:text-link dark:hover:text-white px-2 py-3 lg:px-3 xl:px-4 flex items-center whitespace-nowrap"
+                    class="hover:text-link dark:hover:text-white px-2 py-3 md:px-1.5 flex items-center whitespace-nowrap"
                   >
                     {text}{' '}
                     <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
@@ -138,6 +143,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
                             { 'aw-link-active text-accent': isActivePath(href2) },
                           ]}
                           href={href2}
+                          aria-current={isActivePath(href2) ? 'page' : undefined}
                         >
                           {text2}
                         </a>
@@ -148,10 +154,11 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
               ) : (
                 <a
                   class:list={[
-                    'hover:text-link dark:hover:text-white px-2 py-3 lg:px-3 xl:px-4 flex items-center whitespace-nowrap',
+                    'hover:text-link dark:hover:text-white px-2 py-3 md:px-1.5 flex items-center whitespace-nowrap',
                     { 'aw-link-active text-accent': isActivePath(href) },
                   ]}
                   href={href}
+                  aria-current={isActivePath(href) ? 'page' : undefined}
                 >
                   {text}
                 </a>
@@ -160,47 +167,50 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
           ))
         }
       </ul>
-    </nav>
-    <div
-      class:list={[
-        { 'ml-auto rtl:ml-0 rtl:mr-auto': position === 'left' },
-        'hidden xl:self-center xl:flex items-center xl:mb-0 fixed w-full xl:w-auto xl:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 xl:p-0 xl:justify-self-end',
-      ]}
-    >
-      <div class="items-center flex justify-between w-full xl:w-auto">
-        <div class="flex">
-          {
-            showToggleTheme && (
-              <ToggleTheme
-                class="text-white/80 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/20 h-11 w-11 justify-center rounded-lg text-sm inline-flex items-center"
-                iconClass="w-6 h-6 xl:w-5 xl:h-5 xl:inline-block"
-              />
-            )
-          }
-          {
-            showRssFeed && (
-              <a
-                class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 h-11 w-11 justify-center rounded-lg text-sm inline-flex items-center"
-                aria-label="RSS Feed"
-                href={getAsset('/rss.xml')}
-              >
-                <Icon name="tabler:rss" class="w-5 h-5" />
-              </a>
-            )
-          }
-        </div>
+      <div class="mt-4 flex items-center justify-between border-t border-current/20 pt-3 md:hidden">
         {
-          actions?.length ? (
-            <span class="ml-4 rtl:ml-0 rtl:mr-4">
-              {actions.map((btnProps) => (
-                <Button {...btnProps} class="ml-2 py-2.5 px-5.5 xl:px-6 font-semibold shadow-none text-sm w-auto" />
-              ))}
-            </span>
-          ) : (
-            ''
+          studentLogin && (
+            <a class="inline-flex min-h-11 items-center text-sm underline underline-offset-4" href={studentLogin.href}>
+              {studentLogin.text}
+              <span class="sr-only"> (opens HAiBL student portal)</span>
+            </a>
           )
         }
+        {showToggleTheme && <ToggleTheme class="inline-flex h-11 w-11 items-center justify-center rounded-lg" />}
       </div>
+    </nav>
+    <div class="hidden items-center justify-end gap-3 md:col-start-2 md:row-start-1 md:flex xl:col-start-3">
+      {actions.map((action) => <Button {...action} class="whitespace-nowrap px-3 py-2.5 text-[15px] shadow-none" />)}
+      {
+        studentLogin && (
+          <a
+            class="inline-flex min-h-11 items-center whitespace-nowrap text-sm underline-offset-4 hover:underline"
+            href={studentLogin.href}
+          >
+            {studentLogin.text}
+            <span class="sr-only"> (opens HAiBL student portal)</span>
+          </a>
+        )
+      }
+      {
+        showToggleTheme && (
+          <ToggleTheme
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/80 hover:bg-white/10 hover:text-white"
+            iconClass="h-5 w-5"
+          />
+        )
+      }
+      {
+        showRssFeed && (
+          <a
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg"
+            aria-label="RSS Feed"
+            href={getAsset('/rss.xml')}
+          >
+            <Icon name="tabler:rss" class="h-5 w-5" />
+          </a>
+        )
+      }
     </div>
   </div>
 </header>

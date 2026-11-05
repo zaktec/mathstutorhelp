@@ -37,6 +37,8 @@ import { UI } from 'astrowind:config';
       }
     }
 
+    const originalBodyPaddingRight = document.body.style.paddingRight;
+
     const onLoad = function () {
       let lastKnownScrollPosition = window.scrollY;
       let ticking = true;
@@ -44,37 +46,47 @@ import { UI } from 'astrowind:config';
       const menuToggle = document.querySelector('[data-aw-toggle-menu]');
       const header = document.getElementById('header');
       const navigation = document.getElementById('main-navigation');
-      const mobileActions = document.querySelector('#header > div > div:last-child');
+      const setMenuLabel = (expanded) => {
+        const label = expanded ? 'Close menu' : 'Open menu';
+        menuToggle?.setAttribute('aria-label', label);
+        const hiddenLabel = menuToggle?.querySelector('[data-aw-menu-label]');
+        if (hiddenLabel) hiddenLabel.textContent = label;
+      };
 
       const closeMobileMenu = (restoreFocus = false) => {
         menuToggle?.classList.remove('expanded');
         menuToggle?.setAttribute('aria-expanded', 'false');
+        setMenuLabel(false);
         document.body.classList.remove('overflow-hidden');
+        document.body.style.paddingRight = originalBodyPaddingRight;
         header?.classList.remove('h-screen', 'expanded', 'bg-page');
         navigation?.classList.add('hidden');
-        mobileActions?.classList.add('hidden');
         if (restoreFocus && menuToggle instanceof HTMLElement) menuToggle.focus();
       };
 
-      attachEvent('#header nav', 'click', function () {
-        closeMobileMenu();
+      attachEvent('#header nav', 'click', function (event) {
+        if (event.target instanceof Element && event.target.closest('a[href]')) closeMobileMenu();
       });
 
       attachEvent('[data-aw-toggle-menu]', 'click', function (_, elem) {
         const headerBar = header?.querySelector(':scope > div:nth-child(2)');
         elem.classList.toggle('expanded');
         elem.setAttribute('aria-expanded', String(elem.classList.contains('expanded')));
+        setMenuLabel(elem.classList.contains('expanded'));
+        if (elem.classList.contains('expanded')) {
+          const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+          const bodyPadding = parseFloat(getComputedStyle(document.body).paddingRight) || 0;
+          document.body.style.paddingRight = `${bodyPadding + scrollbarWidth}px`;
+        } else {
+          document.body.style.paddingRight = originalBodyPaddingRight;
+        }
         document.body.classList.toggle('overflow-hidden');
         header?.classList.toggle('h-screen');
         header?.classList.toggle('expanded');
         header?.classList.toggle('bg-page');
         navigation?.classList.toggle('hidden');
-        mobileActions?.classList.toggle('hidden');
         if (headerBar instanceof HTMLElement) {
-          header?.style.setProperty('--aw-mobile-header-height', `${headerBar.getBoundingClientRect().height}px`);
-        }
-        if (mobileActions instanceof HTMLElement) {
-          header?.style.setProperty('--aw-mobile-actions-height', `${mobileActions.getBoundingClientRect().height}px`);
+          header?.style.setProperty('--aw-mobile-header-height', `${headerBar.getBoundingClientRect().bottom}px`);
         }
       });
 
@@ -176,8 +188,12 @@ import { UI } from 'astrowind:config';
       if (elem) {
         elem.classList.remove('expanded');
         elem.setAttribute('aria-expanded', 'false');
+        elem.setAttribute('aria-label', 'Open menu');
+        const hiddenLabel = elem.querySelector('[data-aw-menu-label]');
+        if (hiddenLabel) hiddenLabel.textContent = 'Open menu';
       }
       document.body.classList.remove('overflow-hidden');
+      document.body.style.paddingRight = originalBodyPaddingRight;
       document.getElementById('header')?.classList.remove('h-screen');
       document.getElementById('header')?.classList.remove('expanded');
       document.querySelector('#header nav')?.classList.add('hidden');

@@ -5,7 +5,7 @@ export interface Props {
 }
 
 const {
-  label = 'Toggle Menu',
+  label = 'Open menu',
   class: className = 'flex flex-col h-12 w-12 rounded justify-center items-center cursor-pointer group',
 } = Astro.props;
 ---
@@ -18,7 +18,7 @@ const {
   aria-expanded="false"
   data-aw-toggle-menu
 >
-  <span class="sr-only">{label}</span>
+  <span class="sr-only" data-aw-menu-label>{label}</span>
   <slot>
     <span
       aria-hidden="true"

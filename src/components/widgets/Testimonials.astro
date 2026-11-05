@@ -25,13 +25,13 @@ const {
   <div class:list={['grid gap-6', testimonials.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3']}>
     {
       testimonials &&
-        testimonials.map(({ title, testimonial, name, job, image }) => (
+        testimonials.map(({ title, testimonial, name, job, image, area, yearGroup, result, placeholder }) => (
           <div class="flex h-auto intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
             <div class="flex flex-col p-4 md:p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-600">
               {title && <h3 class="text-lg font-medium leading-6 pb-4">{title}</h3>}
               {testimonial && (
                 <blockquote class="flex-auto">
-                  <p class="text-muted">" {testimonial} "</p>
+                  <p class="text-muted">{placeholder ? testimonial : `“${testimonial}”`}</p>
                 </blockquote>
               )}
 
@@ -58,6 +58,9 @@ const {
                 <div class="grow ml-3 rtl:ml-0 rtl:mr-3">
                   {name && <p class="text-base font-semibold">{name}</p>}
                   {job && <p class="text-xs text-muted">{job}</p>}
+                  {area && <p class="text-xs text-muted">{area}</p>}
+                  {yearGroup && <p class="text-xs text-muted">{yearGroup}</p>}
+                  {result && <p class="mt-2 text-sm font-semibold">{result}</p>}
                 </div>
               </div>
             </div>

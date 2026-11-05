@@ -9,9 +9,9 @@ import { bookingLinks, contactDetails, courseSchedule } from '~/utils/siteDetail
 import { siteImages } from '~/data/images';
 
 const metadata = {
-  title: 'GCSE Computer Science Tuition & Manchester Coding Club',
+  title: 'GCSE Computer Science & Manchester Coding Club',
   description:
-    'GCSE Computer Science tutoring in theory, programming and exam technique, alongside a Manchester Python coding club for ages 13–17.',
+    'GCSE Computer Science tuition and Manchester Coding Club for ages 13–17. Starting January 2027. Register interest in beginner Python coding.',
 };
 
 const interestFormUrl = bookingLinks.codingClassForm;
@@ -27,7 +27,7 @@ const courseSchema = {
   '@context': 'https://schema.org',
   '@type': 'Course',
   '@id': 'https://mathstutorhelp.com/computer-science/#coding-club',
-  name: 'Manchester Python Coding Club for Ages 13–17',
+  name: 'Manchester Coding Club',
   description:
     'A six-session beginner Python coding club in Manchester for ages 13–17, covering practical programs, logical reasoning and problem solving.',
   provider: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
@@ -47,7 +47,7 @@ const courseSchema = {
 
   <Hero
     tagline="Computer Science & Coding"
-    title="GCSE Computer Science Tuition & Python Coding"
+    title="GCSE Computer Science Tuition & Manchester Coding Club"
     subtitle="Build confidence in GCSE Computer Science with personal tutoring, or learn Python from scratch in our Manchester Coding Club for ages 13–17."
     actions={[
       {
@@ -91,7 +91,7 @@ const courseSchema = {
               <li>Bring a laptop</li>
             </ul>
             <p class="mt-4 text-sm leading-6 text-muted dark:text-slate-300">
-              {courseSchedule.venue.name}, Manchester · Starting {courseSchedule.coding.startDate}. Exact date and time
+              {courseSchedule.venue.name}, Manchester · Starting January 2027 – register interest. Exact date and time
               to be confirmed.
             </p>
           </div>

@@ -3,7 +3,7 @@ import { onlinePackages, onlineCoursePrices } from '~/utils/onlineCourses';
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import { Icon } from 'astro-icon/components';
-import { bookingLinks, contactDetails } from '~/utils/siteDetails';
+import { bookingLinks, contactDetails, examBoards } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'Contact MathsTutorHelp | Manchester Maths Tutor',
@@ -44,7 +44,7 @@ const applicationForms = [
   },
   {
     title: 'Manchester Coding Club',
-    description: 'Register interest in the small-group Python coding course for students aged 13–17.',
+    description: 'Starting January 2027 – register interest. Small-group Python coding for students aged 13–17.',
     action: 'Open coding class form',
     href: bookingLinks.codingClassForm,
   },
@@ -190,7 +190,9 @@ const contactPageSchema = {
                   <option value="computer-science">GCSE Computer Science tutoring</option>
                   <option value="group-maths">Other group maths tuition</option>
                   <option value="one-to-one">Live one-to-one maths tuition</option>
-                  <option value="online">Online maths course memberships / one-off access</option>
+                  <option value="online">Online Maths Courses / one-off access</option>
+                  <option value="functional-skills">Functional Skills Maths tuition</option>
+                  <option value="a-level">A-Level Maths tuition</option>
                   <option value="general">General question</option>
                 </select>
               </div>
@@ -324,10 +326,7 @@ const contactPageSchema = {
                         name="examBoard"
                       >
                         <option value="">Not sure</option>
-                        <option>AQA</option>
-                        <option>Edexcel</option>
-                        <option>OCR</option>
-                        <option>Cambridge IGCSE</option>
+                        {examBoards.map((board) => <option>{board}</option>)}
                         <option>Other</option>
                       </select>
                     </div>
@@ -462,7 +461,9 @@ const contactPageSchema = {
     'computer-science': 'GCSE Computer Science tutoring',
     'group-maths': 'Other group maths tuition',
     'one-to-one': 'Live one-to-one maths tuition',
-    online: 'Online maths course membership / one-off access',
+    online: 'Online Maths Courses / one-off access',
+    'functional-skills': 'Functional Skills Maths tuition',
+    'a-level': 'A-Level Maths tuition',
     general: 'General question',
   };
 
@@ -483,8 +484,21 @@ const contactPageSchema = {
   }
   const requestedLevel = new URLSearchParams(window.location.search).get('level');
   const enquiryMessage = document.querySelector<HTMLTextAreaElement>('#message');
-  if (requestedEnquiry === 'one-to-one' && requestedLevel === 'a-level' && enquiryMessage && !enquiryMessage.value) {
-    enquiryMessage.value = 'I am interested in A-Level Maths tuition.\n';
+  const levelLabels: Record<string, string> = {
+    ks3: 'KS3 Maths',
+    gcse: 'GCSE Maths',
+    igcse: 'IGCSE Maths',
+    'functional-skills': 'Functional Skills Maths',
+    'a-level': 'A-Level Maths',
+  };
+  if (
+    requestedEnquiry === 'one-to-one' &&
+    requestedLevel &&
+    levelLabels[requestedLevel] &&
+    enquiryMessage &&
+    !enquiryMessage.value
+  ) {
+    enquiryMessage.value = `I am interested in ${levelLabels[requestedLevel]} tuition.\n`;
   }
   const tuitionEnquiries = new Set([
     'foundation',
@@ -493,6 +507,8 @@ const contactPageSchema = {
     'computer-science',
     'group-maths',
     'one-to-one',
+    'functional-skills',
+    'a-level',
     'online',
   ]);
   const updateConditionalFields = () => {
@@ -504,7 +520,9 @@ const contactPageSchema = {
     const showOnlinePlan = selectedEnquiry === 'online';
     onlinePlanField?.classList.toggle('hidden', !showOnlinePlan);
     if (onlinePlan) onlinePlan.disabled = !showOnlinePlan;
-    const showLessonFormat = selectedEnquiry === 'one-to-one' || selectedEnquiry === 'computer-science';
+    const showLessonFormat = ['one-to-one', 'computer-science', 'functional-skills', 'a-level'].includes(
+      selectedEnquiry
+    );
     lessonFormatField?.classList.toggle('hidden', !showLessonFormat);
     if (lessonFormat) lessonFormat.disabled = !showLessonFormat;
   };

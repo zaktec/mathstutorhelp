@@ -10,7 +10,7 @@ import { siteImages } from '~/data/images';
 import { contactDetails, tuitionPrices } from '~/utils/siteDetails';
 
 const metadata = {
-  title: 'Online Maths Tuition & Courses',
+  title: 'Online Maths Courses',
   description:
     'Online course memberships and live tuition for Year 6, KS3, GCSE, IGCSE, Functional Skills and A-Level Maths, plus Maths Challenge and Python pathways.',
 };
@@ -30,7 +30,7 @@ const onlineServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': 'https://mathstutorhelp.com/online-tuition/#service',
-  name: 'Online Maths Tuition and Course Memberships',
+  name: 'Online Maths Courses',
   url: 'https://mathstutorhelp.com/online-tuition/',
   provider: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
   areaServed: 'United Kingdom',
@@ -41,6 +41,12 @@ const onlineServiceSchema = {
       name: `${plan.title} monthly membership`,
       price: String(plan.monthlyAmount),
       priceCurrency: 'GBP',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(plan.monthlyAmount),
+        priceCurrency: 'GBP',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+      },
     })),
     {
       '@type': 'Offer',
@@ -53,6 +59,12 @@ const onlineServiceSchema = {
       name: 'Live one-to-one online tuition per hour',
       price: tuitionPrices.online.amount.replace('£', ''),
       priceCurrency: 'GBP',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: tuitionPrices.online.amount.replace('£', ''),
+        priceCurrency: 'GBP',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'HUR' },
+      },
     },
   ],
 };
@@ -63,7 +75,7 @@ const onlineServiceSchema = {
 
   <Hero
     tagline="MathsTutorHelp Online"
-    title="Online Maths Tuition & Course Memberships"
+    title="Online Maths Courses"
     subtitle={`Live one-to-one maths tuition at ${tuitionPrices.online.display}, or an online course membership from ${onlinePackages[0].price}. Choose the support that fits the student.`}
     actions={[
       {
@@ -103,7 +115,7 @@ const onlineServiceSchema = {
         <article
           class="rounded-lg border border-primary/30 bg-white p-6 shadow-sm dark:border-teal-300 dark:bg-slate-800"
         >
-          <h3 class="text-xl font-bold text-gray-950 dark:text-white">Online Course Memberships</h3>
+          <h3 class="text-xl font-bold text-gray-950 dark:text-white">Online Maths Courses</h3>
           <p class="mt-3 leading-7 text-muted dark:text-slate-300">
             One selected course with weekly materials, practice tasks and tutor review. Compare live lesson support
             below.
@@ -126,7 +138,7 @@ const onlineServiceSchema = {
   <section class="bg-white py-14 dark:bg-slate-900">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Online Courses</p>
+        <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Online Maths Courses</p>
         <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white md:text-4xl">
           Choose Your Course
         </h2>
@@ -150,6 +162,17 @@ const onlineServiceSchema = {
           href="/coding-problem-solving/">Explore the three-level Python pathway</a
         >, from beginner basics to larger projects. If you have already completed beginner coding, ask which pathway
         level suits you.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-2xl font-bold">Interested in Learning with a Group?</h2>
+      <p class="mt-3 leading-7 text-muted">
+        You can <a class="underline" href="/online-group-classes/">enquire about online GCSE Maths groups</a>. Group
+        enquiries are separate from course memberships and live one-to-one tuition. Ask about suitable times and
+        availability before choosing a format.
       </p>
     </div>
   </section>

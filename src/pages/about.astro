@@ -5,14 +5,15 @@ import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
+import { tuitionTestimonials } from '~/data/testimonials';
 import { getPermalink } from '~/utils/permalinks';
 import { bookingLinks, contactDetails, courseSchedule, ctaLabels } from '~/utils/siteDetails';
 import { siteImages } from '~/data/images';
 
 const metadata = {
-  title: 'About Mr Sheraz | Qualified Maths Teacher Manchester',
+  title: 'About Mr Sheraz | Manchester Maths Teacher',
   description:
-    'Learn about MathsTutorHelp and Mr Sheraz, a qualified and DBS-checked maths teacher providing GCSE, IGCSE, Functional Skills, A-Level maths tuition and beginner coding support in Manchester and online.',
+    'Meet Mr Sheraz, a qualified, DBS-checked maths teacher offering KS3 to A-Level tuition in Manchester and online. Learn about his teaching approach.',
 };
 
 const consultationBookingUrl = bookingLinks.freeConsultation;
@@ -188,29 +189,7 @@ const personSchema = {
     title="What Families Say"
     subtitle="Feedback shared with permission. Names are withheld for student and family privacy."
     classes={{ container: 'py-8 md:py-10 lg:py-12' }}
-    testimonials={[
-      {
-        title: 'More confidence with exam questions',
-        testimonial:
-          'Mr Sheraz explains topics clearly and gives my child the confidence to try exam questions independently.',
-        name: 'GCSE parent',
-        job: 'Manchester',
-      },
-      {
-        title: 'Confidence improved',
-        testimonial:
-          'The lessons are structured and calm. We can see better confidence and stronger exam technique each week.',
-        name: 'Year 11 parent',
-        job: 'Levenshulme',
-      },
-      {
-        title: 'Helpful exam practice',
-        testimonial:
-          'I understand the methods much better now, especially when working through past-paper questions step by step.',
-        name: 'A-Level student',
-        job: 'Online tuition',
-      },
-    ]}
+    testimonials={tuitionTestimonials}
   />
 
   <Features
@@ -235,6 +214,18 @@ const personSchema = {
       },
     ]}
   />
+
+  <section class="px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-2xl font-bold">More About MathsTutorHelp</h2>
+      <p class="mt-3 leading-7 text-muted">
+        See <a class="underline" href="/gallery/">photos of the classroom and learning resources</a>. If you would like
+        to support students as a tutor, helper or volunteer, read about <a class="underline" href="/work-with-mth/"
+          >working with MathsTutorHelp</a
+        >.
+      </p>
+    </div>
+  </section>
 
   <CallToAction
     title="Ready to Discuss Maths Tuition?"

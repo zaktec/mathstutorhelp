@@ -137,6 +137,10 @@ export interface Price {
 }
 
 export interface Testimonial {
+  area?: string;
+  yearGroup?: string;
+  result?: string;
+  placeholder?: boolean;
   title?: string;
   testimonial?: string;
   name?: string;

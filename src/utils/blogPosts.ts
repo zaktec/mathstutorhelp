@@ -234,7 +234,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'new-gcse-maths-curriculum-changes',
     updatedDate: '2026-10-21',
-    title: 'GCSE Maths Skills: Problem Solving and Clear Working',
+    title: 'GCSE Maths: Problem Solving and Clear Working',
     date: '2024-06-05',
     image: '/images/blog/new-gcse-maths-curriculum-changes.jpg',
     imageAlt: 'GCSE Maths curriculum changes banner',
