@@ -32,8 +32,8 @@ export const tuitionPrices = {
   },
   smallGroup: {
     amount: '£20',
-    unit: 'per lesson',
-    display: '£20 per lesson',
+    unit: 'per 1-hour lesson',
+    display: '£20 per 1-hour lesson',
     advanceBlock: '£100 for six consecutive lessons (save £20)',
   },
   online: {
@@ -62,7 +62,7 @@ export const courseSchedule = {
     maximumStudents: 6,
   },
   coding: {
-    startDate: 'January 2027',
+    startDate: 'To be confirmed',
     endDate: 'Coming soon',
     day: 'Coming soon',
     time: 'Coming soon',
@@ -73,6 +73,5 @@ export const courseSchedule = {
   },
 };
 
-export const oneToOneLocation =
-  'In-person tuition is based in Levenshulme, Manchester. Ask Mr Sheraz for the lesson venue before booking.';
+export const oneToOneLocation = 'In-person lessons are available within 3 miles of Levenshulme, Manchester.';
 export const examBoards = ['AQA', 'Edexcel', 'OCR', 'Cambridge IGCSE'];

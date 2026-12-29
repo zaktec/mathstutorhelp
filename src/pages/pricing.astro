@@ -43,18 +43,18 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
 
   <Features
     title="Tuition Prices"
-    subtitle="Choose the lesson format that best fits the student, timetable and learning goals."
+    subtitle="One-to-one rates also apply to A-Level Maths, subject to availability."
     columns={3}
     items={[
       {
         title: 'Online Tutoring',
-        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.online.display}</strong><br />Flexible online maths tuition for GCSE, IGCSE, Functional Skills and A-Level students.`,
+        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.online.display}</strong><br />GCSE, IGCSE, Functional Skills and A-Level Maths.`,
         icon: 'tabler:device-laptop',
         callToAction: { text: 'Ask About Online Tuition', href: contactUrl },
       },
       {
         title: 'In-Person Tutoring',
-        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.oneToOne.display}</strong><br />Personal maths support with clear explanations and practice. ${oneToOneLocation}`,
+        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.oneToOne.display}</strong><br />${oneToOneLocation}`,
         icon: 'tabler:user-check',
         callToAction: { text: 'Ask About In-Person Tuition', href: contactUrl },
       },
@@ -72,16 +72,8 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
       class="mx-auto max-w-6xl rounded-lg border border-primary/20 bg-brand-soft p-6 dark:border-slate-700 dark:bg-slate-800"
     >
       <h2 id="booking-heading" class="text-2xl font-bold">How booking works</h2>
-      <p class="mt-3">Book a free consultation to discuss suitable lessons and availability.</p>
-      <ol class="mt-4 list-decimal space-y-3 pl-5">
-        <li>Share the student’s level, goals and preferred lesson format.</li>
-        <li>Ask about suitable lesson times, lesson length and the venue or online joining details.</li>
-        <li>Confirm when and how to pay, cancellation notice and any block-booking expiry before you book.</li>
-      </ol>
-      <p class="mt-4">
-        Payment and cancellation arrangements are confirmed when booking. Please ask about the terms for a six-lesson
-        block before paying.
-      </p>
+      <p class="mt-3">Discuss your level, goals, lesson times and joining details in a free consultation.</p>
+      <p class="mt-4">Message me and I'll explain how it works before you pay.</p>
       <p class="mt-4">
         <a class="font-semibold text-primary underline dark:text-teal-200" href="/terms/">Read the Terms</a>
       </p>
@@ -90,93 +82,28 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
 
   <Features
     title="Online Maths Courses"
-    subtitle="Monthly memberships include one selected course or pathway level."
+    subtitle="One course or pathway level, weekly worksheets, tutor review and limited WhatsApp support."
     columns={3}
     items={onlinePackages.map((plan) => ({
       title: `${plan.title} — ${plan.price}`,
-      description: `${plan.detail} ${plan.liveLessons}.`,
+      description: `${plan.liveLessons}.${plan.title === 'Bronze' ? '' : ' Personalised practice and progress guidance included.'}`,
       callToAction: { text: `Explore ${plan.title}`, href: '/online-tuition/#plans', variant: 'link' as const },
     }))}
   />
 
-  <Features
-    title="What Is Included?"
-    subtitle="Lessons focus on understanding, confidence and exam progress."
-    columns={3}
-    items={[
-      {
-        title: 'Clear explanations',
-        description: 'Topics are broken down step by step so students understand how and when to use each method.',
-        icon: 'tabler:list-check',
-      },
-      {
-        title: 'Exam practice',
-        description: 'GCSE, IGCSE and A-Level students practise exam-style questions and written working.',
-        icon: 'tabler:file-check',
-      },
-      {
-        title: 'Personalised support',
-        description: 'Tuition is adapted to the student’s current level, goals and confidence.',
-        icon: 'tabler:user',
-      },
-      {
-        title: 'Worksheets and resources',
-        description: 'Students receive suitable practice tasks and revision materials where needed.',
-        icon: 'tabler:book',
-      },
-      {
-        title: 'Parent updates',
-        description: 'Parents can request updates on progress, focus areas and next steps.',
-        icon: 'tabler:message-circle',
-      },
-      {
-        title: 'Flexible lesson options',
-        description: 'Online, in-person and group class routes are available depending on availability.',
-        icon: 'tabler:calendar',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-brand-soft dark:bg-transparent"></div>
-    </Fragment>
-  </Features>
-
   <FAQs
     title="Pricing FAQs"
-    subtitle="Common questions about lesson prices and booking."
-    columns={2}
+    columns={1}
     items={[
       {
-        title: 'Where is one-to-one tuition held?',
-        description: oneToOneLocation,
-      },
-      {
-        title: 'Is there a free consultation?',
-        description:
-          'Yes. You can book a free consultation to discuss the student level, goals and best lesson option.',
-      },
-      {
-        title: `Do group classes cost ${tuitionPrices.smallGroup.display}?`,
-        description: `Yes. Group lessons are ${tuitionPrices.smallGroup.display} pay as you go, or ${tuitionPrices.smallGroup.advanceBlock} with advance block booking.`,
-      },
-      {
         title: 'Can we switch between online and in-person tuition?',
-        description: 'Yes, where availability allows. Many families choose the format that fits their timetable.',
-      },
-      {
-        title: 'How much is A-Level tuition?',
-        description: `One-to-one A-Level tuition follows the same standard rates: ${tuitionPrices.online.display} online or ${tuitionPrices.oneToOne.display} in person, subject to availability.`,
-      },
-      {
-        title: 'How do I book?',
-        description: 'Use the contact page or the class booking links to request a place or ask about availability.',
+        description: 'Yes, where availability allows.',
       },
     ]}
   />
 
   <CallToAction
     title="Ready to Choose a Tuition Option?"
-    subtitle="Tell us the student level, preferred lesson format and the topics that need support."
     actions={[
       {
         variant: 'primary',

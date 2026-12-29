@@ -44,8 +44,9 @@ const applicationForms = [
   },
   {
     title: 'Manchester Coding Club',
-    description: 'Starting January 2027 – register interest. Small-group Python coding for students aged 13–17.',
-    action: 'Open coding class form',
+    description:
+      'Small-group Python programming for students aged 13–17. Places are not open yet. Register interest for confirmed dates.',
+    action: 'Open Manchester Coding Club form',
     href: bookingLinks.codingClassForm,
   },
   {
@@ -380,7 +381,7 @@ const contactPageSchema = {
                 />
                 <label for="consent" class="cursor-pointer text-sm leading-6 text-gray-700 dark:text-slate-300">
                   I agree for MathsTutorHelp to use these details to respond to my enquiry. Information submitted here
-                  is processed using Hai-BL as explained in the <a
+                  is processed using HAiBL as explained in the <a
                     class="font-semibold text-primary underline"
                     href="/privacy/">privacy policy</a
                   >.
@@ -428,7 +429,7 @@ const contactPageSchema = {
                 <p class="mt-2 grow text-sm leading-6 text-muted dark:text-slate-300">{description}</p>
                 <a class="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline" href={href}>
                   {action}
-                  {isExternal && <span class="sr-only"> (opens the Hai-BL registration platform)</span>}
+                  {isExternal && <span class="sr-only"> (opens the HAiBL registration platform)</span>}
                   <Icon name={isExternal ? 'tabler:external-link' : 'tabler:arrow-right'} class="h-4 w-4" />
                 </a>
               </div>
@@ -436,8 +437,7 @@ const contactPageSchema = {
           }
         </div>
         <p class="mt-5 text-sm text-muted dark:text-slate-400">
-          Forms marked with the external-link icon leave MathsTutorHelp and continue to the Hai‑BL registration
-          platform.
+          Forms marked with the external-link icon leave MathsTutorHelp and continue to the HAiBL registration platform.
         </p>
       </details>
     </div>

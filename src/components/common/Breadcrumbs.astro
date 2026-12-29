@@ -27,7 +27,9 @@ const labelMap: Record<string, string> = {
   'gcse-classes': 'Group Classes',
   'gcse-revision-class-higher-manchester': 'GCSE Higher Maths Classes',
   'gcse-foundation-maths-classes-manchester': 'GCSE Foundation Maths Classes',
-  'computer-science': 'Computer Science & Coding',
+  'computer-science': 'Computer Science',
+  'coding-problem-solving': 'Python Programming Pathway',
+  'coding-problem-solving-part-2': 'Programming and Problem Solving Part 2',
   safeguarding: 'Safeguarding',
   privacy: 'Privacy Policy',
   terms: 'Terms',
@@ -40,7 +42,12 @@ const toTitle = (slug: string) =>
     .split('-')
     .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+    .join(' ')
+    .replace(/\bgcse\b/gi, 'GCSE')
+    .replace(/\bigcse\b/gi, 'IGCSE')
+    .replace(/\bks3\b/gi, 'KS3')
+    .replace(/\ba level\b/gi, 'A-Level')
+    .replace(/\bmathstutorhelp\b/gi, 'MathsTutorHelp');
 
 const segments = cleanPath.split('/').filter(Boolean);
 const nonRouteParents = new Set(['blog/page', 'blog/tag']);

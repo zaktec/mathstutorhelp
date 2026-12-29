@@ -81,13 +81,13 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
   <div class="absolute inset-0"></div>
   <div
     class:list={[
-      'relative py-3 px-3 md:px-4 lg:px-6 mx-auto w-full',
+      'relative py-2 px-3 md:px-4 lg:px-6 mx-auto w-full',
       isDark ? 'text-white' : 'text-default',
       {
         'md:flex md:justify-between': position !== 'center',
       },
       {
-        'md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-center xl:gap-x-3 xl:grid-cols-[auto_minmax(0,1fr)_auto]':
+        'md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-center min-[72rem]:gap-x-3 min-[72rem]:grid-cols-[auto_minmax(0,1fr)_auto]':
           position === 'center',
       },
       {
@@ -106,7 +106,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
     <nav
       id="main-navigation"
       class:list={[
-        'items-center w-full hidden md:flex md:col-span-2 md:row-start-2 xl:col-span-1 xl:row-start-1 xl:col-start-2 overflow-y-auto overflow-x-hidden md:overflow-visible md:justify-self-center md:justify-center',
+        'items-center w-full hidden md:flex md:col-span-2 md:row-start-2 min-[72rem]:col-span-1 min-[72rem]:row-start-1 min-[72rem]:col-start-2 overflow-y-auto overflow-x-hidden md:overflow-visible md:justify-self-center md:justify-center',
         isDark ? 'text-white' : 'text-default',
       ]}
       aria-label="Main navigation"
@@ -124,7 +124,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
                 <>
                   <button
                     type="button"
-                    class="hover:text-link dark:hover:text-white px-2 py-3 md:px-1.5 flex items-center whitespace-nowrap"
+                    class="hover:text-link dark:hover:text-white px-2 py-2 md:px-1.5 flex items-center whitespace-nowrap"
                   >
                     {text}{' '}
                     <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
@@ -154,7 +154,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
               ) : (
                 <a
                   class:list={[
-                    'hover:text-link dark:hover:text-white px-2 py-3 md:px-1.5 flex items-center whitespace-nowrap',
+                    'hover:text-link dark:hover:text-white px-2 py-2 md:px-1.5 flex items-center whitespace-nowrap',
                     { 'aw-link-active text-accent': isActivePath(href) },
                   ]}
                   href={href}
@@ -179,8 +179,8 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
         {showToggleTheme && <ToggleTheme class="inline-flex h-11 w-11 items-center justify-center rounded-lg" />}
       </div>
     </nav>
-    <div class="hidden items-center justify-end gap-3 md:col-start-2 md:row-start-1 md:flex xl:col-start-3">
-      {actions.map((action) => <Button {...action} class="whitespace-nowrap px-3 py-2.5 text-[15px] shadow-none" />)}
+    <div class="hidden items-center justify-end gap-2 md:col-start-2 md:row-start-1 md:flex min-[72rem]:col-start-3">
+      {actions.map((action) => <Button {...action} class="whitespace-nowrap px-3 py-2 text-sm shadow-none" />)}
       {
         studentLogin && (
           <a

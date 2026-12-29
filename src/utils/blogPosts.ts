@@ -354,8 +354,6 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
-export const getBlogPost = (slug: string) => blogPosts.find((post) => post.slug === slug);
-
 export const getBlogTags = () => [...new Set(blogPosts.flatMap((post) => post.tags))].sort();
 
 export const getRelatedPosts = (post: BlogPost, limit = 3) =>

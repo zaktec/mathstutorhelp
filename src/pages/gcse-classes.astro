@@ -1,13 +1,11 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
-import Features from '~/components/widgets/Features.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { getGcseLessonSchedule } from '~/utils/gcseSchedule';
-import { bookingLinks, contactDetails, courseSchedule, tuitionPrices } from '~/utils/siteDetails';
+import { bookingLinks, contactDetails, courseSchedule } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'GCSE Maths Group Classes Levenshulme',
@@ -19,8 +17,6 @@ const interestFormUrl = bookingLinks.groupClassForm;
 const enquiryLabel = 'Enquire About a Class Place';
 const higherClassUrl = getPermalink('/gcse-revision-class-higher-manchester');
 const foundationClassUrl = getPermalink('/gcse-foundation-maths-classes-manchester');
-const contactUrl = getPermalink('/contact');
-const onlineTuitionUrl = `${getPermalink('/maths-tuition')}#tuition-options`;
 const codingCourseUrl = getPermalink('/computer-science');
 const whatsappMessage = encodeURIComponent(
   "Hi Mr Sheraz, I'm interested in the GCSE Maths group classes. The student is in Year __, currently working at grade __ and targeting grade __."
@@ -73,7 +69,7 @@ const courseSchema = {
   <Hero
     tagline="MathsTutorHelp Group Classes"
     title="GCSE Maths Group Classes in Levenshulme"
-    subtitle={`Foundation grades 3–5 and Higher grades 6–9 at ${courseSchedule.venue.name}, Manchester.<br /><strong>${tuitionPrices.smallGroup.display} or £100 for six consecutive lessons paid in advance</strong>`}
+    subtitle="Foundation grades 3–5 and Higher grades 6–9 for Year 10 and Year 11 students."
     actions={[
       {
         variant: 'primary',
@@ -85,11 +81,7 @@ const courseSchema = {
     ]}
   >
     <Fragment slot="content">
-      <p class="mb-4 font-semibold">Join during the year, subject to availability. No need to book the whole course.</p>
-      <p class="text-sm text-muted">
-        Send an enquiry and Mr Sheraz will contact you about availability and the next steps. No payment is required to
-        enquire; your place is confirmed before you attend.
-      </p>
+      <p>Join during the year, subject to availability; no need to book the whole course.</p>
     </Fragment>
   </Hero>
 
@@ -101,9 +93,7 @@ const courseSchema = {
           Choose the Right Group Class
         </h2>
         <p class="mt-4 text-base leading-7 text-muted dark:text-slate-300">
-          Choose the tier your child studies at school. Both groups are for Year 10 and Year 11 students who benefit
-          from clear explanations, a weekly routine and guided exam practice. If you are unsure of the tier, ask us
-          before booking.
+          Choose your child’s school tier, or ask Mr Sheraz if you are unsure.
         </p>
       </div>
 
@@ -114,22 +104,18 @@ const courseSchema = {
           <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Grades 3–5</p>
           <h3 class="mt-2 text-2xl font-bold text-gray-950 dark:text-white">GCSE Foundation Maths Class</h3>
           <p class="mt-3 text-base leading-7 text-muted dark:text-slate-300">
-            For Foundation Tier students who need stronger core methods, steady practice and confidence with exam-style
-            questions.
+            Strengthen core methods with exam practice and an extension towards Grade 5.
           </p>
           <ul class="mt-4 space-y-2 text-sm font-semibold text-gray-800 dark:text-slate-200">
             <li>Sundays, {courseSchedule.gcse.foundationTime}</li>
-            <li>Exam-style practice with an extension towards Grade 5</li>
           </ul>
           <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a class="btn-primary justify-center" href={interestFormUrl}>{enquiryLabel}</a>
-            <a class="btn-secondary justify-center" href={foundationClassUrl}>View Foundation Programme</a>
+            <a class="btn-primary justify-center" href={interestFormUrl}>Enquire</a>
+            <a
+              class="inline-flex min-h-11 items-center justify-center font-semibold text-primary underline dark:text-teal-200"
+              href={foundationClassUrl}>View programme</a
+            >
           </div>
-          <a
-            class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline dark:text-teal-200"
-            href="/downloads/MathsTutorHelp-GCSE-Foundation-Revision-Programme-2026-27.pdf"
-            download>Download Foundation Programme (PDF)</a
-          >
         </article>
 
         <article
@@ -138,88 +124,45 @@ const courseSchema = {
           <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Grades 6–9</p>
           <h3 class="mt-2 text-2xl font-bold text-gray-950 dark:text-white">GCSE Higher Maths Class</h3>
           <p class="mt-3 text-base leading-7 text-muted dark:text-slate-300">
-            For Higher Tier students who need topic revision, harder exam questions and clearer problem-solving methods.
+            Revise harder topics and problem-solving methods, with core-topic practice on the portal.
           </p>
           <ul class="mt-4 space-y-2 text-sm font-semibold text-gray-800 dark:text-slate-200">
             <li>Sundays, {courseSchedule.gcse.higherTime}</li>
-            <li>Focus on grades 6–9, with core-topic practice on the portal</li>
           </ul>
           <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a class="btn-primary justify-center" href={interestFormUrl}>{enquiryLabel}</a>
-            <a class="btn-secondary justify-center" href={higherClassUrl}>View Higher Programme</a>
+            <a class="btn-primary justify-center" href={interestFormUrl}>Enquire</a>
+            <a
+              class="inline-flex min-h-11 items-center justify-center font-semibold text-primary underline dark:text-teal-200"
+              href={higherClassUrl}>View programme</a
+            >
           </div>
-          <a
-            class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline dark:text-teal-200"
-            href="/downloads/MathsTutorHelp-GCSE-Higher-Revision-Programme-2026-27.pdf"
-            download>Download Higher Programme (PDF)</a
-          >
         </article>
       </div>
 
       <div class="mt-6 rounded-lg border border-gray-200 bg-brand-soft p-5 dark:border-slate-700 dark:bg-slate-800">
-        <h3 class="text-xl font-bold">Included in Both Programmes</h3>
-        <p class="mt-3">
-          {courseSchedule.venue.address} · Maximum {courseSchedule.gcse.maximumStudents} learners in each group.
+        <h3 class="text-xl font-bold">Practical Details</h3>
+        <p class="mt-3">Levenshulme High School, M19 1FS. No more than 6 in each group.</p>
+        <p class="mt-3">£20 per lesson, or £100 for six lessons paid in advance.</p>
+        <p class="mt-3 text-sm text-muted">
+          Classes run on Sundays until 13 June 2027, with breaks for holidays. You don't pay for holiday weeks.
         </p>
-        <p class="mt-2 text-sm text-muted">
-          30 lessons per tier, {courseSchedule.gcse.startDate}–{courseSchedule.gcse.endDate}, on scheduled Sundays.
+        <p class="mt-3 text-sm text-muted">
+          Can't make a lesson? Let me know as early as you can and I'll do my best to help.
         </p>
-        <p class="mt-3">
-          {tuitionPrices.smallGroup.display} pay as you go, or {tuitionPrices.smallGroup.advanceBlock} paid in advance. Holiday
-          weeks are not charged and do not break a six-lesson booking.
-        </p>
-      </div>
-
-      <div
-        class="mt-6 rounded-lg border border-primary/20 bg-white p-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800"
-      >
-        <p class="text-lg font-bold text-gray-950 dark:text-white">Not sure which class is right?</p>
-        <p class="mt-2 text-base leading-7 text-muted dark:text-slate-300">
-          Tell Mr Sheraz your child’s year group, school tier, current grade and target grade. He will help you choose
-          suitable support.
-        </p>
-        <div class="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
-          <a class="btn-secondary justify-center" href={contactUrl}>Ask About Classes</a>
-          <a class="btn-secondary justify-center" href={whatsappUrl}>WhatsApp me on {contactDetails.phoneDisplay}</a>
-        </div>
       </div>
     </div>
   </section>
 
-  <Features
-    title="Teaching and Support Between Lessons"
-    subtitle="Clear methods in class, with practice and guidance to help students keep progressing."
-    columns={2}
-    items={[
-      {
-        title: 'An experienced teacher',
-        description:
-          'Taught by Mr Sheraz, a qualified and DBS-checked maths teacher with 15+ years of teaching experience.',
-        icon: 'tabler:school',
-      },
-      {
-        title: 'A diagnostic starting point',
-        description: 'Students joining during the year begin with a diagnostic check to identify where they need help.',
-        icon: 'tabler:clipboard-check',
-      },
-      {
-        title: 'Student and parent portal access',
-        description: 'Every learner has their own login for practice materials. Parents can access the portal too.',
-        icon: 'tabler:device-laptop',
-      },
-      {
-        title: 'Holiday practice',
-        description:
-          'GCSE exam papers are set for October half-term, Christmas and February half-term to support revision between lessons.',
-        icon: 'tabler:file-pencil',
-      },
-    ]}
-  />
+  <section class="mx-auto max-w-6xl px-4 py-8 text-center sm:px-6">
+    <p class="text-muted dark:text-slate-300">
+      New students start with a short check to find gaps, and get practice to do at home.
+    </p>
+  </section>
 
   <Testimonials
     tagline="Parent Feedback"
     title="Feedback on Maths Tuition"
-    subtitle="GCSE parents describe their experience of maths tuition with Mr Sheraz. Shared with permission; names withheld for privacy."
+    subtitle="Shared with permission; names withheld for privacy."
     classes={{ container: 'py-8 md:py-10 lg:py-12' }}
     testimonials={[
       {
@@ -229,66 +172,11 @@ const courseSchema = {
         name: 'GCSE parent',
         job: 'Manchester',
       },
-      {
-        title: 'Confidence improved',
-        testimonial:
-          'The lessons are structured and calm. We can see better confidence and stronger exam technique each week.',
-        name: 'Year 11 parent',
-        job: 'Levenshulme',
-      },
-    ]}
-  />
-
-  <FAQs
-    title="Group Class FAQs"
-    columns={2}
-    items={[
-      {
-        title: 'How much are GCSE group classes?',
-        description: `Small group classes are ${tuitionPrices.smallGroup.display}, or ${tuitionPrices.smallGroup.advanceBlock} with advance block booking.`,
-      },
-      {
-        title: 'Which class should my child choose?',
-        description:
-          'Choose the tier your child studies at school: Foundation targets grades 3–5 and Higher targets grades 6–9. If you are unsure, tell Mr Sheraz your child’s school tier, current grade and target grade before booking.',
-      },
-      {
-        title: 'Can my child join during the year?',
-        description: `Yes, subject to availability. Students joining during the year begin with a diagnostic check. The 30-lesson programmes cover ${courseSchedule.gcse.startDate}–${courseSchedule.gcse.endDate}.`,
-      },
-      {
-        title: 'Where are the classes held?',
-        description: `${courseSchedule.venue.address}.`,
-      },
-      {
-        title: 'How many students are in each class?',
-        description: `Each GCSE Maths group is limited to a maximum of ${courseSchedule.gcse.maximumStudents} students.`,
-      },
-      {
-        title: 'What happens after I enquire?',
-        description:
-          'No payment is required to enquire. Mr Sheraz will contact you about availability, the first lesson and payment arrangements. Your place and booking terms are confirmed before you attend.',
-      },
-      {
-        title: 'Do lessons run during school holidays?',
-        description:
-          'No lessons on 25 October 2026, 20 December 2026–10 January 2027, 14 February or 28 March 2027. Lessons run on 4 and 11 April and 30 May. Scheduled holiday weeks are not charged and do not count towards a six-lesson booking.',
-      },
-      {
-        title: 'What if my child misses a lesson?',
-        description:
-          'Contact Mr Sheraz as early as possible if your child will be absent. How a missed lesson affects a six-lesson booking, including any transfer or refund arrangements, is confirmed before you book.',
-      },
-      {
-        title: 'Is live online tuition available instead?',
-        description: `Students who prefer learning from home can view online tuition here: <a class="underline" href="${onlineTuitionUrl}">Online Maths Tuition</a>.`,
-      },
     ]}
   />
 
   <CallToAction
-    title="Enquire About a GCSE Class Place"
-    subtitle="Tell us your child’s year group, school tier and target grade. Mr Sheraz will contact you about suitable support and availability."
+    title="Not sure which class is right? Ask me."
     actions={[
       {
         variant: 'primary',
@@ -300,8 +188,8 @@ const courseSchema = {
     ]}
   />
   <div class="mx-auto max-w-4xl px-4 pb-8 text-center text-sm text-muted sm:px-6">
-    Also interested in coding? <a class="font-semibold text-primary underline dark:text-teal-200" href={codingCourseUrl}
-      >Explore the separate Manchester Coding Club for ages {courseSchedule.coding.ages}</a
+    <a class="font-semibold text-primary underline dark:text-teal-200" href={codingCourseUrl}
+      >Manchester Coding Club · Ages {courseSchedule.coding.ages}</a
     >.
   </div>
 </Layout>

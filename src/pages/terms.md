@@ -24,7 +24,7 @@ Services are aimed at school-age students, and adult learners where relevant, an
 
 ## Bookings and Payment
 
-- Lessons and classes are booked via the website, WhatsApp or the Hai-BL platform
+- Lessons and classes are booked via the website, WhatsApp or the HAiBL platform
 - Current prices are listed on our Pricing page; we will always confirm the price before a booking is finalised
 - Payment arrangements are confirmed when a booking is made, unless otherwise agreed
 - Group class places are reserved on a first-come, first-served basis and may require a deposit or advance booking to secure a place
@@ -56,8 +56,10 @@ Services are aimed at school-age students, and adult learners where relevant, an
 
 - Online course memberships are separate from live one-to-one tuition and in-person group classes
 - Each membership includes one selected course or pathway level unless additional access is agreed
-- Memberships are monthly with no long-term contract
-- The selected course, start date, billing date, renewal arrangements and cancellation effective date are confirmed before payment
+- Memberships are monthly.
+- You can cancel anytime. You won't be charged for the next month.
+- One-off course access lasts one year from the date of purchase.
+- The selected course, start date, billing date and renewal arrangements are confirmed before payment
 - Silver and Gold live lessons are scheduled subject to tutor availability
 - Rescheduling, missed-lesson, unused-lesson and refund arrangements are confirmed before the first payment
 - WhatsApp support is limited to short course questions and guidance and does not replace a live lesson

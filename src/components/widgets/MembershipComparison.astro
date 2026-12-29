@@ -31,8 +31,8 @@ const planEnquiryUrl = (plan: string) => {
         Compare Bronze, Silver and Gold
       </h2>
       <p class="mt-4 text-lg leading-8 text-muted dark:text-slate-300">
-        Every plan includes one course, weekly materials, worksheets, a topic checklist, tutor review and limited
-        WhatsApp support. Monthly billing; no long-term contract.
+        Each plan covers one course or pathway level, weekly materials, worksheets, practice tasks, a topic checklist
+        and tutor review of completed work.
       </p>
     </div>
 
@@ -50,7 +50,6 @@ const planEnquiryUrl = (plan: string) => {
             <h3 class="text-xl font-bold text-gray-950 dark:text-white">
               {item.title} — {item.subtitle}
             </h3>
-            <p class="mt-3 flex-1 text-muted dark:text-slate-300">{item.detail}</p>
             <p class="mt-6 text-3xl font-extrabold text-primary">{item.price}</p>
             {item.liveLessons && <p class="mt-2 font-semibold text-gray-950 dark:text-white">{item.liveLessons}</p>}
             {item.title !== 'Bronze' && (
@@ -66,8 +65,11 @@ const planEnquiryUrl = (plan: string) => {
       }
     </div>
     <p class="mx-auto mt-6 max-w-3xl text-center text-sm leading-6 text-muted dark:text-slate-300">
-      Standalone live tuition is booked separately. Membership pricing covers the course and ongoing tutor support as
-      well as any included lessons.
+      Limited WhatsApp support covers short course questions, normally answered within 24 hours; extra lessons are
+      booked separately.
+    </p>
+    <p class="mx-auto mt-3 max-w-3xl text-center text-sm leading-6 text-muted dark:text-slate-300">
+      Message me and I'll explain how it works before you pay.
     </p>
   </div>
 </section>

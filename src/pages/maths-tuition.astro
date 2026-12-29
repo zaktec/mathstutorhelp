@@ -96,7 +96,7 @@ const serviceSchema = {
   <Hero
     tagline="Maths Tuition Services"
     title="1-to-1 and Online Maths Tutor in Manchester – KS3 to A-Level"
-    subtitle="Structured maths support for KS3, GCSE, IGCSE, Functional Skills and A-Level students, taught by a qualified, DBS-checked teacher."
+    subtitle="Personal maths support with Mr Sheraz, a qualified, DBS-checked teacher with over 15 years’ experience."
     actions={[
       {
         variant: 'primary',
@@ -143,7 +143,7 @@ const serviceSchema = {
       <p class="mt-6 text-center text-sm leading-6 text-muted dark:text-slate-300">
         Same one-to-one rates for KS3, GCSE, IGCSE, Functional Skills and A-Level. Group block booking: {
           tuitionPrices.smallGroup.advanceBlock
-        }.
+        }.{' '}
         <a class="underline" href="/pricing/">See prices and booking information</a>.
       </p>
     </div>
@@ -151,7 +151,7 @@ const serviceSchema = {
 
   <Testimonials
     title="What Parents and Students Say"
-    testimonials={tuitionTestimonials}
+    testimonials={tuitionTestimonials.slice(0, 1)}
     classes={{ container: 'py-8 md:py-10' }}
   />
 
@@ -160,23 +160,20 @@ const serviceSchema = {
     items={[
       {
         title: '1. Free consultation',
-        description:
-          'Tell me the student’s level, goals and exam dates. We can discuss one-to-one or online support and the topics they find difficult.',
+        description: 'Share the student’s level, goals and exam dates to discuss suitable support.',
       },
       {
         title: '2. First lesson',
         description:
-          'A short check of strengths and gaps helps identify the starting point. Bring recent school work or mock feedback and the exam board, if known.',
+          'A short diagnostic check identifies gaps. Bring recent schoolwork, mock feedback and your exam board.',
       },
       {
         title: '3. Regular lessons',
-        description:
-          'Lessons combine clear explanations, guided practice and exam-style questions. Work through a method together, then practise using it independently.',
+        description: 'Work through methods together, then practise exam-style questions independently.',
       },
       {
         title: '4. Feedback and next steps',
-        description:
-          'Review the topics covered and what to practise next. Parents can ask for progress updates and suitable practice between lessons.',
+        description: 'Review progress and next steps; parents can request updates and practice tasks.',
       },
     ]}
     classes={{ container: 'py-8 md:py-10' }}
@@ -184,7 +181,6 @@ const serviceSchema = {
 
   <Features
     title="Support for Your Level and Goals"
-    subtitle="Choose support by level, exam route or learning goal."
     columns={3}
     items={[
       {
@@ -193,8 +189,7 @@ const serviceSchema = {
           text: 'Ask about KS3 Maths',
           href: `${contactUrl}?enquiry=one-to-one&level=ks3#general-enquiry`,
         },
-        description:
-          'Support for Years 7–9 with number, fractions, algebra and problem solving. Build foundations for school lessons and the move towards GCSE.',
+        description: 'Years 7–9: number, fractions, algebra and problem solving.',
         icon: 'tabler:school',
       },
       {
@@ -203,8 +198,7 @@ const serviceSchema = {
           text: 'Ask about GCSE Maths',
           href: `${contactUrl}?enquiry=one-to-one&level=gcse#general-enquiry`,
         },
-        description:
-          'Foundation and Higher tuition focused on gaps in understanding, mock feedback and exam questions. Practise showing working and choosing a method.',
+        description: 'Foundation and Higher support using mock feedback and exam questions.',
         icon: 'tabler:certificate',
       },
       {
@@ -213,8 +207,7 @@ const serviceSchema = {
           text: 'Ask about IGCSE Maths',
           href: `${contactUrl}?enquiry=one-to-one&level=igcse#general-enquiry`,
         },
-        description:
-          'Support for Pearson Edexcel and Cambridge IGCSE routes. Share the syllabus and exam date so practice can follow the right specification.',
+        description: 'Pearson Edexcel and Cambridge routes, matched to the student’s syllabus.',
         icon: 'tabler:calculator',
       },
       {
@@ -223,13 +216,12 @@ const serviceSchema = {
           text: 'Ask about Functional Skills',
           href: `${contactUrl}?enquiry=one-to-one&level=functional-skills#general-enquiry`,
         },
-        description:
-          'Level 1 and Level 2 practical maths for young people and adults. Work on everyday number skills, interpreting information and assessment questions.',
+        description: 'Level 1 and Level 2 practical maths for young people and adults.',
         icon: 'tabler:list-check',
       },
       {
         title: 'A-Level Maths',
-        description: `Pure maths, statistics and mechanics for Years 12–13, at ${tuitionPrices.online.display} online or ${tuitionPrices.oneToOne.display} in person.`,
+        description: 'Pure maths, statistics and mechanics for Years 12–13.',
         callToAction: {
           text: 'Ask about A-Level Maths',
           href: `${contactUrl}?enquiry=one-to-one&level=a-level#general-enquiry`,
@@ -239,36 +231,21 @@ const serviceSchema = {
     ]}
   />
 
-  <section class="bg-brand-soft py-8 dark:bg-slate-900">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <h2 class="text-2xl font-bold">Personal Support from Mr Sheraz</h2>
-      <p class="mt-3 leading-7 text-muted dark:text-slate-300">
-        Qualified, DBS-checked maths teacher with over 15 years’ experience. Lessons combine clear explanations, guided
-        practice and feedback.
-      </p>
-      <p class="mt-3">
-        <a class="font-semibold underline" href={aboutUrl}>About your tutor and student feedback</a> · <a
-          class="underline"
-          href={safeguardingUrl}>Safeguarding</a
-        >
-      </p>
-    </div>
-  </section>
-
   <section class="px-4 py-8 sm:px-6" aria-labelledby="areas-heading">
     <div class="mx-auto max-w-5xl">
       <h2 id="areas-heading" class="text-3xl font-bold">Areas I Cover</h2>
       <p class="mt-4 leading-7 text-muted">
-        {oneToOneLocation} Online lessons are available across the UK. For local class options, see <a
-          class="underline"
-          href="/maths-tutor-levenshulme/">maths support in Levenshulme</a
-        > or the <a class="underline" href="/gcse-maths-tutor-manchester/">Manchester GCSE tuition guide</a>.
+        <a class="underline" href={aboutUrl}>About your tutor</a> · <a class="underline" href={safeguardingUrl}
+          >Safeguarding</a
+        > ·
+        <a class="underline" href="/maths-tutor-levenshulme/">Levenshulme maths support</a> ·
+        <a class="underline" href="/gcse-maths-tutor-manchester/">Manchester GCSE guide</a>
       </p>
       <p class="mt-3 leading-7 text-muted">
-        Not sure where to begin? <a class="underline" href="/maths-level/">Compare maths levels</a> or browse <a
+        <a class="underline" href="/maths-level/">Compare maths levels</a> or browse <a
           class="underline"
           href="/resources/">revision resources</a
-        > for extra practice.
+        >.
       </p>
     </div>
   </section>
@@ -276,32 +253,19 @@ const serviceSchema = {
   <FAQs
     title="Maths Tuition FAQs"
     collapsible
+    columns={1}
     classes={{ container: 'py-8 md:py-10' }}
-    columns={2}
     items={[
       {
-        title: 'What happens in the first lesson?',
-        description:
-          'A diagnostic check identifies gaps, followed by guided practice and a plan for next steps. Bring recent work and your exam board if known. A free consultation lets you discuss goals and availability first; joining details are on the booking page.',
-      },
-      {
-        title: 'Is tuition available online and in person?',
-        description: `Online lessons are available UK-wide. ${oneToOneLocation} GCSE groups meet at ${courseSchedule.venue.address}.`,
-      },
-      {
         title: 'What resources are included with tuition?',
-        description: `Lessons use practice tasks and revision materials suited to the student’s level. Ask about work to complete between sessions and any platform access before booking. <a class="underline" href="${onlineCoursesUrl}">Online Maths Courses</a> are purchased separately.`,
-      },
-      {
-        title: 'How do we book a lesson?',
-        description: `Use the consultation button or <a class="underline" href="${whatsappUrl}">message Mr Sheraz on WhatsApp at ${contactDetails.phoneDisplay}</a>. You can also <a class="underline" href="${oneToOneEnquiryUrl}">send a tuition enquiry</a>. Confirm the lesson format, location or joining instructions, and price before booking.`,
+        description: `Practice tasks and revision materials match the student’s level. <a class="underline" href="${onlineCoursesUrl}">Online Maths Courses</a> are purchased separately.`,
       },
     ]}
   />
 
   <CallToAction
     title="Ready to Find the Right Tuition Option?"
-    subtitle="Discuss your level, goals and preferred lesson format with Mr Sheraz to find suitable support."
+    subtitle="Message me and I'll explain how it works before you pay."
     actions={[
       {
         variant: 'primary',
@@ -310,6 +274,7 @@ const serviceSchema = {
         icon: 'tabler:calendar-check',
       },
       { text: 'WhatsApp Mr Sheraz', href: whatsappUrl, icon: 'tabler:brand-whatsapp' },
+      { text: 'Send a Tuition Enquiry', href: oneToOneEnquiryUrl },
     ]}
   />
 </Layout>

@@ -10,6 +10,8 @@ MathsTutorHelp is committed to providing a safe, respectful and supportive learn
 
 ## Our Commitment
 
+In-person one-to-one lessons take place within 3 miles of Levenshulme, at a place agreed with a parent or guardian beforehand.
+
 - Mr Sheraz holds an enhanced DBS (Disclosure and Barring Service) check, confirming he is suitable to work with children
 - In-person group classes take place in a supervised setting at Levenshulme High School or another confirmed tuition venue, never in a private, unsupervised location
 - Online one-to-one sessions are conducted through an agreed online platform, and we encourage a parent or guardian to be aware of when sessions take place

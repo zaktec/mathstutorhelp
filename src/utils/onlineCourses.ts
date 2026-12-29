@@ -65,16 +65,13 @@ export const packageIncludes = [
   'Limited WhatsApp support for short course questions and guidance',
   'Live online lessons included with Silver and Gold',
   'Fully qualified and DBS-checked tutor support',
-  'No long-term contract - cancel anytime',
+  "You can cancel anytime. You won't be charged for the next month.",
 ];
-
-export const overviewPackageIncludes = [...packageIncludes];
 
 export const packageFaqs = [
   {
     title: 'Can I upgrade or downgrade my support level?',
-    description:
-      'Please ask when registering interest. Support level changes depend on availability and will be confirmed before tuition starts.',
+    description: "Message me and I'll explain how it works before you pay.",
   },
   {
     title: 'Is Bronze suitable for every course?',
@@ -176,7 +173,7 @@ export const onlineCourseCards = [
       'Access to the online platform and learner resources',
       'Custom worksheet after every session',
       'Fully qualified and DBS-checked tutor',
-      'No contracts - cancel anytime',
+      "You can cancel anytime. You won't be charged for the next month.",
       "Lessons adapted to the student's school and current topics where possible",
     ],
     faqs: [
@@ -443,7 +440,7 @@ export const onlineCourseCards = [
       'Access to the online platform and learner resources',
       'Custom worksheet after every session',
       'Fully qualified and DBS-checked tutor',
-      'No contracts - cancel anytime',
+      "You can cancel anytime. You won't be charged for the next month.",
       'Flexible scheduling to suit work, apprenticeship or college commitments',
     ],
     faqs: [
@@ -516,7 +513,7 @@ export const onlineCourseCards = [
     metaDescription:
       'A three-level online Python pathway for ages 13–17. Progress from beginner basics to problem solving, practical projects and GCSE Computer Science skills.',
     description:
-      'A progressive coding programme for students aged around 13-17, starting with Python basics and moving towards GCSE Computer Science and real-world programming skills.',
+      'A progressive programming programme for students aged around 13-17, starting with Python basics and moving towards GCSE Computer Science and real-world programming skills.',
     intro:
       'This progressive three-level Python pathway is designed for students aged around 13-17. Learners can start from the basics and progress towards GCSE Computer Science and practical, real-world programming skills.',
     bullets: [
@@ -527,8 +524,8 @@ export const onlineCourseCards = [
     note: 'Level 1 | Level 2 | Level 3',
     buttonText: 'View Python Course Pathway',
     whoFor: [
-      'Students aged around 13-17 who want a progressive coding programme',
-      'Level 1 — beginners and students who are completely new to coding',
+      'Students aged around 13-17 who want a progressive programming programme',
+      'Level 1 — beginners and students who are completely new to programming',
       'Level 2 — students who already understand the Python basics',
       'Level 3 — confident students and those preparing for GCSE Computer Science',
     ],
@@ -543,24 +540,24 @@ export const onlineCourseCards = [
     lessonSteps: [
       'Starting-level check — identify whether Level 1, Level 2 or Level 3 is the right entry point',
       'Clear explanation — learn each new Python concept step by step',
-      'Guided coding — write and test programs with teacher support',
-      'Problem-solving challenges — apply logic through practical coding tasks',
+      'Guided programming — write and test programs with teacher support',
+      'Problem-solving challenges — apply logic through practical programming tasks',
       'Project development — combine skills to create progressively larger programs and apps',
       'Feedback and progression — review skills and prepare for the next pathway level',
     ],
     packageIncludes: [
       'A starting-level check to select the most suitable pathway level',
       'Access to the online platform and learner resources',
-      'Custom worksheet or coding task after every session',
+      'Custom worksheet or programming task after every session',
       'Fully qualified and DBS-checked tutor',
-      'No contracts - cancel anytime',
+      "You can cancel anytime. You won't be charged for the next month.",
       'A progressive route from beginner Python to structured app development',
     ],
     faqs: [
       {
         title: 'Is this suitable for complete beginners?',
         description:
-          'Yes. Python Starter Lab is Level 1 of the pathway and is designed for beginners and students who are new to coding.',
+          'Yes. Python Starter Lab is Level 1 of the pathway and is designed for beginners and students who are new to programming.',
       },
       {
         title: 'Does every student need to start at Level 1?',
@@ -581,12 +578,12 @@ export const onlineCourseCards = [
   },
   {
     slug: 'coding-problem-solving-part-2',
-    title: 'Coding and Problem Solving Part 2',
-    pageTitle: 'Coding and Problem Solving Part 2 Online Lessons',
+    title: 'Programming and Problem Solving Part 2',
+    pageTitle: 'Programming and Problem Solving Part 2 Online Lessons',
     description:
-      'Teacher-led next-step coding lessons for students who know the basics and are ready to build more confidence with Python projects.',
+      'Teacher-led next-step programming lessons for students who know the basics and are ready to build more confidence with Python projects.',
     intro:
-      'Part 2 coding lessons help students move beyond the basics with more structured Python practice, simple projects and stronger problem-solving habits.',
+      'Part 2 programming lessons help students move beyond the basics with more structured Python practice, simple projects and stronger problem-solving habits.',
     bullets: [
       'Lists and strings',
       'Nested if statements',
@@ -594,10 +591,10 @@ export const onlineCourseCards = [
       'Functions and mini projects',
       'Debugging practice',
     ],
-    note: 'This is suitable for students who have completed beginner coding or already understand simple Python basics.',
-    buttonText: 'View Coding Part 2',
+    note: 'This is suitable for students who have completed beginner programming or already understand simple Python basics.',
+    buttonText: 'View Programming Part 2',
     whoFor: [
-      'Students who have completed beginner coding',
+      'Students who have completed beginner programming',
       'Students who understand variables, if statements and loops',
       'Students ready for more independent problem solving',
       'Students preparing for school Computer Science topics',
@@ -619,7 +616,7 @@ export const onlineCourseCards = [
       },
       {
         title: 'Is this still beginner-friendly?',
-        description: 'Yes. It is still taught step by step, but it moves into more independent coding tasks.',
+        description: 'Yes. It is still taught step by step, but it moves into more independent programming tasks.',
       },
       {
         title: 'Will students build projects?',

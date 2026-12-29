@@ -1,5 +1,5 @@
 import { getPermalink } from './utils/permalinks';
-import { bookingLinks, ctaLabels } from './utils/siteDetails';
+import { bookingLinks } from './utils/siteDetails';
 
 export const headerData = {
   links: [
@@ -8,7 +8,7 @@ export const headerData = {
     { text: 'Online Courses', href: getPermalink('/online-tuition') },
     { text: 'About', href: getPermalink('/about') },
     { text: 'Contact', href: getPermalink('/contact') },
-    { text: 'Coding & CS', href: getPermalink('/computer-science') },
+    { text: 'Computer Science', href: getPermalink('/computer-science') },
   ],
   actions: [
     {
@@ -27,34 +27,19 @@ export const footerData = {
       title: 'Tuition',
       links: [
         { text: 'Maths Tuition', href: getPermalink('/maths-tuition') },
-        { text: 'Live Online Tuition', href: getPermalink('/maths-tuition') + '#tuition-options' },
-        { text: 'Tuition Prices', href: getPermalink('/pricing') },
-        { text: 'Maths Advice', href: getPermalink('/blog') },
-      ],
-    },
-    {
-      title: 'Classes',
-      links: [
         { text: 'Group Classes', href: getPermalink('/gcse-classes') },
-        { text: 'GCSE Higher Class', href: getPermalink('/gcse-revision-class-higher-manchester') },
-        { text: 'GCSE Foundation Class', href: getPermalink('/gcse-foundation-maths-classes-manchester') },
-        { text: 'Manchester Coding Club', href: getPermalink('/computer-science') },
-      ],
-    },
-    {
-      title: 'Online & Computer Science',
-      links: [
         { text: 'Online Maths Courses', href: getPermalink('/online-tuition') },
-        { text: 'Coding & CS', href: getPermalink('/computer-science') },
-        { text: 'Student portal (HAiBL)', href: bookingLinks.studentLogin },
+        { text: 'Manchester Coding Club', href: getPermalink('/computer-science') },
+        { text: 'Tuition Prices', href: getPermalink('/pricing') },
       ],
     },
     {
-      title: 'About & Contact',
+      title: 'About',
       links: [
         { text: 'About', href: getPermalink('/about') },
+        { text: 'Gallery', href: getPermalink('/gallery') },
+        { text: 'Maths Advice', href: getPermalink('/blog') },
         { text: 'Contact', href: getPermalink('/contact') },
-        { text: ctaLabels.freeConsultation, href: bookingLinks.freeConsultation },
       ],
     },
     {
@@ -72,7 +57,7 @@ export const footerData = {
     { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/mathstutorhelp/' },
   ],
   footNote: `
-    Copyright &copy; 2026 <a class="text-accent underline" href="${getPermalink('/')}">MathsTutorHelp</a>. All rights reserved.<br />Website by ZakTec Solutions. <a class="text-accent underline" href="${bookingLinks.studentLogin}">HAiBL student platform</a>.
+    Copyright &copy; 2026 <a class="text-accent underline" href="${getPermalink('/')}">MathsTutorHelp</a>. All rights reserved.<br />Website by ZakTec Solutions.
   `,
   theme: 'dark',
 };

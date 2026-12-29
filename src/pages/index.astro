@@ -7,10 +7,9 @@ import Features2 from '~/components/widgets/Features2.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 import { tuitionTestimonials } from '~/data/testimonials';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { onlinePackages } from '~/utils/onlineCourses';
-import { courseSchedule, tuitionPrices, oneToOneLocation, examBoards } from '~/utils/siteDetails';
+import { courseSchedule, tuitionPrices, oneToOneLocation } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'Maths Tutor Manchester | GCSE & Online Maths Tuition',
@@ -22,42 +21,39 @@ const metadata = {
 const gcseClassesUrl = getPermalink('/gcse-classes');
 const mathsTuitionUrl = getPermalink('/maths-tuition');
 const onlineTuitionUrl = getPermalink('/online-tuition');
-const codingCourseUrl = getPermalink('/computer-science');
+const codingInterestUrl = getPermalink('/contact');
 const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
 ---
 
 <Layout metadata={metadata}>
   <HomeHero />
 
+  <section class="px-4 py-8 text-center sm:px-6">
+    <p class="text-lg">New GCSE students can join in January. Get in touch to check places.</p>
+    <a class="btn-primary mt-4" href={gcseClassesUrl}>See GCSE classes</a>
+  </section>
+
   <TrustStrip
     id="why-parents-choose"
-    tagline="Why Parents Choose MathsTutorHelp"
-    title="Qualified, Local and Personal"
-    items={[
-      { title: 'Qualified Teacher', icon: 'tabler:certificate' },
-      { title: 'DBS Checked', icon: 'tabler:shield-check' },
-      { title: "15+ Years' Experience", icon: 'tabler:award' },
-      { title: 'Maximum 6 Per GCSE Group', icon: 'tabler:users-group' },
-    ]}
+    title="Who will be teaching your child?"
+    description="Qualified teacher · DBS checked · 15+ years' experience · No more than 6 in a GCSE group"
   />
 
   <Features2
     id="choose-your-support"
-    tagline="Tuition Options and Prices"
-    title="Choose Your Support"
-    subtitle="Personal teaching, small classes or supported independent study."
+    title="Lessons and prices"
     columns={3}
     classes={compactSection}
     items={[
       {
         title: `GCSE Group Classes — ${tuitionPrices.smallGroup.display}`,
-        description: 'Weekly Foundation and Higher exam practice in Levenshulme, Manchester.',
+        description: `Foundation and Higher exam practice on Sundays at ${courseSchedule.venue.name}, Manchester, M19 1FS. Join during the year, subject to availability; new learners begin with a diagnostic check.`,
         icon: 'tabler:users-group',
         callToAction: { variant: 'link', text: 'View Group Classes', href: gcseClassesUrl },
       },
       {
         title: `In-Person One-to-One — ${tuitionPrices.oneToOne.display}`,
-        description: `Personal maths support matched to the student’s level and goals. ${oneToOneLocation}`,
+        description: oneToOneLocation,
         icon: 'tabler:user-check',
         callToAction: { variant: 'link', text: 'View One-to-One Tuition', href: mathsTuitionUrl },
       },
@@ -76,69 +72,25 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
       },
       {
         title: 'Manchester Coding Club',
-        description: `GCSE Computer Science tutoring and Manchester Coding Club for ages ${courseSchedule.coding.ages}. Starting January 2027 – register interest.`,
+        description:
+          "Python programming for ages 13–17 in Manchester; places are not open yet. Register interest and I'll contact you when dates are confirmed.",
         icon: 'tabler:code',
-        callToAction: { variant: 'link', text: 'Explore Computer Science', href: codingCourseUrl },
+        callToAction: { variant: 'link', text: 'Register Interest', href: codingInterestUrl },
       },
     ]}
   />
-
-  <section id="now-enrolling" class="bg-white py-8 dark:bg-slate-900 md:py-10">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div
-        class="grid gap-5 rounded-lg border border-primary/20 bg-brand-soft p-6 dark:border-slate-700 dark:bg-slate-800 md:grid-cols-[1fr_auto] md:items-center"
-      >
-        <div>
-          <h2 class="text-2xl font-bold text-gray-950 dark:text-white">GCSE Maths Revision — 2026/27</h2>
-          <p class="mt-3 leading-7 text-muted dark:text-slate-300">
-            Sunday Foundation and Higher classes at {courseSchedule.venue.name}, Manchester.
-            {tuitionPrices.smallGroup.display}, with up to {courseSchedule.gcse.maximumStudents} learners.
-          </p>
-          <p class="mt-2 text-sm text-muted dark:text-slate-300">Join during the year, subject to availability.</p>
-        </div>
-        <a class="btn-primary justify-center" href={gcseClassesUrl}>View Timetable & Availability</a>
-      </div>
-    </div>
-  </section>
 
   <Testimonials
-    tagline="Parent and Student Feedback"
-    title="What Families Say"
+    title="What parents and students say"
     classes={{ container: 'py-8 md:py-10 lg:py-12' }}
     testimonials={tuitionTestimonials}
-  />
-
-  <FAQs
-    id="frequently-asked-questions"
-    tagline="Common Questions"
-    title="Maths Tuition FAQs"
-    collapsible
-    columns={2}
-    classes={compactSection}
-    items={[
-      {
-        title: 'Where are in-person lessons held?',
-        description: `Small GCSE group classes are held at Levenshulme High School, Manchester, M19 1FS. ${oneToOneLocation}`,
-        icon: 'tabler:map-pin',
-      },
-      {
-        title: 'Which levels and exam boards do you support?',
-        description: `Support is available for KS3, GCSE, IGCSE, Functional Skills and A-Level Maths, including ${examBoards.join(', ')}.`,
-        icon: 'tabler:books',
-      },
-      {
-        title: 'Can students join a GCSE class during the year?',
-        description:
-          'Yes, subject to availability. Students joining during the year begin with a diagnostic check to identify where they need support.',
-        icon: 'tabler:users-group',
-      },
-      {
-        title: 'How do I get started?',
-        description:
-          'Send the student’s level, goals and preferred lesson format. Mr Sheraz will discuss suitable support, availability and prices before booking. Adult learners are welcome.',
-        icon: 'tabler:message-circle',
-      },
-    ]}
+    callToAction={{
+      variant: 'link',
+      text: 'Read my reviews on Google',
+      href: 'https://g.page/r/CZqwv78GQLp_EBM',
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    }}
   />
 
   <CallToAction
@@ -153,8 +105,6 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
       { variant: 'link', text: 'Compare Tuition Options', href: '#choose-your-support' },
     ]}
   >
-    <Fragment slot="title">Ready to Find the Right Maths Support?</Fragment>
-
-    <Fragment slot="subtitle"> Tell me the student’s level and goals. I’ll help you choose suitable support. </Fragment>
+    <Fragment slot="title">Not sure which one? Ask me.</Fragment>
   </CallToAction>
 </Layout>

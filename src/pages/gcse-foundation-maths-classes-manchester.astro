@@ -1,7 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
-import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -45,7 +44,7 @@ const eventSchema = createEducationEventSchema({
   <Hero
     tagline="MathsTutorHelp Group Classes"
     title="GCSE Foundation Maths Classes in Manchester"
-    subtitle={`Grades 3–5 · ${courseSchedule.gcse.day}, ${courseSchedule.gcse.foundationTime}<br />${courseSchedule.venue.name}, Manchester M19 1FS · Maximum ${courseSchedule.gcse.maximumStudents} learners<br /><strong>${tuitionPrices.smallGroup.display} or £100 for six consecutive lessons</strong>`}
+    subtitle={`Grades 3–5 · ${courseSchedule.gcse.day}, ${courseSchedule.gcse.foundationTime}<br />${courseSchedule.venue.name}, Manchester M19 1FS · Maximum ${courseSchedule.gcse.maximumStudents} learners<br /><strong>${tuitionPrices.smallGroup.display} or £100 for six consecutive lessons paid in advance (save £20)</strong>`}
     actions={[
       {
         variant: 'primary',
@@ -60,52 +59,19 @@ const eventSchema = createEducationEventSchema({
       <p class="mb-4 text-base font-semibold">
         Join during the year, subject to availability. No need to book the whole course.
       </p>
-      <p class="text-sm text-muted">
-        Send an enquiry and Mr Sheraz will contact you about availability and the next steps. Your place is confirmed
-        before you attend.
-      </p>
     </Fragment>
   </Hero>
-
-  <Features
-    title="Support That Builds Confidence"
-    subtitle="Clear explanations, written practice and individual help in a small Foundation group."
-    columns={3}
-    items={[
-      {
-        title: 'An experienced teacher',
-        description:
-          'Taught by Mr Sheraz, a qualified and DBS-checked maths teacher with 15+ years of teaching experience.',
-        icon: 'tabler:school',
-      },
-      {
-        title: 'Exam practice every lesson',
-        description: 'Build secure methods with GCSE-style questions and an extension towards Grade 5.',
-        icon: 'tabler:file-pencil',
-      },
-      {
-        title: 'Support between lessons',
-        description:
-          'Students have their own portal login for practice materials, and parents can access the portal too.',
-        icon: 'tabler:device-laptop',
-      },
-    ]}
-  />
 
   <Content
     title="What Students Work On"
     items={[
       {
         title: 'Secure the core methods',
-        description: 'Work through number, percentages, ratio, algebra, graphs, geometry, statistics and probability.',
+        description: 'Number, percentages, ratio, algebra, graphs, geometry, statistics and probability.',
       },
       {
         title: 'Understand mistakes',
-        description: 'Practise showing working clearly, review common errors and get help with difficult steps.',
-      },
-      {
-        title: 'Build independent revision habits',
-        description: 'Use portal worksheets and holiday exam papers to practise between classes.',
+        description: 'Practise written working and review common errors, with an extension towards Grade 5.',
       },
     ]}
     image={{
@@ -115,86 +81,50 @@ const eventSchema = createEducationEventSchema({
   >
     <Fragment slot="content">
       <p>
-        For Year 10 and Year 11 students studying Foundation Maths at school. A diagnostic check helps identify where
-        your child needs support.
+        For Year 10 and Year 11 Foundation students, taught by Mr Sheraz, a qualified, DBS-checked teacher with 15+
+        years’ experience.
       </p>
     </Fragment>
   </Content>
 
   <GCSEProgramme tier="foundation" id="course-plan" />
 
-  <Features
-    title="How to Join"
-    subtitle="Students can join during the year where a space is available."
-    columns={3}
-    items={[
-      {
-        title: '1. Enquire about a place',
-        description: 'Use the enquiry form to tell us your child’s year group, current grade and target grade.',
-        icon: 'tabler:message',
-      },
-      {
-        title: '2. Confirm the details',
-        description:
-          'Mr Sheraz will contact you about availability, the first lesson and payment arrangements. Missed-lesson and transfer terms are confirmed before booking.',
-        icon: 'tabler:calendar-check',
-      },
-      {
-        title: '3. Start with support',
-        description:
-          'Your child begins with a diagnostic check and joins the weekly programme, with portal practice between lessons.',
-        icon: 'tabler:pencil',
-      },
-    ]}
-  />
+  <section class="px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-2xl font-bold">How to Join</h2>
+      <p class="mt-3">
+        Enquire with your child’s year group, current grade and target grade. Message me and I'll explain how it works
+        before you pay.
+      </p>
+    </div>
+  </section>
 
   <FAQs
     title="Foundation Class FAQs"
     columns={2}
     items={[
       {
-        title: 'How do I pay for lessons?',
-        description:
-          'Pay £20 per lesson once your place is confirmed, or £100 in advance for six consecutive lessons (save £20). You do not need to book the whole course. Scheduled holiday weeks are not charged and do not interrupt a six-lesson booking.',
-      },
-      {
         title: 'What if my child misses a session?',
-        description:
-          'Please contact Mr Sheraz as early as possible if your child will be absent. How a missed lesson affects a six-lesson booking, including any transfer or refund arrangements, is confirmed before you book. Scheduled holiday weeks are not charged and do not count towards the six lessons.',
+        description: "Let me know as early as you can and I'll do my best to help.",
       },
       {
         title: 'How is progress tracked?',
-        description:
-          'Progress is tracked through diagnostic tasks, mock-style practice and tutor feedback. Students and parents can access the portal for practice materials.',
+        description: 'Diagnostic tasks, mock-style practice and tutor feedback track progress.',
       },
       {
         title: 'Which exam boards are covered?',
-        description: 'AQA, Edexcel and OCR can be supported, with tasks adapted to the student specification.',
-      },
-      {
-        title: 'Can my child join mid-way through the term?',
-        description:
-          'Yes. Students can join mid-way if a place is available. The first session includes a diagnostic check.',
-      },
-      {
-        title: 'Who teaches the class?',
-        description:
-          'The class is taught by Mr Sheraz, a qualified and DBS-checked maths teacher with 15+ years of teaching experience.',
-      },
-      {
-        title: 'Is this suitable for Higher Tier students?',
-        description: `This class is for Foundation Tier. Higher students can view the Higher group here: <a class="underline" href="${higherClassUrl}">GCSE Higher class</a>.`,
+        description: 'AQA, Edexcel and OCR, with tasks adapted to the student’s specification.',
       },
       {
         title: 'Is there an online option?',
-        description: `Students who prefer learning from home can view online tuition options here: <a class="underline" href="${onlineTuitionUrl}">Online Maths Tuition</a>.`,
+        description: `See <a class="underline" href="${onlineTuitionUrl}">Online Maths Tuition</a>.`,
       },
     ]}
   />
 
   <CallToAction
     title="Enquire About a Foundation Class Place"
-    subtitle={`Tell us about your child and we’ll contact you about availability and the next steps. You can also call or WhatsApp ${phoneDisplay}.`}
+    subtitle={`Call ${phoneDisplay} with questions.`}
     actions={[
       {
         variant: 'primary',
@@ -203,6 +133,7 @@ const eventSchema = createEducationEventSchema({
         icon: 'tabler:calendar-check',
       },
       { text: 'WhatsApp Mr Sheraz', href: whatsappUrl },
+      { text: 'GCSE Higher Class', href: higherClassUrl },
     ]}
   />
 </Layout>

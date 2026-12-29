@@ -44,7 +44,7 @@ const eventSchema = createEducationEventSchema({
   <Hero
     tagline="MathsTutorHelp GCSE Higher Maths"
     title="MathsTutorHelp GCSE Higher Maths Classes Manchester"
-    subtitle={`Structured GCSE Higher revision for grades 6–9. ${courseSchedule.gcse.day}, ${courseSchedule.gcse.higherTime} in Manchester · Maximum ${courseSchedule.gcse.maximumStudents} students · ${tuitionPrices.smallGroup.advanceBlock}.`}
+    subtitle="Structured GCSE Higher revision for students working towards grades 6–9."
     actions={[
       {
         variant: 'primary',
@@ -62,38 +62,27 @@ const eventSchema = createEducationEventSchema({
 
   <Features
     title="Class Details"
-    subtitle="A small, focused GCSE Higher Maths group for students who need regular support, exam practice and clear feedback."
     columns={3}
     items={[
       {
-        title: 'Working towards grades 6–9',
-        description: 'Suitable for Higher Tier students aiming to secure or improve grades 6–9.',
-        icon: 'tabler:users',
-      },
-      {
         title: `${courseSchedule.gcse.day}, ${courseSchedule.gcse.higherTime}`,
-        description: `Weekly classes from ${courseSchedule.gcse.startDate} to ${courseSchedule.gcse.endDate}.`,
+        description: 'Weekly in-person tuition.',
         icon: 'tabler:clock',
       },
       {
         title: courseSchedule.venue.name,
-        description: 'Manchester, M19 1FS. Local in-person support in a structured classroom setting.',
+        description: 'Levenshulme, Manchester, M19 1FS.',
         icon: 'tabler:map-pin',
       },
       {
         title: `Maximum ${courseSchedule.gcse.maximumStudents} students`,
-        description: 'Small group size for personalised attention and a calmer learning environment.',
+        description: 'Paper-based learning with no screens in class.',
         icon: 'tabler:users-group',
       },
       {
         title: 'Flexible pricing',
-        description: `${tuitionPrices.smallGroup.display} pay-as-you-go, or ${tuitionPrices.smallGroup.advanceBlock} with advance block booking.`,
+        description: `${tuitionPrices.smallGroup.display} pay-as-you-go, or ${tuitionPrices.smallGroup.advanceBlock} paid in advance.`,
         icon: 'tabler:coin-pound',
-      },
-      {
-        title: 'Paper-based learning',
-        description: 'No screens in class, just focused GCSE-style practice and written working.',
-        icon: 'tabler:file-pencil',
       },
     ]}
   />
@@ -104,20 +93,19 @@ const eventSchema = createEducationEventSchema({
     items={[
       {
         title: 'Clear Higher topic teaching',
-        description: 'Key GCSE Higher topics are explained clearly, with methods students can apply in exams.',
+        description: 'Understand methods for harder GCSE topics.',
       },
       {
         title: 'Diagnostic-led planning',
-        description: 'Lessons are shaped around the topics students find difficult and the skills they need for exams.',
+        description: 'Focus on gaps identified through diagnostic tasks.',
       },
       {
         title: 'Exam question practice',
-        description: 'Students practise GCSE-style questions, learn how to show working and review common mistakes.',
+        description: 'Practise written working and review mistakes.',
       },
       {
         title: 'Homework and materials',
-        description:
-          'Students can bring schoolwork, use tutor-provided materials or access bonus tasks and past papers.',
+        description: 'Bring schoolwork or use tutor materials and past papers.',
       },
     ]}
     image={{
@@ -126,90 +114,46 @@ const eventSchema = createEducationEventSchema({
     }}
   >
     <Fragment slot="content">
-      <p>
-        This Higher Tier group is for learners who want structured weekly support, focused revision and clear teaching
-        from an experienced GCSE Maths teacher.
-      </p>
+      <p>Taught by Mr Sheraz, a qualified, DBS-checked teacher with 15+ years’ experience.</p>
     </Fragment>
   </Content>
 
   <GCSEProgramme tier="higher" />
 
-  <Content
-    title="Booking and Attendance"
-    items={[
-      {
-        title: 'Reserve a place first',
-        description: 'A place should be reserved before attending, as class numbers are limited.',
-      },
-      {
-        title: 'Pay flexibly',
-        description: 'Students can pay at the door once their place is reserved, or ask about block booking.',
-      },
-      {
-        title: 'Join mid-way',
-        description: 'Students can join during the year where spaces are available.',
-      },
-      {
-        title: 'Term-time and holidays',
-        description:
-          'No lessons on 25 October, 20 December–10 January, 14 February or 28 March. Lessons run on 4 and 11 April and 30 May.',
-      },
-    ]}
-    image={{
-      src: siteImages.gallery.classroom,
-      alt: 'Levenshulme classroom set up for small group maths tuition',
-    }}
-  >
-    <Fragment slot="content">
-      <p>
-        There is no need to book the whole course. Reserve a place and pay per lesson or book six consecutive lessons in
-        advance.
-      </p>
-    </Fragment>
-  </Content>
+  <section class="px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-2xl font-bold">Booking and Attendance</h2>
+      <p class="mt-3">Reserve a place before attending; pay at the door or book six consecutive lessons in advance.</p>
+      <p class="mt-3">Join during the year where places are available. You do not need to book the whole course.</p>
+    </div>
+  </section>
 
   <FAQs
     title="Frequently Asked Questions"
-    subtitle="Answers for parents considering the GCSE Higher Maths class."
     columns={2}
     items={[
       {
         title: 'What if my child misses a session?',
-        description: 'Let us know in advance. Where possible, your child can attend the next suitable session.',
+        description: "Let me know as early as you can and I'll do my best to help.",
       },
       {
         title: 'How is progress tracked?',
-        description: 'Progress is tracked with mock tasks, diagnostic reviews and regular tutor feedback.',
-      },
-      {
-        title: 'Can my child join mid-way through the term?',
-        description:
-          'Yes. Students can join mid-way if a place is available. The first session includes a diagnostic check.',
+        description: 'Mock tasks, diagnostic reviews and tutor feedback track progress.',
       },
       {
         title: 'What exam boards do you cover?',
-        description: 'AQA, Edexcel and OCR are covered, with tasks tailored to your child’s specification.',
-      },
-      {
-        title: 'Is this suitable for Foundation Tier students?',
-        description: `This class is for Higher Tier. Foundation students can view the Foundation group here: <a class="underline" href="${foundationClassUrl}">GCSE Foundation class</a>.`,
-      },
-      {
-        title: 'Who teaches the class?',
-        description:
-          'The class is taught by Mr Sheraz, a qualified and DBS-checked maths teacher with 15+ years of teaching experience.',
+        description: 'AQA, Edexcel and OCR, with tasks tailored to the student’s specification.',
       },
       {
         title: 'Is there an online option?',
-        description: `Students who prefer learning from home can view online tuition options here: <a class="underline" href="${onlineTuitionUrl}">Online Maths Tuition</a>.`,
+        description: `See <a class="underline" href="${onlineTuitionUrl}">Online Maths Tuition</a>.`,
       },
     ]}
   />
 
   <CallToAction
     title="Book a GCSE Higher Maths Place"
-    subtitle={`Limited spaces are available. Book early to ask about the ${tuitionPrices.smallGroup.advanceBlock} advance block booking rate, or call/WhatsApp ${phoneDisplay} if you have questions.`}
+    subtitle={`Call or WhatsApp ${phoneDisplay} with questions.`}
     actions={[
       {
         variant: 'primary',
@@ -218,6 +162,7 @@ const eventSchema = createEducationEventSchema({
         icon: 'tabler:calendar-check',
       },
       { text: 'Ask About One-to-One Tuition', href: contactUrl },
+      { text: 'GCSE Foundation Class', href: foundationClassUrl },
     ]}
   />
 </Layout>

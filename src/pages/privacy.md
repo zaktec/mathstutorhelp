@@ -12,7 +12,7 @@ This policy explains what personal data we collect, why, and how we look after i
 
 ## Who We Are
 
-MathsTutorHelp provides maths and coding tuition, including one-to-one, online and group classes, to students in Manchester and online across the UK.
+MathsTutorHelp provides maths and computer science tuition, including one-to-one, online and group classes, to students in Manchester and online across the UK.
 
 Contact:
 
@@ -26,7 +26,7 @@ Depending on how you interact with us, we may collect:
 
 - **Parent/guardian details:** name, email address and phone number
 - **Student details:** first name, year group, school year, exam board, current or target grade and areas of difficulty
-- **Enquiry and booking details:** messages sent via WhatsApp, the contact page, Google Calendar or the Hai-BL booking/interest form
+- **Enquiry and booking details:** messages sent via WhatsApp, the contact page, Google Calendar or the HAiBL booking/interest form
 - **Payment-related information:** session bookings and payment confirmation; we do not store full card details, which are processed by our booking or payment providers
 - **Lesson records:** brief notes on topics covered, progress and homework set, used to plan future lessons
 
@@ -59,7 +59,7 @@ Most of our students are under 18. Where a student is under 13, we collect infor
 
 ## Third-Party Services We Use
 
-- **Hai-BL** (hai-bl.com): our booking/enquiry platform, used to collect interest form submissions
+- **HAiBL** (hai-bl.com): our booking/enquiry platform, used to collect interest form submissions
 - **Google Calendar:** used for booking consultation slots
 - **WhatsApp:** used for messaging; WhatsApp messages are subject to WhatsApp's own privacy terms
 - **GitHub Pages:** hosts this website
