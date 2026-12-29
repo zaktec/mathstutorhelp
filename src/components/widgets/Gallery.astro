@@ -1,5 +1,6 @@
 ---
 import Image from '~/components/common/Image.astro';
+import { getImage } from 'astro:assets';
 import type { GalleryItem } from '~/data/gallery';
 
 interface Props {
@@ -7,13 +8,19 @@ interface Props {
 }
 
 const { images = [] } = Astro.props;
+const lightboxImages = await Promise.all(
+  images.map(async (image) => ({
+    ...image,
+    fullSrc: (await getImage({ src: image.src, width: Math.min(1600, image.src.width), format: 'webp' })).src,
+  }))
+);
 ---
 
 <section class="bg-white py-10 dark:bg-slate-900 md:py-12">
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        images.map((image, index) => (
+        lightboxImages.map((image, index) => (
           <figure class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-slate-800">
             <div class="relative">
               <span class="absolute left-3 top-3 z-10 rounded-full bg-gray-950/85 px-3 py-1 text-xs font-bold text-white">
@@ -22,6 +29,7 @@ const { images = [] } = Astro.props;
               <button
                 type="button"
                 class="block w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+                aria-haspopup="dialog"
                 data-gallery-trigger
                 data-gallery-index={index}
                 data-gallery-src={image.fullSrc}
@@ -53,12 +61,10 @@ const { images = [] } = Astro.props;
   </div>
 </section>
 
-<div
+<dialog
   id="gallery-lightbox"
-  class="fixed inset-0 z-50 hidden bg-gray-950/95 px-4 py-5"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Gallery image viewer"
+  class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-gray-950/95 px-4 py-5"
+  aria-labelledby="gallery-lightbox-title"
 >
   <div class="mx-auto flex h-full max-w-6xl flex-col">
     <div class="mb-4 flex items-center justify-between gap-4 text-white">
@@ -69,6 +75,7 @@ const { images = [] } = Astro.props;
       <button
         type="button"
         class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/30 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-gray-950"
+        autofocus
         data-gallery-close
       >
         Close
@@ -102,65 +109,77 @@ const { images = [] } = Astro.props;
       </button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
-  const triggers = Array.from(document.querySelectorAll('[data-gallery-trigger]'));
-  const lightbox = document.getElementById('gallery-lightbox');
-  const image = document.getElementById('gallery-lightbox-image');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-trigger]'));
+  const lightbox = document.querySelector<HTMLDialogElement>('#gallery-lightbox');
+  const image = document.querySelector<HTMLImageElement>('#gallery-lightbox-image');
   const title = document.getElementById('gallery-lightbox-title');
   const count = document.getElementById('gallery-lightbox-count');
-  const closeButton = document.querySelector('[data-gallery-close]');
-  const prevButton = document.querySelector('[data-gallery-prev]');
-  const nextButton = document.querySelector('[data-gallery-next]');
-
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-gallery-close]');
+  const prevButton = document.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+  const nextButton = document.querySelector<HTMLButtonElement>('[data-gallery-next]');
   const galleryItems = triggers.map((trigger) => ({
-    src: trigger.getAttribute('data-gallery-src') || '',
-    alt: trigger.getAttribute('data-gallery-alt') || '',
-    title: trigger.getAttribute('data-gallery-title') || '',
+    src: trigger.dataset.gallerySrc || '',
+    alt: trigger.dataset.galleryAlt || '',
+    title: trigger.dataset.galleryTitle || '',
   }));
-
   let currentIndex = 0;
+  let returnFocus: HTMLElement | null = null;
+  let wasOverflowHidden = false;
 
   const showImage = (index: number) => {
-    if (!lightbox || !image || !title || !count || galleryItems.length === 0) return;
-
+    if (!lightbox || !image || !title || !count || !galleryItems.length) return;
     currentIndex = (index + galleryItems.length) % galleryItems.length;
     const item = galleryItems[currentIndex];
-
-    image.setAttribute('src', item.src);
-    image.setAttribute('alt', item.alt);
+    image.src = item.src;
+    image.alt = item.alt;
     title.textContent = item.title;
-    count.textContent = `Image ${currentIndex + 1} of ${galleryItems.length}`;
-    lightbox.classList.remove('hidden');
-    document.body.classList.add('overflow-hidden');
+    count.textContent = 'Image ' + (currentIndex + 1) + ' of ' + galleryItems.length;
+    if (!lightbox.open) {
+      returnFocus = triggers[currentIndex] ?? null;
+      wasOverflowHidden = document.body.classList.contains('overflow-hidden');
+      lightbox.showModal();
+      document.body.classList.add('overflow-hidden');
+      closeButton?.focus();
+    }
   };
-
-  const closeLightbox = () => {
-    if (!lightbox || !image) return;
-
-    lightbox.classList.add('hidden');
-    image.removeAttribute('src');
-    document.body.classList.remove('overflow-hidden');
-  };
-
-  triggers.forEach((trigger, index) => {
-    trigger.addEventListener('click', () => showImage(index));
+  const closeLightbox = () => lightbox?.close();
+  lightbox?.addEventListener('close', () => {
+    image?.removeAttribute('src');
+    if (!wasOverflowHidden) document.body.classList.remove('overflow-hidden');
+    returnFocus?.focus();
   });
-
+  lightbox?.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeLightbox();
+  });
+  triggers.forEach((trigger, index) => trigger.addEventListener('click', () => showImage(index)));
   closeButton?.addEventListener('click', closeLightbox);
   prevButton?.addEventListener('click', () => showImage(currentIndex - 1));
   nextButton?.addEventListener('click', () => showImage(currentIndex + 1));
-
   lightbox?.addEventListener('click', (event) => {
     if (event.target === lightbox) closeLightbox();
   });
-
-  document.addEventListener('keydown', (event) => {
-    if (!lightbox || lightbox.classList.contains('hidden')) return;
-
-    if (event.key === 'Escape') closeLightbox();
-    if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
-    if (event.key === 'ArrowRight') showImage(currentIndex + 1);
+  lightbox?.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') {
+      const controls = Array.from(
+        lightbox.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]')
+      );
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showImage(currentIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
   });
 </script>

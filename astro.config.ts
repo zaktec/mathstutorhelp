@@ -44,6 +44,7 @@ export default defineConfig({
         'flat-color-icons': [
           'template',
           'gallery',
+          'google',
           'approval',
           'document',
           'advertising',

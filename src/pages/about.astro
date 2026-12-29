@@ -24,6 +24,7 @@ const whatsappMessage = encodeURIComponent(
   "Hi Mr Sheraz, I'm looking for maths tuition. The student is in Year __ and needs help with __."
 );
 const whatsappUrl = `${contactDetails.whatsappHref}?text=${whatsappMessage}`;
+const qualifications = ['PGCE Secondary Mathematics', 'QTS', 'MSc Computing', 'BSc Mathematics and Computer Science'];
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -33,6 +34,7 @@ const personSchema = {
   image: 'https://mathstutorhelp.com/images/maths-tutor-sheraz-cheema.jpeg',
   jobTitle: 'Qualified Maths Teacher and Computer Science Tutor',
   worksFor: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
+  hasCredential: qualifications.map((name) => ({ '@type': 'EducationalOccupationalCredential', name })),
   workLocation: {
     '@type': 'Place',
     name: 'Manchester and online',
@@ -85,6 +87,9 @@ const personSchema = {
         I have over 15 years’ experience across schools, colleges, international settings and private tuition. My
         background includes maths, exam preparation and computer science teaching.
       </p>
+      <h3 class="mt-5 text-xl font-bold">My qualifications</h3>
+      <ul class="mt-3 list-disc space-y-2 pl-5">{qualifications.map((qualification) => <li>{qualification}</li>)}</ul>
+      <p class="mt-3">Enhanced DBS checked.</p>
     </Fragment>
   </Content>
 

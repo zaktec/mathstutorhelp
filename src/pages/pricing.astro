@@ -5,8 +5,8 @@ import Features from '~/components/widgets/Features.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { bookingLinks, ctaLabels, tuitionPrices, oneToOneLocation } from '~/utils/siteDetails';
-import { onlinePackages } from '~/utils/onlineCourses';
+import { bookingLinks, ctaLabels, tuitionPrices, oneToOneLocation, courseSchedule } from '~/utils/siteDetails';
+import { onlinePackages, onlineCoursePrices } from '~/utils/onlineCourses';
 import { siteImages } from '~/data/images';
 
 const metadata = {
@@ -17,7 +17,7 @@ const metadata = {
 
 const consultationBookingUrl = bookingLinks.freeConsultation;
 const contactUrl = getPermalink('/contact');
-const higherClassUrl = getPermalink('/gcse-revision-class-higher-manchester');
+const gcseClassesUrl = getPermalink('/gcse-classes');
 const mathsTuitionUrl = getPermalink('/maths-tuition');
 ---
 
@@ -33,7 +33,7 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
         href: consultationBookingUrl,
         icon: 'tabler:calendar-check',
       },
-      { text: 'View Group Classes', href: higherClassUrl },
+      { text: 'View Group Classes', href: gcseClassesUrl },
     ]}
     image={{
       src: siteImages.tuition,
@@ -43,12 +43,12 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
 
   <Features
     title="Tuition Prices"
-    subtitle="One-to-one rates also apply to A-Level Maths, subject to availability."
+    subtitle="One-to-one rates also apply to A-Level Maths and GCSE Computer Science, subject to availability."
     columns={3}
     items={[
       {
         title: 'Online Tutoring',
-        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.online.display}</strong><br />GCSE, IGCSE, Functional Skills and A-Level Maths.`,
+        description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.online.display}</strong><br />GCSE, IGCSE, Functional Skills, A-Level Maths and GCSE Computer Science.`,
         icon: 'tabler:device-laptop',
         callToAction: { text: 'Ask About Online Tuition', href: contactUrl },
       },
@@ -62,7 +62,7 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
         title: 'Group Classes',
         description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.smallGroup.display}</strong><br />Pay as you go, or ${tuitionPrices.smallGroup.advanceBlock} with advance block booking. Small GCSE Maths classes in Levenshulme, Manchester.`,
         icon: 'tabler:users-group',
-        callToAction: { text: 'View GCSE Classes', href: higherClassUrl },
+        callToAction: { text: 'View GCSE Classes', href: gcseClassesUrl },
       },
     ]}
   />
@@ -82,7 +82,7 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
 
   <Features
     title="Online Maths Courses"
-    subtitle="One course or pathway level, weekly worksheets, tutor review and limited WhatsApp support."
+    subtitle="Coming soon. Register your interest in a course with worksheets, tutor review and limited WhatsApp support."
     columns={3}
     items={onlinePackages.map((plan) => ({
       title: `${plan.title} — ${plan.price}`,
@@ -90,6 +90,34 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
       callToAction: { text: `Explore ${plan.title}`, href: '/online-tuition/#plans', variant: 'link' as const },
     }))}
   />
+
+  <section class="px-4 py-8 sm:px-6" aria-labelledby="more-options-heading">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="more-options-heading" class="text-2xl font-bold">Other options</h2>
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        <article class="rounded-lg border border-gray-200 bg-brand-soft p-6 dark:border-slate-700 dark:bg-slate-800">
+          <h3 class="text-xl font-bold">One-off course access</h3>
+          <p class="mt-3 font-semibold">
+            £{onlineCoursePrices.fullCourse} for one year's access from the date you buy.
+          </p>
+          <p class="mt-2 text-muted dark:text-slate-300">
+            Coming soon. One selected course, with no live lessons or subscription.
+          </p>
+          <a class="btn-secondary mt-4" href="/contact/?enquiry=online&plan=full-course#general-enquiry"
+            >Register interest</a
+          >
+        </article>
+        <article class="rounded-lg border border-gray-200 bg-brand-soft p-6 dark:border-slate-700 dark:bg-slate-800">
+          <h3 class="text-xl font-bold">Manchester Coding Club</h3>
+          <p class="mt-3 font-semibold">{courseSchedule.coding.price} for {courseSchedule.coding.sessions} sessions.</p>
+          <p class="mt-2 text-muted dark:text-slate-300">
+            Ages {courseSchedule.coding.ages}. Places are not open yet; dates are to be confirmed.
+          </p>
+          <a class="btn-secondary mt-4" href="/computer-science/">View Coding Club</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <FAQs
     title="Pricing FAQs"

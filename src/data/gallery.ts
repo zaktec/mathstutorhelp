@@ -14,14 +14,6 @@ const publicImage = (path: string) => `/images/${path}`;
 
 export const galleryItems: GalleryItem[] = [
   {
-    src: siteImages.gallery.gcseFlyer,
-    fullSrc: publicImage('gallery/mth-gcse-classes-flyer-2026.jpeg'),
-    alt: 'MathsTutorHelp GCSE Maths classes flyer for Higher and Foundation students in Manchester',
-    title: 'GCSE Maths Classes 2026',
-    aspectClass: 'aspect-[2/3]',
-    objectFitClass: 'object-contain bg-gray-50',
-  },
-  {
     src: siteImages.gallery.codingFlyer,
     fullSrc: publicImage('gallery/mth-manchester-coding-club-flyer-2026.png'),
     alt: 'MathsTutorHelp Manchester Coding Club flyer for students aged 13 to 17',
@@ -47,30 +39,6 @@ export const galleryItems: GalleryItem[] = [
     alt: 'Levenshulme High School building',
     title: 'Levenshulme High School',
     aspectClass: 'aspect-[4/3]',
-    objectFitClass: 'object-contain bg-gray-50',
-  },
-  {
-    src: siteImages.gallery.classesPoster,
-    fullSrc: publicImage('gallery/ks3-gcse-maths-classes-manchester.jpeg'),
-    alt: 'KS3 and GCSE Maths Classes Manchester poster',
-    title: 'KS3 and GCSE Maths Classes',
-    aspectClass: 'aspect-[3/4]',
-    objectFitClass: 'object-contain bg-gray-50',
-  },
-  {
-    src: siteImages.gallery.revisionPoster,
-    fullSrc: publicImage('gallery/enrol-now-revision-classes.jpeg'),
-    alt: 'Enrol now poster for Maths Revision Classes in Manchester',
-    title: 'Maths Revision Classes',
-    aspectClass: 'aspect-[3/4]',
-    objectFitClass: 'object-contain bg-gray-50',
-  },
-  {
-    src: siteImages.gallery.revisionCourse,
-    fullSrc: publicImage('manchesterrevisionclass.jpeg'),
-    alt: 'MathsTutorHelp GCSE Maths Revision Course poster',
-    title: 'GCSE Maths Revision Course',
-    aspectClass: 'aspect-[3/4]',
     objectFitClass: 'object-contain bg-gray-50',
   },
   {

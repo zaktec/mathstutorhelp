@@ -1,16 +1,27 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 interface Props {
   id?: string;
   title: string;
-  description: string;
+  items: { title: string; icon: string }[];
 }
 
-const { id, title, description } = Astro.props;
+const { id, title, items } = Astro.props;
 ---
 
 <section id={id} class="bg-white py-7 dark:bg-slate-900 md:py-9">
   <div class="mx-auto max-w-7xl px-4 text-center sm:px-6">
     <h2 class="mt-2 text-2xl font-bold tracking-tight text-gray-950 dark:text-white md:text-3xl">{title}</h2>
-    <p class="mx-auto mt-5 max-w-4xl leading-7 text-gray-900 dark:text-white">{description}</p>
+    <ul class="mx-auto mt-6 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      {
+        items.map((item) => (
+          <li class="flex flex-col items-center justify-center rounded-lg border border-primary/15 bg-brand-soft px-3 py-5 dark:border-slate-700 dark:bg-slate-800">
+            <Icon name={item.icon} class="h-7 w-7 text-secondary dark:text-teal-200" />
+            <span class="mt-3 text-sm font-semibold leading-6 text-gray-900 dark:text-white">{item.title}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

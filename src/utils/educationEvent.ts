@@ -63,6 +63,6 @@ export const createEducationEventSchema = ({
     priceCurrency: 'GBP',
     availability: 'https://schema.org/LimitedAvailability',
     validFrom,
-    url: bookingUrl,
+    url: String(new URL(bookingUrl, siteUrl ?? pageUrl)),
   },
 });

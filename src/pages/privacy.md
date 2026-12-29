@@ -4,7 +4,7 @@ description: 'Privacy Policy for MathsTutorHelp, explaining how we collect and u
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: 21 June 2026
+_Last updated_: 29 December 2026
 
 MathsTutorHelp is the trading name of a sole trader based in Manchester, UK ("we", "us", "our").
 
@@ -93,6 +93,8 @@ You also have the right to complain to the Information Commissioner's Office (IC
 We take reasonable steps to protect personal data, including using secure platforms for bookings and storing any personal records securely. No method of storing or transmitting data online is 100% secure, but we aim to use trustworthy services and limit what we collect.
 
 ## Cookies
+
+Your light or dark colour preference is stored in your browser so the website can remember it. This is not used for tracking.
 
 This website does not use tracking or advertising cookies. If analytics or similar tracking tools are added in future, this policy will be updated to explain what is collected and why.
 

@@ -16,11 +16,16 @@ const { metadata } = Astro.props;
 ---
 
 <Layout metadata={metadata}>
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-brand-navy focus:outline-2 focus:outline-offset-2 focus:outline-brand-navy"
+    >Skip to main content</a
+  >
   <slot name="announcement" />
   <slot name="header">
     <Header {...headerData} isSticky isDark showToggleTheme />
   </slot>
-  <main>
+  <main id="main-content" tabindex="-1" class="scroll-mt-24">
     <Breadcrumbs />
     <slot />
   </main>

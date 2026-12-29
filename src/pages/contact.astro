@@ -1,5 +1,5 @@
 ---
-import { onlinePackages, onlineCoursePrices } from '~/utils/onlineCourses';
+import { onlinePackages, onlineCoursePrices, onlineCourseCards, onlineCourseStatus } from '~/utils/onlineCourses';
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import { Icon } from 'astro-icon/components';
@@ -40,7 +40,8 @@ const applicationForms = [
     title: 'Group maths classes',
     description: 'Register interest in Foundation, Higher or other KS3 and GCSE small-group maths tuition.',
     action: 'Open group class form',
-    href: bookingLinks.groupClassForm,
+    href: '/contact/?enquiry=gcse-group#general-enquiry',
+    isExternal: false,
   },
   {
     title: 'Manchester Coding Club',
@@ -57,10 +58,10 @@ const applicationForms = [
   },
   {
     title: 'Online course memberships',
-    description: 'Register interest in structured online maths support.',
+    description: 'Online courses are coming soon. Register your interest for updates.',
     action: 'Open online course form',
-    href: bookingLinks.onlineCourseForm,
-    isExternal: true,
+    href: '/contact/?enquiry=online#general-enquiry',
+    isExternal: false,
   },
 ];
 applicationForms.push({
@@ -105,7 +106,7 @@ const contactPageSchema = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h2 id="contact-options-title" class="sr-only">Contact options and enquiry form</h2>
       <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start">
-        <aside aria-label="Other ways to contact Mr Sheraz" class="order-2 lg:order-1">
+        <aside aria-label="Other ways to contact Mr Sheraz" class="order-1">
           <div class="grid gap-3">
             {
               contactOptions.map(({ title, description, action, href, icon }) => (
@@ -133,7 +134,7 @@ const contactPageSchema = {
         </aside>
         <div
           id="general-enquiry"
-          class="order-1 scroll-mt-28 rounded-xl border border-primary/20 bg-white p-6 shadow-sm sm:p-8 dark:border-primary/30 dark:bg-slate-900 lg:order-2"
+          class="order-2 scroll-mt-28 rounded-xl border border-primary/20 bg-white p-6 shadow-sm sm:p-8 dark:border-primary/30 dark:bg-slate-900 lg:order-2"
         >
           <div class="flex items-center gap-3">
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -185,6 +186,7 @@ const contactPageSchema = {
                   required
                 >
                   <option value="">Choose an option</option>
+                  <option value="gcse-group">GCSE group classes</option>
                   <option value="foundation">Foundation group class</option>
                   <option value="higher">Higher group class</option>
                   <option value="coding">Manchester Coding Club</option>
@@ -195,6 +197,21 @@ const contactPageSchema = {
                   <option value="functional-skills">Functional Skills Maths tuition</option>
                   <option value="a-level">A-Level Maths tuition</option>
                   <option value="general">General question</option>
+                </select>
+              </div>
+
+              <div id="online-course-field" class="mt-5 hidden">
+                <label for="online-course" class="block text-sm font-semibold text-gray-900 dark:text-white"
+                  >Online course (optional)</label
+                >
+                <p class="mt-2 text-sm text-muted dark:text-slate-300">{onlineCourseStatus}</p>
+                <select
+                  id="online-course"
+                  name="onlineCourse"
+                  class="mt-2 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-950 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                >
+                  <option value="">Not sure yet</option>
+                  {onlineCourseCards.map((course) => <option value={course.slug}>{course.title}</option>)}
                 </select>
               </div>
 
@@ -450,11 +467,14 @@ const contactPageSchema = {
   const errorMessage = document.querySelector<HTMLElement>('#contact-error');
   const successMessage = document.querySelector<HTMLElement>('#contact-success');
   const enquiryType = document.querySelector<HTMLSelectElement>('#enquiry-type');
+  const onlineCourse = document.querySelector<HTMLSelectElement>('#online-course');
+  const onlineCourseField = document.querySelector<HTMLElement>('#online-course-field');
   const onlinePlan = document.querySelector<HTMLSelectElement>('#online-plan');
   const onlinePlanField = document.querySelector<HTMLElement>('#online-plan-field');
   const studentDetailsField = document.querySelector<HTMLFieldSetElement>('#student-details-field');
 
   const enquiryLabels: Record<string, string> = {
+    'gcse-group': 'GCSE group classes',
     foundation: 'Foundation group class',
     higher: 'Higher group class',
     coding: 'Manchester Coding Club',
@@ -470,6 +490,10 @@ const contactPageSchema = {
   const requestedEnquiry = new URLSearchParams(window.location.search).get('enquiry');
   if (enquiryType && requestedEnquiry && requestedEnquiry in enquiryLabels) {
     enquiryType.value = requestedEnquiry;
+  }
+  const requestedCourse = new URLSearchParams(window.location.search).get('course');
+  if (onlineCourse && requestedCourse && [...onlineCourse.options].some((option) => option.value === requestedCourse)) {
+    onlineCourse.value = requestedCourse;
   }
   const requestedPlan = new URLSearchParams(window.location.search).get('plan');
   if (onlinePlan && requestedPlan && [...onlinePlan.options].some((option) => option.value === requestedPlan)) {
@@ -501,6 +525,7 @@ const contactPageSchema = {
     enquiryMessage.value = `I am interested in ${levelLabels[requestedLevel]} tuition.\n`;
   }
   const tuitionEnquiries = new Set([
+    'gcse-group',
     'foundation',
     'higher',
     'coding',
@@ -518,6 +543,8 @@ const contactPageSchema = {
     if (studentDetailsField) studentDetailsField.disabled = !showStudentDetails;
 
     const showOnlinePlan = selectedEnquiry === 'online';
+    onlineCourseField?.classList.toggle('hidden', !showOnlinePlan);
+    if (onlineCourse) onlineCourse.disabled = !showOnlinePlan;
     onlinePlanField?.classList.toggle('hidden', !showOnlinePlan);
     if (onlinePlan) onlinePlan.disabled = !showOnlinePlan;
     const showLessonFormat = ['one-to-one', 'computer-science', 'functional-skills', 'a-level'].includes(
@@ -594,6 +621,12 @@ const contactPageSchema = {
     const formData = new FormData(contactForm);
     const selectedEnquiry = String(formData.get('enquiryType') ?? '');
     const studentDetails = [
+      [
+        'Online course',
+        !onlineCourse?.disabled && onlineCourse?.selectedOptions[0]?.value
+          ? (onlineCourse.selectedOptions[0].textContent?.trim() ?? '')
+          : '',
+      ],
       ['Preferred lesson format', String(formData.get('lessonFormat') ?? '').trim()],
       ['Year group', String(formData.get('yearGroup') ?? '').trim()],
       ['Current grade', String(formData.get('workingGrade') ?? '').trim()],
@@ -616,9 +649,9 @@ const contactPageSchema = {
       formStartedAt,
     };
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const controller = new AbortController();
-      const timeoutId = window.setTimeout(() => controller.abort(), 15000);
       const response = await fetch('https://hai-bl.com/api/contact', {
         method: 'POST',
         headers: {
@@ -627,7 +660,6 @@ const contactPageSchema = {
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
-      window.clearTimeout(timeoutId);
 
       const result = (await response.json().catch(() => ({}))) as {
         success?: boolean;
@@ -669,6 +701,7 @@ const contactPageSchema = {
         errorMessage.focus();
       }
     } finally {
+      window.clearTimeout(timeoutId);
       isSubmitting = false;
       contactForm.removeAttribute('aria-busy');
       if (submitButton) {

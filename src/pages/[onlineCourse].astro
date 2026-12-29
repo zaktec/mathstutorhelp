@@ -10,6 +10,7 @@ import {
   packageFaqs,
   packageIncludes,
   registerInterestUrl,
+  onlineCourseStatus,
 } from '~/utils/onlineCourses';
 import { ctaLabels } from '~/utils/siteDetails';
 
@@ -21,11 +22,12 @@ export function getStaticPaths() {
 }
 
 const { course } = Astro.props;
+const courseEnquiryUrl = registerInterestUrl + '&course=' + encodeURIComponent(course.slug);
 const onlineTuitionUrl = getPermalink('/online-tuition');
 
 const metadata = {
   title: course.pageTitle,
-  description: course.metaDescription ?? course.intro,
+  description: onlineCourseStatus + ' ' + (course.metaDescription ?? course.intro),
 };
 
 const courseLessonSteps = course.lessonSteps ?? lessonSteps;
@@ -34,26 +36,12 @@ const courseSchema = {
   '@context': 'https://schema.org',
   '@type': 'Course',
   name: course.pageTitle,
-  description: course.metaDescription ?? course.intro,
+  description: metadata.description,
   provider: {
     '@type': 'EducationalOrganization',
     name: 'MathsTutorHelp',
     sameAs: String(new URL(getPermalink('/'), Astro.site)),
   },
-  offers: onlinePackages.map((item) => ({
-    '@type': 'Offer',
-    name: `${course.title} ${item.title}`,
-    category: 'Online maths tuition',
-    priceCurrency: 'GBP',
-    price: String(item.monthlyAmount),
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      price: String(item.monthlyAmount),
-      priceCurrency: 'GBP',
-      referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
-    },
-    url: String(Astro.url),
-  })),
 };
 ---
 
@@ -67,6 +55,7 @@ const courseSchema = {
         <h1 class="mt-3 text-4xl font-bold tracking-tight text-gray-950 dark:text-white md:text-5xl">
           {course.pageTitle}
         </h1>
+        <p class="mt-4 font-semibold text-primary dark:text-teal-200">{onlineCourseStatus}</p>
         <p class="mt-5 text-lg leading-8 text-muted dark:text-slate-300">
           {course.intro}
         </p>
@@ -78,7 +67,9 @@ const courseSchema = {
           )
         }
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a class="btn-primary justify-center" href={registerInterestUrl}>{ctaLabels.onlineTuitionInterest}</a>
+          <a class="btn-primary justify-center" href={`${courseEnquiryUrl}#general-enquiry`}
+            >{ctaLabels.onlineTuitionInterest}</a
+          >
           <a class="btn-secondary justify-center" href={onlineTuitionUrl}>Back to Online Courses</a>
         </div>
       </div>
@@ -176,7 +167,10 @@ const courseSchema = {
                   </li>
                 ))}
               </ul>
-              <a class="btn-primary mt-6 w-full justify-center" href={registerInterestUrl}>
+              <a
+                class="btn-primary mt-6 w-full justify-center"
+                href={`${courseEnquiryUrl}&plan=${item.title.toLowerCase()}#general-enquiry`}
+              >
                 {item.cta}
               </a>
             </article>
@@ -221,7 +215,7 @@ const courseSchema = {
       {
         variant: 'primary',
         text: ctaLabels.onlineTuitionInterest,
-        href: registerInterestUrl,
+        href: `${courseEnquiryUrl}#general-enquiry`,
         icon: 'tabler:calendar-check',
       },
       {

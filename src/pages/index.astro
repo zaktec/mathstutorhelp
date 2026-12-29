@@ -36,7 +36,12 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
   <TrustStrip
     id="why-parents-choose"
     title="Who will be teaching your child?"
-    description="Qualified teacher · DBS checked · 15+ years' experience · No more than 6 in a GCSE group"
+    items={[
+      { title: 'Qualified teacher', icon: 'tabler:certificate' },
+      { title: 'DBS checked', icon: 'tabler:shield-check' },
+      { title: "15+ years' experience", icon: 'tabler:award' },
+      { title: 'No more than 6 in a GCSE group', icon: 'tabler:users-group' },
+    ]}
   />
 
   <Features2
@@ -65,8 +70,7 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
       },
       {
         title: `Online Maths Courses — from ${onlinePackages[0].price}`,
-        description:
-          'One selected course with weekly materials and tutor review. Live lesson support depends on the plan.',
+        description: 'Coming soon. Register your interest in a course with weekly materials and tutor support.',
         icon: 'tabler:books',
         callToAction: { variant: 'link', text: 'Compare Memberships', href: onlineTuitionUrl },
       },
@@ -81,12 +85,14 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
   />
 
   <Testimonials
+    id="home-reviews"
     title="What parents and students say"
     classes={{ container: 'py-8 md:py-10 lg:py-12' }}
     testimonials={tuitionTestimonials}
     callToAction={{
       variant: 'link',
       text: 'Read my reviews on Google',
+      icon: 'flat-color-icons:google',
       href: 'https://g.page/r/CZqwv78GQLp_EBM',
       target: '_blank',
       rel: 'noopener noreferrer',
@@ -94,17 +100,75 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
   />
 
   <CallToAction
+    id="home-enquiry"
     classes={compactSection}
     actions={[
       {
         variant: 'primary',
-        text: 'Enquire About Maths Tuition',
+        text: 'Ask a question',
         href: getPermalink('/contact'),
         icon: 'tabler:message-circle',
       },
-      { variant: 'link', text: 'Compare Tuition Options', href: '#choose-your-support' },
+      { variant: 'secondary', text: 'Compare Tuition Options', href: '#choose-your-support' },
     ]}
   >
     <Fragment slot="title">Not sure which one? Ask me.</Fragment>
   </CallToAction>
 </Layout>
+
+<style is:global>
+  /* Homepage layout and heading rhythm, shared by both themes. */
+  :is(#why-parents-choose, #choose-your-support, #home-reviews, #home-enquiry) h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  #home-reviews > div > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 768px) {
+    :is(#why-parents-choose, #choose-your-support, #home-reviews, #home-enquiry) h2 {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    #home-reviews > div > .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  #home-enquiry .max-w-xs {
+    max-width: 36rem;
+  }
+
+  #home-enquiry .btn-primary {
+    white-space: nowrap;
+  }
+
+  /* Light-mode-only colours and card surfaces. */
+  html:not(.dark) :is(#choose-your-support, #home-enquiry) {
+    background-color: var(--color-brand-soft);
+  }
+
+  html:not(.dark) :is(#why-parents-choose, #choose-your-support, #home-reviews, #home-enquiry) h2 {
+    color: var(--aw-color-text-default);
+  }
+
+  html:not(.dark) :is(#why-parents-choose li, #choose-your-support .grid > div, #home-reviews .grid > div > div) {
+    background-color: #fff;
+    border: 1px solid #d6e4f5;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgb(0 56 125 / 6%);
+  }
+
+  html:not(.dark) #why-parents-choose svg {
+    color: var(--color-brand-navy);
+  }
+
+  html:not(.dark) #home-reviews a {
+    color: var(--aw-color-secondary);
+  }
+</style>

@@ -5,7 +5,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { getGcseLessonSchedule } from '~/utils/gcseSchedule';
-import { bookingLinks, contactDetails, courseSchedule } from '~/utils/siteDetails';
+import { contactDetails, courseSchedule } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'GCSE Maths Group Classes Levenshulme',
@@ -13,7 +13,7 @@ const metadata = {
     'Small GCSE Maths group classes in Levenshulme, Manchester. Foundation and Higher tuition at Levenshulme High School with a maximum of six students.',
 };
 
-const interestFormUrl = bookingLinks.groupClassForm;
+const interestFormUrl = '/contact/?enquiry=gcse-group#general-enquiry';
 const enquiryLabel = 'Enquire About a Class Place';
 const higherClassUrl = getPermalink('/gcse-revision-class-higher-manchester');
 const foundationClassUrl = getPermalink('/gcse-foundation-maths-classes-manchester');

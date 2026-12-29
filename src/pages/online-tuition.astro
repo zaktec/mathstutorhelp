@@ -5,14 +5,20 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import CourseGrid from '~/components/widgets/CourseGrid.astro';
 import MembershipComparison from '~/components/widgets/MembershipComparison.astro';
-import { onlineCourseCards, onlinePackages, onlineCoursePrices, registerInterestUrl } from '~/utils/onlineCourses';
+import {
+  onlineCourseCards,
+  onlinePackages,
+  onlineCoursePrices,
+  registerInterestUrl,
+  onlineCourseStatus,
+} from '~/utils/onlineCourses';
 import { siteImages } from '~/data/images';
 import { contactDetails, tuitionPrices } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'Online Maths Courses',
   description:
-    'Online course memberships and live tuition for Year 6, KS3, GCSE, IGCSE, Functional Skills and A-Level Maths, plus Maths Challenge and Python pathways.',
+    'Online courses coming soon for Year 6, KS3, GCSE, IGCSE, Functional Skills and A-Level Maths, plus Python pathways. Live online tuition is available.',
 };
 
 const mainCourseSlugs = ['gcse-foundation-maths', 'gcse-higher-maths', 'ks3-maths', 'a-level-maths'];
@@ -30,30 +36,13 @@ const onlineServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': 'https://mathstutorhelp.com/online-tuition/#service',
-  name: 'Online Maths Courses',
+  name: 'Live online maths tuition',
   url: 'https://mathstutorhelp.com/online-tuition/',
   provider: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
   areaServed: 'United Kingdom',
   serviceType: 'Online maths tuition',
+  description: 'Live online one-to-one maths tuition. ' + onlineCourseStatus,
   offers: [
-    ...onlinePackages.map((plan) => ({
-      '@type': 'Offer',
-      name: `${plan.title} monthly membership`,
-      price: String(plan.monthlyAmount),
-      priceCurrency: 'GBP',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: String(plan.monthlyAmount),
-        priceCurrency: 'GBP',
-        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
-      },
-    })),
-    {
-      '@type': 'Offer',
-      name: 'Full course access',
-      price: String(onlineCoursePrices.fullCourse),
-      priceCurrency: 'GBP',
-    },
     {
       '@type': 'Offer',
       name: 'Live one-to-one online tuition per hour',
@@ -76,7 +65,7 @@ const onlineServiceSchema = {
   <Hero
     tagline="MathsTutorHelp Online"
     title="Online Maths Courses"
-    subtitle="Choose live teaching or a supported course membership."
+    subtitle="Online courses are coming soon. Register your interest, or ask about live tuition."
     actions={[
       {
         variant: 'primary',
@@ -118,7 +107,7 @@ const onlineServiceSchema = {
         >
           <h3 class="text-xl font-bold text-gray-950 dark:text-white">Online Maths Courses</h3>
           <p class="mt-3 leading-7 text-muted dark:text-slate-300">
-            Study independently with tutor support; choose a plan below.
+            {onlineCourseStatus}
           </p>
           <a class="btn-primary mt-5 justify-center" href="#plans">Compare Plans</a>
         </article>
@@ -176,7 +165,7 @@ const onlineServiceSchema = {
             <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Separate Purchase</p>
             <h2 class="mt-2 text-2xl font-bold text-gray-950 dark:text-white">One-Off Course Access</h2>
             <p class="mt-3 leading-7 text-muted dark:text-slate-300">
-              One selected course or pathway level, unlocked immediately.
+              One selected course or pathway level. Coming soon.
             </p>
 
             <p class="mt-3 text-sm leading-6 text-muted dark:text-slate-300">
@@ -227,7 +216,7 @@ const onlineServiceSchema = {
     actions={[
       {
         variant: 'primary',
-        text: 'Enquire About a Course Membership',
+        text: 'Register course interest',
         href: onlineEnquiryUrl,
         icon: 'tabler:message-circle',
       },

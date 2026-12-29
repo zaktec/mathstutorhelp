@@ -1,5 +1,7 @@
 import { bookingLinks } from './siteDetails';
 
+export const onlineCourseStatus = 'Online courses are coming soon. Register your interest for updates.';
+
 export const registerInterestUrl = `${bookingLinks.onlineCourseInterest}?enquiry=online`;
 
 export const onlineCoursePrices = { bronze: 19, silver: 49, gold: 89, fullCourse: 99 } as const;
@@ -167,14 +169,6 @@ export const onlineCourseCards = [
       'Applied questions - practice that builds toward GCSE-style thinking',
       'Worksheet after the lesson - a short take-home task matched to the topic',
       'Feedback and next steps - a quick note on progress and what to focus on next',
-    ],
-    packageIncludes: [
-      'Diagnostic test and personalised learning plan',
-      'Access to the online platform and learner resources',
-      'Custom worksheet after every session',
-      'Fully qualified and DBS-checked tutor',
-      "You can cancel anytime. You won't be charged for the next month.",
-      "Lessons adapted to the student's school and current topics where possible",
     ],
     faqs: [
       {
@@ -435,14 +429,6 @@ export const onlineCourseCards = [
       'Worksheet after the lesson - short practice tasks to reinforce the session',
       'Feedback and next steps - clear guidance on readiness for the next assessment sitting',
     ],
-    packageIncludes: [
-      'Diagnostic test to confirm current level and target qualification',
-      'Access to the online platform and learner resources',
-      'Custom worksheet after every session',
-      'Fully qualified and DBS-checked tutor',
-      "You can cancel anytime. You won't be charged for the next month.",
-      'Flexible scheduling to suit work, apprenticeship or college commitments',
-    ],
     faqs: [
       {
         title: "What's the difference between Level 1 and Level 2?",
@@ -544,14 +530,6 @@ export const onlineCourseCards = [
       'Problem-solving challenges — apply logic through practical programming tasks',
       'Project development — combine skills to create progressively larger programs and apps',
       'Feedback and progression — review skills and prepare for the next pathway level',
-    ],
-    packageIncludes: [
-      'A starting-level check to select the most suitable pathway level',
-      'Access to the online platform and learner resources',
-      'Custom worksheet or programming task after every session',
-      'Fully qualified and DBS-checked tutor',
-      "You can cancel anytime. You won't be charged for the next month.",
-      'A progressive route from beginner Python to structured app development',
     ],
     faqs: [
       {

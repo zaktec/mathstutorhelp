@@ -4,7 +4,7 @@ description: 'Terms and Conditions for booking tuition with MathsTutorHelp in Ma
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: 21 June 2026
+_Last updated_: 29 December 2026
 
 These terms apply to anyone booking or using tuition services provided by MathsTutorHelp, the trading name of a sole trader business based in Manchester, UK ("we", "us", "MathsTutorHelp").
 
