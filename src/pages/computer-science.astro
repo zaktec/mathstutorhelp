@@ -15,7 +15,7 @@ const metadata = {
 };
 
 const interestFormUrl = bookingLinks.codingClassForm;
-const contactUrl = '/contact/?enquiry=coding#general-enquiry';
+const contactUrl = '/contact/?enquiry=general#general-enquiry';
 const computerScienceEnquiryUrl = '/contact/?enquiry=computer-science#general-enquiry';
 const onlineTuitionUrl = getPermalink('/online-tuition');
 const safeguardingUrl = getPermalink('/safeguarding');
@@ -46,6 +46,7 @@ const courseSchema = {
   <script is:inline type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
 
   <Hero
+    layout="split"
     tagline="Computer Science"
     title="GCSE Computer Science Tuition & Manchester Coding Club"
     subtitle="Build confidence in GCSE Computer Science with personal tutoring, or learn Python from scratch in our Manchester Coding Club for ages 13–17."

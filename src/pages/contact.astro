@@ -1,5 +1,5 @@
 ---
-import { onlinePackages, onlineCoursePrices, onlineCourseCards, onlineCourseStatus } from '~/utils/onlineCourses';
+import { onlinePackages, onlineCourseCards, onlineCourseStatus } from '~/utils/onlineCourses';
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import { Icon } from 'astro-icon/components';
@@ -35,42 +35,6 @@ const contactOptions = [
   },
 ];
 
-const applicationForms = [
-  {
-    title: 'Group maths classes',
-    description: 'Register interest in Foundation, Higher or other KS3 and GCSE small-group maths tuition.',
-    action: 'Open group class form',
-    href: '/contact/?enquiry=gcse-group#general-enquiry',
-    isExternal: false,
-  },
-  {
-    title: 'Manchester Coding Club',
-    description:
-      'Small-group Python programming for students aged 13–17. Places are not open yet. Register interest for confirmed dates.',
-    action: 'Open Manchester Coding Club form',
-    href: bookingLinks.codingClassForm,
-  },
-  {
-    title: 'One-to-one tuition',
-    description: 'Tell me about the student and the individual support they need.',
-    action: 'Open one-to-one form',
-    href: bookingLinks.oneToOneForm,
-  },
-  {
-    title: 'Online course memberships',
-    description: 'Online courses are coming soon. Register your interest for updates.',
-    action: 'Open online course form',
-    href: '/contact/?enquiry=online#general-enquiry',
-    isExternal: false,
-  },
-];
-applicationForms.push({
-  title: 'GCSE Computer Science',
-  description: 'Ask about theory, programming and exam preparation.',
-  action: 'Enquire about Computer Science',
-  href: '/contact/?enquiry=computer-science#general-enquiry',
-  isExternal: false,
-});
 const whatsappMessage = encodeURIComponent(
   "Hi Mr Sheraz, I'm looking for maths tuition. The student’s level is __ and needs help with __."
 );
@@ -161,9 +125,12 @@ const contactPageSchema = {
           <form id="contact-form" class="mt-6" action={bookingLinks.contactEnquiry} method="post">
             <noscript
               ><p class="mb-4 text-sm">
-                This form needs JavaScript. <a class="font-semibold underline" href={bookingLinks.contactEnquiry}
-                  >Use the hosted enquiry form</a
-                > or contact Mr Sheraz by phone or WhatsApp.
+                This form needs JavaScript. Send a <a class="font-semibold underline" href={whatsappUrl}>WhatsApp</a>{
+                  ' '
+                }
+                or call <a class="font-semibold underline" href={contactDetails.phoneHref}
+                  >{contactDetails.phoneDisplay}</a
+                >.
               </p></noscript
             >
             <fieldset id="contact-fields" disabled>
@@ -193,7 +160,7 @@ const contactPageSchema = {
                   <option value="computer-science">GCSE Computer Science tutoring</option>
                   <option value="group-maths">Other group maths tuition</option>
                   <option value="one-to-one">Live one-to-one maths tuition</option>
-                  <option value="online">Online Maths Courses / one-off access</option>
+                  <option value="online">Online Maths Courses</option>
                   <option value="functional-skills">Functional Skills Maths tuition</option>
                   <option value="a-level">A-Level Maths tuition</option>
                   <option value="general">General question</option>
@@ -360,12 +327,11 @@ const contactPageSchema = {
                         <option value="">Not sure yet</option>
                         {
                           onlinePackages.map((plan) => (
-                            <option value={plan.title.toLowerCase()}>
-                              {plan.title} — {plan.price}
+                            <option value={plan.id}>
+                              {plan.title} {plan.price}
                             </option>
                           ))
                         }
-                        <option value="full-course">Full course — £{onlineCoursePrices.fullCourse} one-off</option>
                       </select>
                     </div>
                   </div>
@@ -373,6 +339,14 @@ const contactPageSchema = {
               </fieldset>
 
               <div class="mt-5">
+                <p
+                  id="enquiry-prompt"
+                  class="mb-3 text-sm text-muted dark:text-slate-300"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                </p>
                 <label for="message" class="block text-sm font-semibold text-gray-900 dark:text-white">
                   Message <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span>
                 </label>
@@ -381,7 +355,7 @@ const contactPageSchema = {
                   id="message"
                   name="message"
                   rows="6"
-                  aria-describedby="message-help"
+                  aria-describedby="message-help enquiry-prompt"
                   required></textarea>
                 <p id="message-help" class="mt-2 text-sm text-muted dark:text-slate-400">
                   For example: topics the student finds difficult, their goals and preferred lesson format.
@@ -420,10 +394,9 @@ const contactPageSchema = {
               </button>
 
               <p class="mt-2 text-center text-sm text-muted dark:text-slate-400">
-                If the form does not work, <a
-                  class="font-semibold text-primary underline"
-                  href={bookingLinks.contactEnquiry}>use the hosted form</a
-                >, <a class="font-semibold text-primary underline" href={whatsappUrl}>send a WhatsApp</a>
+                If the form does not work, <a class="font-semibold text-primary underline" href={whatsappUrl}
+                  >send a WhatsApp</a
+                >{' '}
                 or call <a class="font-semibold text-primary underline" href={contactDetails.phoneHref}>
                   {contactDetails.phoneDisplay}</a
                 >.
@@ -432,31 +405,6 @@ const contactPageSchema = {
           </form>
         </div>
       </div>
-      <details
-        class="mx-auto mt-8 max-w-6xl rounded-xl border border-gray-200 bg-white p-5 sm:p-8 dark:border-gray-700 dark:bg-slate-900"
-      >
-        <summary class="cursor-pointer text-lg font-bold text-gray-950 dark:text-white"
-          >Specialist registration forms</summary
-        >
-        <div class="mt-6 grid gap-4 md:grid-cols-2">
-          {
-            applicationForms.map(({ title, description, action, href, isExternal = true }) => (
-              <div class="flex flex-col rounded-lg border border-gray-200 p-5 dark:border-gray-700">
-                <h4 class="text-lg font-bold text-gray-950 dark:text-white">{title}</h4>
-                <p class="mt-2 grow text-sm leading-6 text-muted dark:text-slate-300">{description}</p>
-                <a class="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline" href={href}>
-                  {action}
-                  {isExternal && <span class="sr-only"> (opens the HAiBL registration platform)</span>}
-                  <Icon name={isExternal ? 'tabler:external-link' : 'tabler:arrow-right'} class="h-4 w-4" />
-                </a>
-              </div>
-            ))
-          }
-        </div>
-        <p class="mt-5 text-sm text-muted dark:text-slate-400">
-          Forms marked with the external-link icon leave MathsTutorHelp and continue to the HAiBL registration platform.
-        </p>
-      </details>
     </div>
   </section>
 </Layout>
@@ -472,6 +420,7 @@ const contactPageSchema = {
   const onlinePlan = document.querySelector<HTMLSelectElement>('#online-plan');
   const onlinePlanField = document.querySelector<HTMLElement>('#online-plan-field');
   const studentDetailsField = document.querySelector<HTMLFieldSetElement>('#student-details-field');
+  const enquiryPrompt = document.querySelector<HTMLElement>('#enquiry-prompt');
 
   const enquiryLabels: Record<string, string> = {
     'gcse-group': 'GCSE group classes',
@@ -481,7 +430,7 @@ const contactPageSchema = {
     'computer-science': 'GCSE Computer Science tutoring',
     'group-maths': 'Other group maths tuition',
     'one-to-one': 'Live one-to-one maths tuition',
-    online: 'Online Maths Courses / one-off access',
+    online: 'Online Maths Courses',
     'functional-skills': 'Functional Skills Maths tuition',
     'a-level': 'A-Level Maths tuition',
     general: 'General question',
@@ -538,6 +487,15 @@ const contactPageSchema = {
   ]);
   const updateConditionalFields = () => {
     const selectedEnquiry = enquiryType?.value ?? '';
+    if (enquiryPrompt) {
+      enquiryPrompt.textContent =
+        selectedEnquiry === 'coding'
+          ? 'Please tell me about any coding experience and whether the student can bring a laptop.'
+          : selectedEnquiry === 'one-to-one'
+            ? 'For in-person lessons, please include the first part of your postcode, such as M19.'
+            : '';
+      enquiryPrompt.classList.toggle('mb-3', Boolean(enquiryPrompt.textContent));
+    }
     const showStudentDetails = tuitionEnquiries.has(selectedEnquiry);
     studentDetailsField?.classList.toggle('hidden', !showStudentDetails);
     if (studentDetailsField) studentDetailsField.disabled = !showStudentDetails;

@@ -1,15 +1,16 @@
 import { bookingLinks } from './siteDetails';
 
-export const onlineCourseStatus = 'Online courses are coming soon. Register your interest for updates.';
+export const onlineCourseStatus = 'Online courses are available now. Get in touch to join.';
 
 export const registerInterestUrl = `${bookingLinks.onlineCourseInterest}?enquiry=online`;
 
-export const onlineCoursePrices = { bronze: 19, silver: 49, gold: 89, fullCourse: 99 } as const;
+export const onlineCoursePrices = { bronze: 19, silver: 49 } as const;
 
 // Authoritative online course membership prices confirmed by the owner.
 export const onlinePackages = [
   {
-    title: 'Bronze',
+    id: 'bronze',
+    title: 'Online Course',
     subtitle: 'Course Access',
     detail: 'Best for independent learners who need structure and light support.',
     monthlyAmount: onlineCoursePrices.bronze,
@@ -24,39 +25,24 @@ export const onlinePackages = [
       'Limited WhatsApp support for short course questions',
       'No live lesson included',
     ],
-    cta: 'Enquire About Bronze',
+    cta: 'Enquire About Online Course',
   },
   {
-    title: 'Silver',
+    id: 'silver',
+    title: 'Online Course + Live Lesson',
     subtitle: 'Guided Support',
     detail: 'Best for students who need occasional tutor guidance and personalised help.',
     monthlyAmount: onlineCoursePrices.silver,
     price: `£${onlineCoursePrices.silver}/month`,
     liveLessons: 'One 55-minute live lesson per month',
     features: [
-      'Everything in Bronze',
+      'Everything in Online Course',
       '1 × 55-minute live online lesson per month',
       'Personalised practice after the lesson',
       'Tutor reviews completed work and provides progress guidance',
       'Suitable for students who need help staying on track',
     ],
-    cta: 'Enquire About Silver',
-  },
-  {
-    title: 'Gold',
-    subtitle: 'Regular Support',
-    detail: 'Best for students who need more regular support, deeper guidance or exam preparation.',
-    monthlyAmount: onlineCoursePrices.gold,
-    price: `£${onlineCoursePrices.gold}/month`,
-    liveLessons: 'Two 55-minute live lessons per month',
-    features: [
-      'Everything in Bronze',
-      '2 × 55-minute live online lessons per month',
-      'More personalised support',
-      'Tutor reviews completed work and provides regular progress guidance',
-      'Suitable for exam preparation and more challenging course work',
-    ],
-    cta: 'Enquire About Gold',
+    cta: 'Enquire About Online Course + Live Lesson',
   },
 ];
 
@@ -65,7 +51,7 @@ export const packageIncludes = [
   'New lessons released weekly with worksheets and practice tasks',
   'Tutor monitoring of completed work and progress',
   'Limited WhatsApp support for short course questions and guidance',
-  'Live online lessons included with Silver and Gold',
+  'One 55-minute live lesson per month with Online Course + Live Lesson',
   'Fully qualified and DBS-checked tutor support',
   "You can cancel anytime. You won't be charged for the next month.",
 ];
@@ -76,9 +62,9 @@ export const packageFaqs = [
     description: "Message me and I'll explain how it works before you pay.",
   },
   {
-    title: 'Is Bronze suitable for every course?',
+    title: 'Is Online Course suitable for every course?',
     description:
-      'Bronze is best for students who can work independently with course content and messaging support. If live teaching is needed, Silver or Gold may be a better fit.',
+      'Online Course is best for students who can work independently with course content and messaging support. If live teaching is needed, Online Course + Live Lesson may be a better fit.',
   },
 ];
 

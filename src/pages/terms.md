@@ -17,7 +17,7 @@ MathsTutorHelp provides:
 - One-to-one online and in-person maths tuition
 - Small group GCSE maths classes
 - Manchester Coding Club
-- Online course memberships and one-off course access
+- Online course memberships
 - Related learning resources and worksheets
 
 Services are aimed at school-age students, and adult learners where relevant, and are delivered by a qualified, DBS-checked teacher.
@@ -56,11 +56,10 @@ Services are aimed at school-age students, and adult learners where relevant, an
 
 - Online course memberships are separate from live one-to-one tuition and in-person group classes
 - Each membership includes one selected course or pathway level unless additional access is agreed
-- Memberships are monthly.
+- Online Course costs £19/month; Online Course + Live Lesson costs £49/month and includes one 55-minute live online lesson per month.
 - You can cancel anytime. You won't be charged for the next month.
-- One-off course access lasts one year from the date of purchase.
 - The selected course, start date, billing date and renewal arrangements are confirmed before payment
-- Silver and Gold live lessons are scheduled subject to tutor availability
+- Online Course + Live Lesson live lessons are scheduled subject to tutor availability
 - Rescheduling, missed-lesson, unused-lesson and refund arrangements are confirmed before the first payment
 - WhatsApp support is limited to short course questions and guidance and does not replace a live lesson
 - For students under 18, a parent or guardian should manage the initial enquiry and booking

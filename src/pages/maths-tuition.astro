@@ -41,7 +41,7 @@ const tuitionCards = [
   {
     title: 'Live Online Tuition',
     icon: 'tabler:device-laptop',
-    description: 'Live one-to-one maths tuition from home, available UK-wide.',
+    description: 'Live one-to-one maths tuition from home.',
     price: tuitionPrices.online.display,
     action: 'Ask About Online Tuition',
     href: onlineEnquiryUrl,
@@ -94,6 +94,7 @@ const serviceSchema = {
 <Layout metadata={metadata}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <Hero
+    layout="split"
     tagline="Maths Tuition Services"
     title="1-to-1 and Online Maths Tutor in Manchester – KS3 to A-Level"
     subtitle="Personal maths support with Mr Sheraz, a qualified, DBS-checked teacher with over 15 years’ experience."

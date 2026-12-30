@@ -81,13 +81,13 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
   <div class="absolute inset-0"></div>
   <div
     class:list={[
-      'relative py-2 px-3 md:px-4 lg:px-6 mx-auto w-full',
+      'relative py-2 px-3 md:px-4 xl:px-6 mx-auto w-full',
       isDark ? 'text-white' : 'text-default',
       {
         'md:flex md:justify-between': position !== 'center',
       },
       {
-        'md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-center min-[72rem]:gap-x-3 min-[72rem]:grid-cols-[auto_minmax(0,1fr)_auto]':
+        'md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-center lg:gap-x-2 lg:grid-cols-[auto_minmax(0,1fr)_auto]':
           position === 'center',
       },
       {
@@ -106,7 +106,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
     <nav
       id="main-navigation"
       class:list={[
-        'items-center w-full hidden md:flex md:col-span-2 md:row-start-2 min-[72rem]:col-span-1 min-[72rem]:row-start-1 min-[72rem]:col-start-2 overflow-y-auto overflow-x-hidden md:overflow-visible md:justify-self-center md:justify-center',
+        'items-center w-full hidden md:flex md:col-span-2 md:row-start-2 lg:col-span-1 lg:row-start-1 lg:col-start-2 overflow-y-auto overflow-x-hidden md:overflow-visible md:justify-self-center md:justify-center',
         isDark ? 'text-white' : 'text-default',
       ]}
       aria-label="Main navigation"
@@ -115,17 +115,14 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
         {actions.map((action) => <Button {...action} class="w-full text-[15px]" />)}
       </div>
       <ul
-        class="flex flex-col md:flex-row md:self-center w-full md:w-auto text-xl md:text-[15px] tracking-[0.01rem] font-medium md:justify-center"
+        class="flex flex-col gap-1 md:flex-row md:self-center w-full md:w-auto text-xl md:text-[14px] xl:text-[15px] tracking-[0.01rem] font-medium md:justify-center"
       >
         {
           links.map(({ text, href, links }) => (
             <li class={links?.length ? 'dropdown' : ''}>
               {links?.length ? (
                 <>
-                  <button
-                    type="button"
-                    class="hover:text-link dark:hover:text-white px-2 py-2 md:px-1.5 flex items-center whitespace-nowrap"
-                  >
+                  <button type="button" class="header-menu-link">
                     {text}{' '}
                     <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
                   </button>
@@ -139,8 +136,11 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
                       <li>
                         <a
                           class:list={[
-                            'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 min-h-11 py-2.5 px-5 flex items-center whitespace-no-wrap',
-                            { 'aw-link-active text-accent': isActivePath(href2) },
+                            'header-menu-link',
+                            {
+                              'aw-link-active': isActivePath(href2),
+                              'header-contact-link': normalizeInternalPath(href2) === '/contact',
+                            },
                           ]}
                           href={href2}
                           aria-current={isActivePath(href2) ? 'page' : undefined}
@@ -154,8 +154,11 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
               ) : (
                 <a
                   class:list={[
-                    'hover:text-link dark:hover:text-white px-2 py-2 md:px-1.5 flex items-center whitespace-nowrap',
-                    { 'aw-link-active text-accent': isActivePath(href) },
+                    'header-menu-link',
+                    {
+                      'aw-link-active': isActivePath(href),
+                      'header-contact-link': normalizeInternalPath(href) === '/contact',
+                    },
                   ]}
                   href={href}
                   aria-current={isActivePath(href) ? 'page' : undefined}
@@ -179,7 +182,7 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
         {showToggleTheme && <ToggleTheme class="inline-flex h-11 w-11 items-center justify-center rounded-lg" />}
       </div>
     </nav>
-    <div class="hidden items-center justify-end gap-2 md:col-start-2 md:row-start-1 md:flex min-[72rem]:col-start-3">
+    <div class="hidden items-center justify-end gap-2 md:col-start-2 md:row-start-1 md:flex lg:col-start-3">
       {actions.map((action) => <Button {...action} class="whitespace-nowrap px-3 py-2 text-sm shadow-none" />)}
       {
         studentLogin && (
@@ -214,3 +217,46 @@ const isActivePath = (href?: string) => normalizeInternalPath(href) === currentP
     </div>
   </div>
 </header>
+
+<style>
+  .header-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    white-space: nowrap;
+    color: inherit;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms;
+  }
+
+  .header-menu-link:hover {
+    background-color: rgb(255 255 255 / 6%);
+  }
+
+  .header-menu-link[aria-current='page'] {
+    background-color: rgb(255 255 255 / 12%);
+    color: var(--aw-color-accent);
+  }
+
+  .header-contact-link {
+    border-color: var(--aw-color-accent);
+    color: var(--aw-color-accent);
+  }
+
+  .header-contact-link:hover,
+  .header-contact-link[aria-current='page'] {
+    background-color: var(--aw-color-accent);
+    color: #0c2038;
+  }
+
+  @media (min-width: 768px) {
+    .header-menu-link {
+      padding-inline: 6px;
+    }
+  }
+</style>

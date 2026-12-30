@@ -3,7 +3,6 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import { getPermalink } from '~/utils/permalinks';
 import { siteImages } from '~/data/images';
 
 const metadata = {
@@ -12,7 +11,7 @@ const metadata = {
     'Interested in tutoring, marketing or volunteering? Explore ways to support MathsTutorHelp students in Manchester and online, and get in touch.',
 };
 
-const contactUrl = getPermalink('/contact');
+const contactUrl = '/contact/?enquiry=general#general-enquiry';
 const whatsappUrl =
   'https://wa.me/447860248525?text=Hi%20MathsTutorHelp%2C%20I%20am%20interested%20in%20working%20with%20MathsTutorHelp.';
 

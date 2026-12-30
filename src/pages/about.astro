@@ -17,7 +17,7 @@ const metadata = {
 };
 
 const consultationBookingUrl = bookingLinks.freeConsultation;
-const contactUrl = getPermalink('/contact');
+const contactUrl = '/contact/?enquiry=general#general-enquiry';
 const safeguardingUrl = getPermalink('/safeguarding');
 const tutorImageUrl = siteImages.tutor;
 const whatsappMessage = encodeURIComponent(
@@ -79,6 +79,11 @@ const personSchema = {
     image={{
       src: tutorImageUrl,
       alt: 'Mr Sheraz teaching maths',
+      width: 400,
+      height: 300,
+      widths: [320, 400, 800],
+      sizes: '(min-width: 1024px) 400px, (min-width: 768px) 40vw, (min-width: 496px) 400px, calc(100vw - 96px)',
+      style: 'max-width:400px;max-height:400px',
     }}
   >
     <Fragment slot="content">

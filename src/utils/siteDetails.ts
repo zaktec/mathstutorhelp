@@ -8,19 +8,19 @@ export const contactDetails = {
 export const bookingLinks = {
   freeConsultation: 'https://calendar.app.google/VJ6tgEKfsUZAncDe9',
   contactEnquiry: 'https://hai-bl.com/onboarding/contact?brand=mathstutorhelp',
-  groupClassInterest: '/contact/',
+  groupClassInterest: '/contact/?enquiry=gcse-group#general-enquiry',
   onlineCourseInterest: '/contact/',
-  groupClassForm: 'https://hai-bl.com/onboarding/group-classes?brand=mathstutorhelp',
-  codingClassForm: 'https://hai-bl.com/onboarding/group-classes-computer?brand=mathstutorhelp',
-  oneToOneForm: 'https://hai-bl.com/onboarding/one-to-one?brand=mathstutorhelp',
-  onlineCourseForm: 'https://hai-bl.com/onboarding/brands/mathstutorhelp/online-course',
+  groupClassForm: '/contact/?enquiry=gcse-group#general-enquiry',
+  codingClassForm: '/contact/?enquiry=coding#general-enquiry',
+  oneToOneForm: '/contact/?enquiry=one-to-one#general-enquiry',
+  onlineCourseForm: '/contact/?enquiry=online#general-enquiry',
   studentLogin: 'https://hai-bl.com/auth/login',
 };
 
 export const ctaLabels = {
   freeConsultation: 'Book a Free Consultation',
   groupClassInterest: 'Register Interest',
-  onlineTuitionInterest: 'Register Interest',
+  onlineTuitionInterest: 'Get in touch to join',
   codingCourseInterest: 'Register Interest',
 };
 

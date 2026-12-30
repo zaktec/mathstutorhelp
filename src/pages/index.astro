@@ -9,7 +9,7 @@ import { tuitionTestimonials } from '~/data/testimonials';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { onlinePackages } from '~/utils/onlineCourses';
-import { courseSchedule, tuitionPrices, oneToOneLocation } from '~/utils/siteDetails';
+import { bookingLinks, courseSchedule, tuitionPrices, oneToOneLocation } from '~/utils/siteDetails';
 
 const metadata = {
   title: 'Maths Tutor Manchester | GCSE & Online Maths Tuition',
@@ -21,7 +21,7 @@ const metadata = {
 const gcseClassesUrl = getPermalink('/gcse-classes');
 const mathsTuitionUrl = getPermalink('/maths-tuition');
 const onlineTuitionUrl = getPermalink('/online-tuition');
-const codingInterestUrl = getPermalink('/contact');
+const codingInterestUrl = bookingLinks.codingClassForm;
 const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
 ---
 
@@ -29,7 +29,10 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
   <HomeHero />
 
   <section class="px-4 py-8 text-center sm:px-6">
-    <p class="text-lg">New GCSE students can join in January. Get in touch to check places.</p>
+    <p class="text-lg">
+      GCSE classes restart on Sunday 17 January. New students can join, with no more than 6 in each group. Get in touch
+      to check places.
+    </p>
     <a class="btn-primary mt-4" href={gcseClassesUrl}>See GCSE classes</a>
   </section>
 
@@ -51,8 +54,8 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
     classes={compactSection}
     items={[
       {
-        title: `GCSE Group Classes — ${tuitionPrices.smallGroup.display}`,
-        description: `Foundation and Higher exam practice on Sundays at ${courseSchedule.venue.name}, Manchester, M19 1FS. Join during the year, subject to availability; new learners begin with a diagnostic check.`,
+        title: `GCSE Group Classes — ${tuitionPrices.smallGroup.amount} per lesson`,
+        description: `Save £20: six lessons for £100, paid in advance.<br />Foundation (grades 3–5): Sundays, 10–11 am.<br />Higher (grades 6–9): Sundays, 11 am–12 pm.<br />${courseSchedule.venue.name}, M19 1FS. New students start with a short check to find gaps.`,
         icon: 'tabler:users-group',
         callToAction: { variant: 'link', text: 'View Group Classes', href: gcseClassesUrl },
       },
@@ -64,15 +67,15 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
       },
       {
         title: `Live Online Tuition — ${tuitionPrices.online.display}`,
-        description: 'One-to-one maths teaching from home, available UK-wide.',
+        description: 'One-to-one maths teaching from home, live online.',
         icon: 'tabler:device-laptop',
         callToAction: { variant: 'link', text: 'View Live Online Lessons', href: `${mathsTuitionUrl}#tuition-options` },
       },
       {
         title: `Online Maths Courses — from ${onlinePackages[0].price}`,
-        description: 'Coming soon. Register your interest in a course with weekly materials and tutor support.',
+        description: 'Available now. Choose a course with weekly materials and tutor support.',
         icon: 'tabler:books',
-        callToAction: { variant: 'link', text: 'Compare Memberships', href: onlineTuitionUrl },
+        callToAction: { variant: 'link', text: 'View Online Courses', href: onlineTuitionUrl },
       },
       {
         title: 'Manchester Coding Club',
@@ -106,10 +109,10 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
       {
         variant: 'primary',
         text: 'Ask a question',
-        href: getPermalink('/contact'),
+        href: '/contact/?enquiry=general#general-enquiry',
         icon: 'tabler:message-circle',
       },
-      { variant: 'secondary', text: 'Compare Tuition Options', href: '#choose-your-support' },
+      { variant: 'secondary', text: 'Book a free consultation', href: bookingLinks.freeConsultation },
     ]}
   >
     <Fragment slot="title">Not sure which one? Ask me.</Fragment>

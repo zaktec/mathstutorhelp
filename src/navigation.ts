@@ -3,21 +3,14 @@ import { bookingLinks } from './utils/siteDetails';
 
 export const headerData = {
   links: [
-    { text: '1-to-1 Tuition', href: getPermalink('/maths-tuition') },
     { text: 'GCSE Classes', href: getPermalink('/gcse-classes') },
+    { text: '1-to-1 Tuition', href: getPermalink('/maths-tuition') },
     { text: 'Online Courses', href: getPermalink('/online-tuition') },
+    { text: 'Coding Club', href: getPermalink('/computer-science') },
     { text: 'About', href: getPermalink('/about') },
     { text: 'Contact', href: getPermalink('/contact') },
-    { text: 'Computer Science', href: getPermalink('/computer-science') },
   ],
-  actions: [
-    {
-      text: 'Book Free Consultation',
-      href: bookingLinks.freeConsultation,
-      variant: 'primary' as const,
-      target: '_blank',
-    },
-  ],
+  actions: [],
   studentLogin: { text: 'Student login', href: bookingLinks.studentLogin },
 };
 

@@ -21,7 +21,7 @@ const metadata = {
 };
 
 const interestFormUrl = '/contact/?enquiry=higher#general-enquiry';
-const contactUrl = getPermalink('/contact');
+const contactUrl = '/contact/?enquiry=general#general-enquiry';
 const foundationClassUrl = getPermalink('/gcse-foundation-maths-classes-manchester');
 const onlineTuitionUrl = getPermalink('/online-tuition');
 const phoneDisplay = contactDetails.phoneDisplay;
@@ -161,7 +161,7 @@ const eventSchema = createEducationEventSchema({
         href: interestFormUrl,
         icon: 'tabler:calendar-check',
       },
-      { text: 'Ask About One-to-One Tuition', href: contactUrl },
+      { text: 'Ask About One-to-One Tuition', href: '/contact/?enquiry=one-to-one#general-enquiry' },
       { text: 'GCSE Foundation Class', href: foundationClassUrl },
     ]}
   />

@@ -2,7 +2,6 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Gallery from '~/components/widgets/Gallery.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import { getPermalink } from '~/utils/permalinks';
 import { galleryItems } from '~/data/gallery';
 
 const metadata = {
@@ -33,7 +32,7 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Contact MathsTutorHelp',
-        href: getPermalink('/contact'),
+        href: '/contact/?enquiry=general#general-enquiry',
         icon: 'tabler:calendar-check',
       },
     ]}

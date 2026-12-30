@@ -6,8 +6,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { bookingLinks, ctaLabels, tuitionPrices, oneToOneLocation, courseSchedule } from '~/utils/siteDetails';
-import { onlinePackages, onlineCoursePrices } from '~/utils/onlineCourses';
-import { siteImages } from '~/data/images';
+import { onlinePackages } from '~/utils/onlineCourses';
 
 const metadata = {
   title: 'Maths Tuition Prices',
@@ -16,7 +15,7 @@ const metadata = {
 };
 
 const consultationBookingUrl = bookingLinks.freeConsultation;
-const contactUrl = getPermalink('/contact');
+const contactUrl = '/contact/?enquiry=one-to-one#general-enquiry';
 const gcseClassesUrl = getPermalink('/gcse-classes');
 const mathsTuitionUrl = getPermalink('/maths-tuition');
 ---
@@ -35,10 +34,6 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
       },
       { text: 'View Group Classes', href: gcseClassesUrl },
     ]}
-    image={{
-      src: siteImages.tuition,
-      alt: 'Maths tuition courses and pricing options',
-    }}
   />
 
   <Features
@@ -50,13 +45,13 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
         title: 'Online Tutoring',
         description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.online.display}</strong><br />GCSE, IGCSE, Functional Skills, A-Level Maths and GCSE Computer Science.`,
         icon: 'tabler:device-laptop',
-        callToAction: { text: 'Ask About Online Tuition', href: contactUrl },
+        callToAction: { text: 'Ask About Online Tuition', href: contactUrl.replace('#', '&format=online#') },
       },
       {
         title: 'In-Person Tutoring',
         description: `<strong class="text-3xl text-gray-900 dark:text-white">${tuitionPrices.oneToOne.display}</strong><br />${oneToOneLocation}`,
         icon: 'tabler:user-check',
-        callToAction: { text: 'Ask About In-Person Tuition', href: contactUrl },
+        callToAction: { text: 'Ask About In-Person Tuition', href: contactUrl.replace('#', '&format=in-person#') },
       },
       {
         title: 'Group Classes',
@@ -82,11 +77,11 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
 
   <Features
     title="Online Maths Courses"
-    subtitle="Coming soon. Register your interest in a course with worksheets, tutor review and limited WhatsApp support."
-    columns={3}
+    subtitle="Available now. Get in touch to join a course with worksheets, tutor review and limited WhatsApp support."
+    columns={2}
     items={onlinePackages.map((plan) => ({
       title: `${plan.title} — ${plan.price}`,
-      description: `${plan.liveLessons}.${plan.title === 'Bronze' ? '' : ' Personalised practice and progress guidance included.'}`,
+      description: `${plan.liveLessons}.${plan.id === 'bronze' ? '' : ' Personalised practice and progress guidance included.'}`,
       callToAction: { text: `Explore ${plan.title}`, href: '/online-tuition/#plans', variant: 'link' as const },
     }))}
   />
@@ -94,19 +89,7 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
   <section class="px-4 py-8 sm:px-6" aria-labelledby="more-options-heading">
     <div class="mx-auto max-w-6xl">
       <h2 id="more-options-heading" class="text-2xl font-bold">Other options</h2>
-      <div class="mt-5 grid gap-5 md:grid-cols-2">
-        <article class="rounded-lg border border-gray-200 bg-brand-soft p-6 dark:border-slate-700 dark:bg-slate-800">
-          <h3 class="text-xl font-bold">One-off course access</h3>
-          <p class="mt-3 font-semibold">
-            £{onlineCoursePrices.fullCourse} for one year's access from the date you buy.
-          </p>
-          <p class="mt-2 text-muted dark:text-slate-300">
-            Coming soon. One selected course, with no live lessons or subscription.
-          </p>
-          <a class="btn-secondary mt-4" href="/contact/?enquiry=online&plan=full-course#general-enquiry"
-            >Register interest</a
-          >
-        </article>
+      <div class="mt-5 grid gap-5">
         <article class="rounded-lg border border-gray-200 bg-brand-soft p-6 dark:border-slate-700 dark:bg-slate-800">
           <h3 class="text-xl font-bold">Manchester Coding Club</h3>
           <p class="mt-3 font-semibold">{courseSchedule.coding.price} for {courseSchedule.coding.sessions} sessions.</p>

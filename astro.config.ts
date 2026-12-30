@@ -30,12 +30,16 @@ export default defineConfig({
     '/gcse-foundation-maths-tutoring-club-2025': '/gcse-foundation-maths-classes-manchester',
     '/manchestersummercodingclub': '/computer-science',
     '/manchester-coding-club': '/computer-science',
+    '/online-group-classes': '/gcse-classes/',
   },
 
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.endsWith('/online-tuitions/') && !page.includes('/blog/tag/') && !page.includes('/blog/page/'),
+        !page.endsWith('/online-tuitions/') &&
+        !page.endsWith('/online-group-classes/') &&
+        !page.includes('/blog/tag/') &&
+        !page.includes('/blog/page/'),
     }),
     mdx(),
     icon({

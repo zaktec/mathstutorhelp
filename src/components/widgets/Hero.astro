@@ -4,7 +4,11 @@ import Button from '~/components/ui/Button.astro';
 import { SITE } from 'astrowind:config';
 import { trimSlash } from '~/utils/permalinks';
 
-import type { Hero as Props } from '~/types';
+import type { Hero } from '~/types';
+
+interface Props extends Hero {
+  layout?: 'stacked' | 'split';
+}
 
 const {
   title = await Astro.slots.render('title'),
@@ -14,6 +18,7 @@ const {
   content = await Astro.slots.render('content'),
   actions = await Astro.slots.render('actions'),
   image = await Astro.slots.render('image'),
+  layout = 'stacked',
 
   id,
   bg = await Astro.slots.render('bg'),
@@ -23,6 +28,7 @@ const basePath = `/${trimSlash(SITE.base || '')}`;
 const pathname = new URL(Astro.url).pathname;
 const normalizedPath = `/${trimSlash(pathname)}`;
 const isHomepage = normalizedPath === '/' || normalizedPath === basePath;
+const isSplit = layout === 'split' && Boolean(image);
 ---
 
 <section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
@@ -33,8 +39,18 @@ const isHomepage = normalizedPath === '/' || normalizedPath === basePath;
   </div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class:list={[isHomepage ? 'py-12 md:py-20' : 'py-8 md:py-12']}>
-      <div class:list={['text-center max-w-5xl mx-auto', isHomepage ? 'pb-10 md:pb-16' : 'pb-6 md:pb-8']}>
+    <div
+      class:list={[
+        isHomepage ? 'py-12 md:py-20' : 'py-8 md:py-12',
+        { 'grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10': isSplit },
+      ]}
+    >
+      <div
+        class:list={[
+          isSplit ? 'min-w-0 text-center lg:text-left' : 'text-center max-w-5xl mx-auto',
+          !isSplit && (isHomepage ? 'pb-10 md:pb-16' : 'pb-6 md:pb-8'),
+        ]}
+      >
         {
           tagline && (
             <p
@@ -54,7 +70,7 @@ const isHomepage = normalizedPath === '/' || normalizedPath === basePath;
             />
           )
         }
-        <div class="max-w-3xl mx-auto">
+        <div class:list={['max-w-3xl mx-auto', { 'lg:mx-0': isSplit }]}>
           {
             subtitle && (
               <p
@@ -66,7 +82,12 @@ const isHomepage = normalizedPath === '/' || normalizedPath === basePath;
           {content && <Fragment set:html={content} />}
           {
             actions && (
-              <div class="max-w-xs sm:max-w-md mx-auto mt-6 flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+              <div
+                class:list={[
+                  'max-w-xs sm:max-w-md mx-auto mt-6 flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+                  { 'sm:max-w-none sm:flex-wrap lg:mx-0 lg:justify-start': isSplit },
+                ]}
+              >
                 {Array.isArray(actions) ? (
                   actions.map((action) => (
                     <div class="flex w-full sm:w-auto">
@@ -86,18 +107,35 @@ const isHomepage = normalizedPath === '/' || normalizedPath === basePath;
       >
         {
           image && (
-            <div class:list={['relative m-auto', isHomepage ? 'max-w-5xl' : 'max-w-4xl']}>
+            <div
+              class:list={[
+                'relative m-auto',
+                isSplit ? 'w-full max-w-[480px] lg:max-w-[400px]' : isHomepage ? 'max-w-5xl' : 'max-w-4xl',
+              ]}
+            >
               {typeof image === 'string' ? (
                 <Fragment set:html={image} />
               ) : (
                 <Image
-                  class:list={['mx-auto w-full', isHomepage ? 'rounded-md' : 'rounded-lg max-h-[360px] object-cover']}
-                  widths={[400, 768, 1024, 2040]}
-                  sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
+                  class:list={[
+                    'mx-auto w-full',
+                    isSplit
+                      ? 'aspect-[4/3] rounded-lg object-cover'
+                      : isHomepage
+                        ? 'rounded-md'
+                        : 'rounded-lg max-h-[360px] object-cover',
+                  ]}
+                  widths={isSplit ? [320, 400, 480, 800, 960] : [400, 768, 1024, 2040]}
+                  sizes={
+                    isSplit
+                      ? '(min-width: 1024px) 400px, (min-width: 528px) 480px, calc(100vw - 32px)'
+                      : '(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px'
+                  }
                   loading="eager"
                   fetchpriority="high"
-                  width={1024}
-                  height={576}
+                  width={isSplit ? 480 : 1024}
+                  height={isSplit ? 360 : 576}
+                  layout={isSplit ? 'responsive' : 'constrained'}
                   format="webp"
                   {...image}
                 />

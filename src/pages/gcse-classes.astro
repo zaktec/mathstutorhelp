@@ -95,6 +95,7 @@ const courseSchema = {
         <p class="mt-4 text-base leading-7 text-muted dark:text-slate-300">
           Choose your child’s school tier, or ask Mr Sheraz if you are unsure.
         </p>
+        <p class="mt-3 font-semibold text-primary dark:text-teal-200">Classes restart on Sunday 17 January 2027</p>
       </div>
 
       <div class="mt-8 grid gap-5 lg:grid-cols-2">
@@ -110,7 +111,7 @@ const courseSchema = {
             <li>Sundays, {courseSchedule.gcse.foundationTime}</li>
           </ul>
           <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a class="btn-primary justify-center" href={interestFormUrl}>Enquire</a>
+            <a class="btn-primary justify-center" href="/contact/?enquiry=foundation#general-enquiry">Enquire</a>
             <a
               class="inline-flex min-h-11 items-center justify-center font-semibold text-primary underline dark:text-teal-200"
               href={foundationClassUrl}>View programme</a
@@ -130,7 +131,7 @@ const courseSchema = {
             <li>Sundays, {courseSchedule.gcse.higherTime}</li>
           </ul>
           <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a class="btn-primary justify-center" href={interestFormUrl}>Enquire</a>
+            <a class="btn-primary justify-center" href="/contact/?enquiry=higher#general-enquiry">Enquire</a>
             <a
               class="inline-flex min-h-11 items-center justify-center font-semibold text-primary underline dark:text-teal-200"
               href={higherClassUrl}>View programme</a
