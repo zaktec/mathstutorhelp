@@ -6,7 +6,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { bookingLinks, ctaLabels, tuitionPrices, oneToOneLocation, courseSchedule } from '~/utils/siteDetails';
-import { onlinePackages } from '~/utils/onlineCourses';
+import { onlinePackages, onlineCourseLaunch, onlinePlanNotice } from '~/utils/onlineCourses';
 
 const metadata = {
   title: 'Maths Tuition Prices',
@@ -68,6 +68,7 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
     >
       <h2 id="booking-heading" class="text-2xl font-bold">How booking works</h2>
       <p class="mt-3">Discuss your level, goals, lesson times and joining details in a free consultation.</p>
+      <p class="mt-3">A free online diagnostic assessment is also available to help find gaps.</p>
       <p class="mt-4">Message me and I'll explain how it works before you pay.</p>
       <p class="mt-4">
         <a class="font-semibold text-primary underline dark:text-teal-200" href="/terms/">Read the Terms</a>
@@ -76,13 +77,17 @@ const mathsTuitionUrl = getPermalink('/maths-tuition');
   </section>
 
   <Features
-    title="Online Maths Courses"
-    subtitle="Available now. Get in touch to join a course with worksheets, tutor review and limited WhatsApp support."
+    title="Proposed Online Course Plans"
+    subtitle={`${onlineCourseLaunch}. ${onlinePlanNotice}`}
     columns={2}
     items={onlinePackages.map((plan) => ({
       title: `${plan.title} — ${plan.price}`,
-      description: `${plan.liveLessons}.${plan.id === 'bronze' ? '' : ' Personalised practice and progress guidance included.'}`,
-      callToAction: { text: `Explore ${plan.title}`, href: '/online-tuition/#plans', variant: 'link' as const },
+      description: `Proposed price. ${plan.liveLessons}.${plan.id === 'bronze' ? '' : ' Personalised practice and progress guidance planned.'}`,
+      callToAction: {
+        text: 'Register Your Interest',
+        href: `/contact/?enquiry=online&plan=${plan.id}#general-enquiry`,
+        variant: 'link' as const,
+      },
     }))}
   />
 

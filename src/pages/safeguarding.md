@@ -6,20 +6,20 @@ metadata:
   title: Safeguarding
 ---
 
-MathsTutorHelp is committed to providing a safe, respectful and supportive learning environment for every student, whether tuition takes place online, in person or in a group class.
+MathsTutorHelp is independently operated by Sheraz Cheema, known to students as Mr Sheraz. He is committed to providing a safe, respectful and supportive learning environment for every student, whether tuition takes place online, in person or in a group class.
 
 ## Our Commitment
 
 In-person one-to-one lessons take place within 3 miles of Levenshulme, at a place agreed with a parent or guardian beforehand.
 
-- Mr Sheraz holds an enhanced DBS (Disclosure and Barring Service) check, confirming he is suitable to work with children
+- Mr Sheraz holds an enhanced DBS (Disclosure and Barring Service) check
 - In-person group classes take place in a supervised setting at Levenshulme High School or another confirmed tuition venue, never in a private, unsupervised location
 - Online one-to-one sessions are conducted through an agreed online platform, and we encourage a parent or guardian to be aware of when sessions take place
 - We do not communicate with students privately outside lesson time or agreed contact channels; WhatsApp messages relating to lessons are normally sent to the parent or guardian's number, not directly to a child under 16 unless otherwise agreed
 
 ## If You Have a Concern
 
-If you have any safeguarding concern about a lesson, a member of staff or anything else related to a student's welfare, please contact us directly and as soon as possible:
+If you have any safeguarding concern about a lesson, the tutor, anyone assisting with tuition or anything else related to a student's welfare, please contact us directly and as soon as possible:
 
 - Phone/WhatsApp: 07860 248525
 - Contact page: [mathstutorhelp.com/contact/](/contact/)

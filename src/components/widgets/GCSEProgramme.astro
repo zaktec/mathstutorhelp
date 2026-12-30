@@ -1,6 +1,5 @@
 ---
 import programmes from '~/data/gcseProgrammes.json';
-import Button from '~/components/ui/Button.astro';
 interface Props {
   tier: 'higher' | 'foundation';
   id?: string;
@@ -22,7 +21,6 @@ const ranges = blocks.map((block) => {
   return { label: `${format(first)} – ${format(last)}`, end: last };
 });
 const activeBlock = ranges.findIndex(({ end }) => end >= new Date());
-const downloadUrl = `/downloads/MathsTutorHelp-GCSE-${title}-Revision-Programme-2026-27.pdf`;
 ---
 
 <section
@@ -33,17 +31,8 @@ const downloadUrl = `/downloads/MathsTutorHelp-GCSE-${title}-Revision-Programme-
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <h2 id="programme-heading" class="text-center text-3xl font-bold">2026/27 {title} Course Plan</h2>
     <p class="mx-auto mt-4 max-w-3xl text-center text-muted">
-      30 lessons: 4 October 2026–13 June 2027. View weekly topics or download the programme.
+      30 lessons: 4 October 2026–13 June 2027. View the weekly topics below.
     </p>
-    <div class="mt-6 text-center">
-      <Button
-        variant="primary"
-        text="Download the full course plan (PDF)"
-        href={downloadUrl}
-        download
-        icon="tabler:download"
-      />
-    </div>
     <div class="mt-8 space-y-4">
       {
         blocks.map((block, index) => (

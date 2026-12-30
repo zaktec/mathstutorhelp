@@ -11,6 +11,8 @@ import {
   packageIncludes,
   registerInterestUrl,
   onlineCourseStatus,
+  onlineCourseLaunch,
+  onlinePlanNotice,
 } from '~/utils/onlineCourses';
 import { ctaLabels } from '~/utils/siteDetails';
 
@@ -24,9 +26,15 @@ export function getStaticPaths() {
 const { course } = Astro.props;
 const courseEnquiryUrl = registerInterestUrl + '&course=' + encodeURIComponent(course.slug);
 const onlineTuitionUrl = getPermalink('/online-tuition');
+const coursePageTitle = course.pageTitle
+  .replace('Online Tuition', 'Online Course')
+  .replace('Online Lessons', 'Online Course');
+const liveEnquiryUrl = course.slug.startsWith('coding-')
+  ? '/contact/?enquiry=computer-science#general-enquiry'
+  : '/contact/?enquiry=one-to-one&format=online#general-enquiry';
 
 const metadata = {
-  title: course.pageTitle,
+  title: `${coursePageTitle} | September 2027`,
   description: onlineCourseStatus + ' ' + (course.metaDescription ?? course.intro),
 };
 
@@ -35,21 +43,8 @@ const courseFaqs = [...course.faqs, ...packageFaqs];
 const courseSchema = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: course.pageTitle,
+  name: coursePageTitle,
   description: metadata.description,
-  offers: onlinePackages.map((plan) => ({
-    '@type': 'Offer',
-    name: plan.title,
-    price: plan.monthlyAmount,
-    priceCurrency: 'GBP',
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      price: plan.monthlyAmount,
-      priceCurrency: 'GBP',
-      unitText: 'month',
-    },
-    url: String(new URL(courseEnquiryUrl + '&plan=' + plan.id + '#general-enquiry', Astro.site)),
-  })),
   provider: {
     '@type': 'EducationalOrganization',
     name: 'MathsTutorHelp',
@@ -66,9 +61,10 @@ const courseSchema = {
       <div class="max-w-3xl">
         <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Online Courses</p>
         <h1 class="mt-3 text-4xl font-bold tracking-tight text-gray-950 dark:text-white md:text-5xl">
-          {course.pageTitle}
+          {coursePageTitle}
         </h1>
-        <p class="mt-4 font-semibold text-primary dark:text-teal-200">{onlineCourseStatus}</p>
+        <p class="mt-4 text-xl font-semibold text-primary dark:text-teal-200">{onlineCourseLaunch}</p>
+        <p class="mt-3 text-muted dark:text-slate-300">{onlineCourseStatus}</p>
         <p class="mt-5 text-lg leading-8 text-muted dark:text-slate-300">
           {course.intro}
         </p>
@@ -139,7 +135,7 @@ const courseSchema = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="mx-auto max-w-3xl text-center">
         <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Lesson Structure</p>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white">How Lessons Work</h2>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white">Planned Course Format</h2>
       </div>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
@@ -157,9 +153,8 @@ const courseSchema = {
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="mx-auto max-w-3xl text-center">
         <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Packages</p>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white">
-          Then Choose Your Support Level
-        </h2>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white">Proposed Online Plans</h2>
+        <p class="mt-4 text-muted dark:text-slate-300">{onlinePlanNotice}</p>
       </div>
       <div class="mt-8 grid gap-5 md:grid-cols-2">
         {
@@ -201,7 +196,7 @@ const courseSchema = {
         <div>
           <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-teal-200">Included</p>
           <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-950 dark:text-white">
-            What Every Support Level Includes
+            What the Proposed Plans Would Include
           </h2>
         </div>
         <ul class="grid gap-3 sm:grid-cols-2">
@@ -220,8 +215,8 @@ const courseSchema = {
   <FAQs title={`${course.title} FAQs`} columns={2} items={courseFaqs} />
 
   <CallToAction
-    title="Ready to Get Started?"
-    subtitle="Get in touch to join and I will help you choose the right support."
+    title="Register Your Interest"
+    subtitle="Online courses are planned for September 2027. Get in touch for launch updates."
     actions={[
       {
         variant: 'primary',
@@ -235,4 +230,7 @@ const courseSchema = {
       },
     ]}
   />
+  <p class="mx-auto max-w-6xl px-4 pb-8 text-center text-muted dark:text-slate-300">
+    Need tuition before the course launch? <a class="underline" href={liveEnquiryUrl}>Ask about one-to-one tuition</a>.
+  </p>
 </Layout>

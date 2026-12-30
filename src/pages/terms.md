@@ -4,9 +4,9 @@ description: 'Terms and Conditions for booking tuition with MathsTutorHelp in Ma
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: 29 December 2026
+_Last updated_: 30 December 2026
 
-These terms apply to anyone booking or using tuition services provided by MathsTutorHelp, the trading name of a sole trader business based in Manchester, UK ("we", "us", "MathsTutorHelp").
+These terms apply to anyone booking or using tuition services provided by Sheraz Cheema, independently operating as MathsTutorHelp, a sole trader based in Manchester, UK ("we", "us", "MathsTutorHelp").
 
 By booking a lesson, registering interest or using this website, you agree to these terms.
 
@@ -15,12 +15,15 @@ By booking a lesson, registering interest or using this website, you agree to th
 MathsTutorHelp provides:
 
 - One-to-one online and in-person maths tuition
+- One-to-one GCSE Computer Science tuition
 - Small group GCSE maths classes
-- Manchester Coding Club
-- Online course memberships
+- Registration of interest in the proposed Manchester Coding Club
+- Online courses planned for September 2027
 - Related learning resources and worksheets
 
 Services are aimed at school-age students, and adult learners where relevant, and are delivered by a qualified, DBS-checked teacher.
+
+Free introductory consultations and free online diagnostic assessments are available. Ongoing tuition and group classes remain paid services at the published prices.
 
 ## Bookings and Payment
 
@@ -52,17 +55,18 @@ Services are aimed at school-age students, and adult learners where relevant, an
 - We are not responsible for connection issues caused by your equipment or internet provider, but we will do our best to reschedule where a technical issue prevents a lesson from going ahead
 - The video platform, scheduling and any recording arrangements are confirmed before live lessons begin
 
-## Online Course Memberships
+## Planned Online Courses — September 2027
 
-- Online course memberships are separate from live one-to-one tuition and in-person group classes
-- Each membership includes one selected course or pathway level unless additional access is agreed
-- Online Course costs £19/month; Online Course + Live Lesson costs £49/month and includes one 55-minute live online lesson per month.
-- You can cancel anytime. You won't be charged for the next month.
-- The selected course, start date, billing date and renewal arrangements are confirmed before payment
-- Online Course + Live Lesson live lessons are scheduled subject to tutor availability
-- Rescheduling, missed-lesson, unused-lesson and refund arrangements are confirmed before the first payment
-- WhatsApp support is limited to short course questions and guidance and does not replace a live lesson
-- For students under 18, a parent or guardian should manage the initial enquiry and booking
+- Online courses are coming soon, with a planned launch in September 2027. They are separate from current private tuition and GCSE group classes.
+- The proposed plans are Online Course at £19/month and Online Course + Live Lesson at £49/month. The latter would include one 55-minute live online lesson per month.
+- Plans, prices, support and any future billing or cancellation terms will be confirmed before launch. They are provisional, not an offer to start a subscription now.
+- Registering interest does not book a course, start a subscription or take payment.
+- A parent or guardian should manage enquiries for students under 18.
+- Existing tuition bookings and payments continue under the arrangements agreed when booked. These launch plans do not change those arrangements.
+
+## HAiBL
+
+HAiBL is an educational platform under development and is being tested through existing tutoring sessions to improve teaching, assessment and student progress monitoring. Existing learners can continue using their usual login. Its use for enquiries does not mean online course subscriptions are currently available.
 
 ## Use of This Website
 

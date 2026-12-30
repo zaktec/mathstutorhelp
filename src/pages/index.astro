@@ -8,7 +8,7 @@ import Testimonials from '~/components/widgets/Testimonials.astro';
 import { tuitionTestimonials } from '~/data/testimonials';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
-import { onlinePackages } from '~/utils/onlineCourses';
+import { onlineCourseLaunch } from '~/utils/onlineCourses';
 import { bookingLinks, courseSchedule, tuitionPrices, oneToOneLocation } from '~/utils/siteDetails';
 
 const metadata = {
@@ -20,7 +20,6 @@ const metadata = {
 
 const gcseClassesUrl = getPermalink('/gcse-classes');
 const mathsTuitionUrl = getPermalink('/maths-tuition');
-const onlineTuitionUrl = getPermalink('/online-tuition');
 const codingInterestUrl = bookingLinks.codingClassForm;
 const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
 ---
@@ -72,10 +71,14 @@ const compactSection = { container: 'py-8 md:py-10 lg:py-12' };
         callToAction: { variant: 'link', text: 'View Live Online Lessons', href: `${mathsTuitionUrl}#tuition-options` },
       },
       {
-        title: `Online Maths Courses — from ${onlinePackages[0].price}`,
-        description: 'Available now. Choose a course with weekly materials and tutor support.',
+        title: `Online Maths Courses — ${onlineCourseLaunch}`,
+        description: 'Coming soon. Register your interest in the proposed course plans.',
         icon: 'tabler:books',
-        callToAction: { variant: 'link', text: 'View Online Courses', href: onlineTuitionUrl },
+        callToAction: {
+          variant: 'link',
+          text: 'Register Your Interest',
+          href: '/contact/?enquiry=online#general-enquiry',
+        },
       },
       {
         title: 'Manchester Coding Club',

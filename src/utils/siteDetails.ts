@@ -20,7 +20,7 @@ export const bookingLinks = {
 export const ctaLabels = {
   freeConsultation: 'Book a Free Consultation',
   groupClassInterest: 'Register Interest',
-  onlineTuitionInterest: 'Get in touch to join',
+  onlineTuitionInterest: 'Register Your Interest',
   codingCourseInterest: 'Register Interest',
 };
 

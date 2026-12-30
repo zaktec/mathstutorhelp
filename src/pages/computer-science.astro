@@ -33,17 +33,35 @@ const courseSchema = {
   provider: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
   educationalLevel: 'Beginner',
   teaches: ['Python programming', 'Logical reasoning', 'Problem solving', 'Variables', 'Conditions', 'Loops'],
-  offers: {
+};
+const tutoringSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'GCSE Computer Science tuition',
+  description: 'Live online and in-person GCSE Computer Science tuition.',
+  url: 'https://mathstutorhelp.com/computer-science/',
+  provider: { '@id': 'https://mathstutorhelp.com/#mathstutorhelp' },
+  offers: [tuitionPrices.online, tuitionPrices.oneToOne].map((rate, index) => ({
     '@type': 'Offer',
-    price: '100',
+    name:
+      index === 0
+        ? 'Online GCSE Computer Science tuition per hour'
+        : 'In-person GCSE Computer Science tuition per hour',
+    price: rate.amount.replace('£', ''),
     priceCurrency: 'GBP',
-    url: interestFormUrl,
-  },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: rate.amount.replace('£', ''),
+      priceCurrency: 'GBP',
+      referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'HUR' },
+    },
+  })),
 };
 ---
 
 <Layout metadata={metadata}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(tutoringSchema)} />
 
   <Hero
     layout="split"
@@ -92,8 +110,8 @@ const courseSchema = {
               <li>Bring a laptop</li>
             </ul>
             <p class="mt-4 text-sm leading-6 text-muted dark:text-slate-300">
-              {courseSchedule.venue.name}, Manchester · Places are not open yet. Register your interest and I'll contact
-              you when dates are confirmed.
+              Proposed venue: {courseSchedule.venue.name}, Manchester · Places are not open yet. Register your interest
+              and I'll contact you when dates are confirmed.
             </p>
           </div>
           <div class="md:max-w-xs">

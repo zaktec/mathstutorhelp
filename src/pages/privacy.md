@@ -4,9 +4,9 @@ description: 'Privacy Policy for MathsTutorHelp, explaining how we collect and u
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: 29 December 2026
+_Last updated_: 30 December 2026
 
-MathsTutorHelp is the trading name of a sole trader based in Manchester, UK ("we", "us", "our").
+MathsTutorHelp is independently operated by Sheraz Cheema, a sole trader based in Manchester, UK ("we", "us", "our"). Sheraz Cheema is responsible for the personal data used to provide these services.
 
 This policy explains what personal data we collect, why, and how we look after it, in line with the UK GDPR and the Data Protection Act 2018.
 
@@ -26,9 +26,10 @@ Depending on how you interact with us, we may collect:
 
 - **Parent/guardian details:** name, email address and phone number
 - **Student details:** first name, year group, school year, exam board, current or target grade and areas of difficulty
-- **Enquiry and booking details:** messages sent via WhatsApp, the contact page, Google Calendar or the HAiBL booking/interest form
-- **Payment-related information:** session bookings and payment confirmation; we do not store full card details, which are processed by our booking or payment providers
+- **Enquiry and booking details:** messages sent via WhatsApp, the contact page, Google Calendar or HAiBL, including registrations of interest in future courses
+- **Payment-related information:** session bookings and payment confirmation for existing tuition; this website does not collect card details
 - **Lesson records:** brief notes on topics covered, progress and homework set, used to plan future lessons
+- **Assessment and learning records:** diagnostic responses, completed work and tutor feedback used to support teaching and monitor progress
 
 We do not knowingly collect more information than we need to provide tuition.
 
@@ -37,6 +38,7 @@ We do not knowingly collect more information than we need to provide tuition.
 We use personal data to:
 
 - Respond to enquiries and arrange tuition
+- Respond to course registrations of interest, including relevant launch or confirmed-date updates
 - Plan and deliver lessons tailored to the student's level and needs
 - Send booking confirmations, reminders and occasional updates about classes
 - Keep basic records for safeguarding and accountability purposes
@@ -59,7 +61,7 @@ Most of our students are under 18. Where a student is under 13, we collect infor
 
 ## Third-Party Services We Use
 
-- **HAiBL** (hai-bl.com): our booking/enquiry platform, used to collect interest form submissions
+- **HAiBL** (hai-bl.com): used to process enquiries and being tested through existing tutoring sessions to improve teaching, assessment and student progress monitoring. The platform is under development; planned course subscriptions are not currently offered through this website.
 - **Google Calendar:** used for booking consultation slots
 - **WhatsApp:** used for messaging; WhatsApp messages are subject to WhatsApp's own privacy terms
 - **GitHub Pages:** hosts this website

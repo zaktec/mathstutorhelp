@@ -1,12 +1,14 @@
 import { bookingLinks } from './siteDetails';
 
-export const onlineCourseStatus = 'Online courses are available now. Get in touch to join.';
+export const onlineCourseLaunch = 'Launching September 2027';
+export const onlineCourseStatus = 'Online courses are coming soon, with a planned launch in September 2027.';
+export const onlinePlanNotice = 'Proposed plans and prices. Final details will be confirmed before launch.';
 
 export const registerInterestUrl = `${bookingLinks.onlineCourseInterest}?enquiry=online`;
 
 export const onlineCoursePrices = { bronze: 19, silver: 49 } as const;
 
-// Authoritative online course membership prices confirmed by the owner.
+// Proposed launch prices; preserve existing internal plan IDs for enquiry compatibility.
 export const onlinePackages = [
   {
     id: 'bronze',
@@ -25,7 +27,7 @@ export const onlinePackages = [
       'Limited WhatsApp support for short course questions',
       'No live lesson included',
     ],
-    cta: 'Enquire About Online Course',
+    cta: 'Register Your Interest',
   },
   {
     id: 'silver',
@@ -42,7 +44,7 @@ export const onlinePackages = [
       'Tutor reviews completed work and provides progress guidance',
       'Suitable for students who need help staying on track',
     ],
-    cta: 'Enquire About Online Course + Live Lesson',
+    cta: 'Register Your Interest',
   },
 ];
 
@@ -53,13 +55,16 @@ export const packageIncludes = [
   'Limited WhatsApp support for short course questions and guidance',
   'One 55-minute live lesson per month with Online Course + Live Lesson',
   'Fully qualified and DBS-checked tutor support',
-  "You can cancel anytime. You won't be charged for the next month.",
 ];
 
 export const packageFaqs = [
   {
-    title: 'Can I upgrade or downgrade my support level?',
-    description: "Message me and I'll explain how it works before you pay.",
+    title: 'When are the online courses launching?',
+    description: onlineCourseStatus,
+  },
+  {
+    title: 'Does registering interest start a subscription?',
+    description: 'No. Registering interest is an enquiry for launch updates, not a booking or subscription.',
   },
   {
     title: 'Is Online Course suitable for every course?',
